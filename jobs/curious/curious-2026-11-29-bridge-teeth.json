@@ -4,7 +4,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-11-29",
   "slot": "23:30",
   "bucket": "seen-but-missed",
@@ -40,7 +40,16 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.57,
+          "r": 0.17,
+          "on": "teeth"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-11-29-bridge-teeth/s1.jpg"
     },
     {
       "visual": "illustration of a long road bridge over a calm river on a very hot sunny day, a huge bright sun in the upper part of the sky, wavy heat shimmer lines rising off the bridge deck, the bridge deck glowing bright warm orange as the brightest thing in the frame, bridge big across the middle of the frame between 35 and 65 percent of the height, a few small cars on it, simple pale blue background, no text, no logos",
@@ -50,7 +59,16 @@
       "headline": "BRIDGES *GROW*",
       "motion": "drift_right",
       "sfx": "whoosh",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.55,
+          "y": 0.63,
+          "r": 0.09,
+          "on": "grow"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-11-29-bridge-teeth/s2.jpg"
     },
     {
       "visual": "2D animation: side view of a bridge deck (dashed outline) between two banks; a sun rises and the deck stretches toward the right bank, the orange gap closing; counter GROWS (CM) 0 to 84, WINTER then SUMMER, then ALMOST A METRE",
@@ -77,7 +95,22 @@
       "headline": "STEP 2/3: NO *ROOM*",
       "motion": "push",
       "sfx": "crash",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.51,
+          "y": 0.45,
+          "r": 0.12,
+          "on": "cracks"
+        },
+        {
+          "type": "cross",
+          "x": 0.25,
+          "y": 0.55,
+          "on": "buckle"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-11-29-bridge-teeth/s4.jpg"
     },
     {
       "visual": "2D animation: top view of the joint, two steel combs with fingers slid between each other; the gap opens and closes while the fingers never come apart, counter GAP (CM) moves; a tyre rolls across; WHEELS NEVER DROP IN",
@@ -104,7 +137,22 @@
       "headline": "ROOM TO *BREATHE*",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.63,
+          "y": 0.63,
+          "r": 0.1,
+          "on": "teeth"
+        },
+        {
+          "type": "tick",
+          "x": 0.3,
+          "y": 0.62,
+          "on": "breathe"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-11-29-bridge-teeth/s6.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",

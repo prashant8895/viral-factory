@@ -1,8 +1,6 @@
 {
-  "updated": "2026-11-29T14:37+05:30",
-  "errors": {
-    "curious-en/instagram/curious-2026-11-15-shop-tag-en": "400: {\"error\":{\"message\":\"Unsupported get request. Object with ID '18144591316612679' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMe"
-  },
+  "updated": "2026-11-29T21:55+05:30",
+  "errors": {},
   "comments": [
     {
       "comment_id": "UgwRGISC3TFAmU6HFch4AaABAg",
@@ -170,34 +168,6 @@
       "video": "curious-2026-11-16-tap-to-pay-en",
       "hook": "NO BATTERY. HOW DOES IT *PAY*?",
       "post_id": "wWBQP_fLdAI",
-      "replied": true
-    },
-    {
-      "comment_id": "UgwqmNQOxwjsxOxMPNV4AaABAg",
-      "author": "@JacobEyre-k2w",
-      "text": "B",
-      "time": "2026-11-15T16:27:05Z",
-      "likes": 0,
-      "has_our_reply": true,
-      "platform": "youtube",
-      "channel": "curious-en",
-      "video": "curious-2026-11-15-shop-tag-v2-en",
-      "hook": "HOW DO SHOP *TAGS* WORK?",
-      "post_id": "f0DlSc78EgM",
-      "replied": true
-    },
-    {
-      "comment_id": "Ugwv3T5oe2yoX-3RfOJ4AaABAg",
-      "author": "@Gargiwatchesvideos",
-      "text": "B",
-      "time": "2026-11-15T15:32:27Z",
-      "likes": 0,
-      "has_our_reply": true,
-      "platform": "youtube",
-      "channel": "curious-en",
-      "video": "curious-2026-11-15-shop-tag-v2-en",
-      "hook": "HOW DO SHOP *TAGS* WORK?",
-      "post_id": "f0DlSc78EgM",
       "replied": true
     }
   ]

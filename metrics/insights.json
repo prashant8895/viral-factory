@@ -1,27 +1,27 @@
 {
-  "updated": "2026-11-29T03:24+05:30",
+  "updated": "2026-11-29T06:45+05:30",
   "videos": 25,
-  "total_views": 41653.0,
+  "total_views": 41735.0,
   "platform_views": {
-    "youtube": 15749.0,
+    "youtube": 15822.0,
     "instagram": 8011.0,
-    "facebook": 17893.0
+    "facebook": 17902.0
   },
   "median_watch_pct": 15.9,
   "median_shares_per_1k": 0.0,
   "median_ig_watch_s": 10.0,
   "median_yt_watch_s": 24.0,
   "rules": [
-    "bucket: 'seen-but-missed' beats 'how it works' (1,684 vs 1,238 median views, 2,217 vs 1,579 average, 9 vs 11 videos). Lean towards 'seen-but-missed'.",
-    "picture_style: 'illustration' beats 'illustration-bold' (1,476 vs 914 median views, 1,992 vs 898 average, 14 vs 4 videos). Lean towards 'illustration'.",
-    "voice: 'clone' leads on median views (1,306 vs 974) but not on average (1,749 vs 1,454): it lifts the weak videos, not the hits. No change yet.",
-    "length_band: '50-70s' beats '40-50s' (1,476 vs 974 median views, 2,225 vs 1,454 average, 10 vs 7 videos). Lean towards '50-70s'.",
+    "bucket: 'seen-but-missed' beats 'how it works' (1,684 vs 1,238 median views, 2,225 vs 1,580 average, 9 vs 11 videos). Lean towards 'seen-but-missed'.",
+    "picture_style: 'illustration' beats 'illustration-bold' (1,476 vs 914 median views, 1,998 vs 898 average, 14 vs 4 videos). Lean towards 'illustration'.",
+    "voice: 'clone' leads on median views (1,306 vs 974) but not on average (1,753 vs 1,454): it lifts the weak videos, not the hits. No change yet.",
+    "length_band: '50-70s' beats '40-50s' (1,476 vs 974 median views, 2,234 vs 1,454 average, 10 vs 7 videos). Lean towards '50-70s'.",
     "People watch a median 10 s on Instagram and 24 s on YouTube whatever the video's length. The first real answer must land inside those first 10 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.",
     "Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.",
     "Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 429); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.",
     "Voice trial (clone): 18/5 videos made, 5 at 72 h, verdict: keep.",
     "Recommendation for YouTube: YouTube reach depends on the platform's own feed picking the video up (% of views from the Shorts feed goes with views, rank correlation +0.55); videos it drops end up living off search. So the lever is what the feed judges in the first seconds (the next point), not the title or tags.",
-    "Recommendation for YouTube: YouTube reach follows engaged views % (rank correlation +0.51 over 23 videos): its hits had a median 57.5 vs 52.65 for the rest. Aim each YouTube version at 57.5+.",
+    "Recommendation for YouTube: YouTube reach follows engaged views % (rank correlation +0.59 over 23 videos): its hits had a median 57.5 vs 50.1 for the rest. Aim each YouTube version at 57.5+.",
     "Recommendation for YouTube: YouTube hits share this: about a car part or a household object people own (100% of hits vs 58% of the rest). Do more of it on YouTube.",
     "Recommendation for Instagram: Instagram reach follows seconds watched (rank correlation +0.45 over 24 videos): its hits had a median 14.8 vs 9.65 for the rest. Aim each Instagram version at 14.8+.",
     "Recommendation for Instagram: Instagram reach follows shares per 1k views (rank correlation +0.40 over 24 videos): its hits had a median 2.05 vs 0 for the rest. Aim each Instagram version at 2.05+.",
@@ -56,7 +56,7 @@
         "trusted": true,
         "median_v24": 1537.0,
         "median_views": 1684.0,
-        "mean_views": 2217,
+        "mean_views": 2225,
         "median_ig_watch_s": 11.7,
         "median_watch_pct": 20.5,
         "median_shares_per_1k": 0.0
@@ -78,7 +78,7 @@
         "trusted": true,
         "median_v24": 762.0,
         "median_views": 1238.0,
-        "mean_views": 1579,
+        "mean_views": 1580,
         "median_ig_watch_s": 10.4,
         "median_watch_pct": 12.9,
         "median_shares_per_1k": 0.0
@@ -135,9 +135,9 @@
         "trusted": true,
         "median_v24": 1267.0,
         "median_views": 1306.5,
-        "mean_views": 1749,
+        "mean_views": 1753,
         "median_ig_watch_s": 10.2,
-        "median_watch_pct": 14.075,
+        "median_watch_pct": 14.149999999999999,
         "median_shares_per_1k": 0.0
       },
       {
@@ -170,7 +170,7 @@
         "trusted": true,
         "median_v24": 1322.0,
         "median_views": 1476.5,
-        "mean_views": 1992,
+        "mean_views": 1998,
         "median_ig_watch_s": 10.65,
         "median_watch_pct": 15.85,
         "median_shares_per_1k": 0.0
@@ -205,9 +205,9 @@
         "trusted": true,
         "median_v24": 1267.0,
         "median_views": 1306.5,
-        "mean_views": 1749,
+        "mean_views": 1753,
         "median_ig_watch_s": 10.2,
-        "median_watch_pct": 14.075,
+        "median_watch_pct": 14.149999999999999,
         "median_shares_per_1k": 0.0
       },
       {
@@ -229,7 +229,7 @@
         "trusted": true,
         "median_v24": 1322.0,
         "median_views": 1476.5,
-        "mean_views": 2225,
+        "mean_views": 2234,
         "median_ig_watch_s": 9.9,
         "median_watch_pct": 16.75,
         "median_shares_per_1k": 0.0
@@ -261,7 +261,7 @@
   "by_platform": {
     "youtube": {
       "videos": 25,
-      "total_views": 15749.0,
+      "total_views": 15822.0,
       "median_views": 579.0,
       "median_watch_s": 24.0,
       "median_watch_pct": 39.2,
@@ -302,7 +302,7 @@
             "trusted": true,
             "median_v24": 377.0,
             "median_views": 926.0,
-            "mean_views": 777,
+            "mean_views": 784,
             "median_ig_watch_s": 23.0,
             "median_watch_pct": 42.85,
             "median_shares_per_1k": 0.0
@@ -359,7 +359,7 @@
             "trusted": true,
             "median_v24": 556.0,
             "median_views": 650.0,
-            "mean_views": 686,
+            "mean_views": 694,
             "median_ig_watch_s": 23.0,
             "median_watch_pct": 54.3,
             "median_shares_per_1k": 0.0
@@ -404,8 +404,8 @@
             "n": 2,
             "trusted": false,
             "median_v24": 988.0,
-            "median_views": 533.0,
-            "mean_views": 533,
+            "median_views": 569.5,
+            "mean_views": 570,
             "median_ig_watch_s": null,
             "median_watch_pct": null,
             "median_shares_per_1k": null
@@ -417,18 +417,18 @@
         "median_views": 579.0,
         "drivers": [
           {
+            "signal": "engaged_pct",
+            "label": "engaged views %",
+            "rho": 0.59,
+            "n": 23,
+            "strength": 0.59
+          },
+          {
             "signal": "yt_src_shorts_pct",
             "label": "% of views from the Shorts feed",
             "rho": 0.55,
             "n": 23,
             "strength": 0.55
-          },
-          {
-            "signal": "engaged_pct",
-            "label": "engaged views %",
-            "rho": 0.51,
-            "n": 23,
-            "strength": 0.51
           },
           {
             "signal": "watch_pct",
@@ -560,7 +560,7 @@
         ],
         "recommendations": [
           "YouTube reach depends on the platform's own feed picking the video up (% of views from the Shorts feed goes with views, rank correlation +0.55); videos it drops end up living off search. So the lever is what the feed judges in the first seconds (the next point), not the title or tags.",
-          "YouTube reach follows engaged views % (rank correlation +0.51 over 23 videos): its hits had a median 57.5 vs 52.65 for the rest. Aim each YouTube version at 57.5+.",
+          "YouTube reach follows engaged views % (rank correlation +0.59 over 23 videos): its hits had a median 57.5 vs 50.1 for the rest. Aim each YouTube version at 57.5+.",
           "YouTube hits share this: about a car part or a household object people own (100% of hits vs 58% of the rest). Do more of it on YouTube."
         ],
         "features_in_hits": [
@@ -829,7 +829,7 @@
     },
     "facebook": {
       "videos": 25,
-      "total_views": 17893.0,
+      "total_views": 17902.0,
       "median_views": 227.0,
       "median_watch_s": 5.3,
       "median_watch_pct": 8.0,
@@ -924,7 +924,7 @@
             "trusted": true,
             "median_v24": 258.0,
             "median_views": 247.0,
-            "mean_views": 1330,
+            "mean_views": 1331,
             "median_ig_watch_s": 4.85,
             "median_watch_pct": 8.4,
             "median_shares_per_1k": 0.0
@@ -1029,7 +1029,7 @@
             "views": 5144.0,
             "signals": [
               "seconds watched 12 vs 5.3 typical",
-              "likes per 1k views 5.1 vs 3.65 typical"
+              "likes per 1k views 5 vs 3.65 typical"
             ],
             "features": [
               "line 1 is a direct Why/How/What question",
@@ -1516,8 +1516,8 @@
         "facebook": {
           "test": {
             "v72": null,
-            "watch_s": 3.9,
-            "watch_pct": 6.1
+            "watch_s": 4.0,
+            "watch_pct": 6.4
           },
           "before": {
             "v72": 295.0,
@@ -2005,7 +2005,7 @@
       "hook_style": "curiosity",
       "duration": 62.45,
       "late_min": -2,
-      "views": 5353.0,
+      "views": 5360.0,
       "v24": 5312.0,
       "v72": 5349.0,
       "watch_pct": 29.0,
@@ -2109,7 +2109,7 @@
       "hook_style": "curiosity",
       "duration": 62.34,
       "late_min": -2,
-      "views": 2368.0,
+      "views": 2372.0,
       "v24": 2368.0,
       "v72": null,
       "watch_pct": 13.2,
@@ -2136,13 +2136,13 @@
       "hook_style": "curiosity",
       "duration": 63.6,
       "late_min": -2,
-      "views": 417.0,
+      "views": 488.0,
       "v24": null,
       "v72": null,
-      "watch_pct": 13.25,
+      "watch_pct": 13.399999999999999,
       "skip_pct": 34.2,
       "follows": 0,
-      "likes_per_1k": 2.4,
+      "likes_per_1k": 4.1,
       "shares_per_1k": 0.0,
       "ig_watch_s": 13.0,
       "yt_watch_s": null,
@@ -2155,7 +2155,7 @@
       ],
       "youtube_watch_pct": null,
       "instagram_watch_pct": 20.4,
-      "facebook_watch_pct": 6.1
+      "facebook_watch_pct": 6.4
     }
   ]
 }

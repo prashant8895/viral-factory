@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Bridge expansion "teeth". Clouds-Short style: dark navy, one object, one orange number.
+// params.mode:
+//  "grow":  side view of a long bridge deck (dashed outline) between two banks. A sun rises,
+//           the deck stretches towards the right bank, counter params.unit (default "GROWS (CM)")
+//           climbs 0 -> params.cm (default 84). params.label pops at the end ("ALMOST|A METRE", | = line break).
+//  "teeth": top view of the joint: two steel combs, one from each side, fingers slid between
+//           each other. The gap opens and closes (counter "GAP (CM)" moves), the fingers never
+//           come apart, and a tyre rolls across without dropping in. params.label pops at the end.
+// Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',TEAL='#3fc1c9',GREY='#5b6b86',DARK='#0e1828';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>1-Math.pow(1-clamp(t),3), back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const mix=(a,b,k)=>a+(b-a)*k;
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+function bg(){x.fillStyle=NAVY;x.fillRect(0,0,W,H)}
+function arrow(x0,y0,ang,len,col,w){if(len<4)return;const x1=x0+Math.cos(ang)*len,y1=y0+Math.sin(ang)*len;
+  x.save();x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w;x.lineCap='round';
+  x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();
+  x.translate(x1,y1);x.rotate(ang);x.beginPath();x.moveTo(8,0);x.lineTo(-w*2.2,-w*1.8);x.lineTo(-w*2.2,w*1.8);x.closePath();x.fill();x.restore()}
+
+// ---------- mode "grow" ----------
+function drawGrow(t,p,P){bg();
+  const k=ease(prog(p,0.2,0.8));
+  // sun rising (top right, below the top fifth)
+  const sy=mix(760,520,ease(prog(p,0.05,0.4)));
+  x.save();x.globalAlpha=ease(prog(p,0.05,0.25));x.shadowColor=YEL;x.shadowBlur=60;x.fillStyle=YEL;
+  x.beginPath();x.arc(860,sy,62,0,7);x.fill();x.restore();
+  // water
+  x.fillStyle='rgba(63,193,201,.16)';x.fillRect(0,1130,W,180);
+  // banks
+  x.fillStyle=GREY;x.beginPath();x.moveTo(0,960);x.lineTo(150,960);x.lineTo(150,1310);x.lineTo(0,1310);x.fill();
+  x.beginPath();x.moveTo(930,960);x.lineTo(W,960);x.lineTo(W,1310);x.lineTo(930,1310);x.fill();
+  // piers
+  [380,650].forEach(px=>{x.fillStyle=GREY;x.fillRect(px-22,1000,44,310)});
+  // deck: fixed on left, its right end stretches towards the right bank (exaggerated)
+  const right=mix(820,915,k);
+  x.save();x.setLineDash([26,16]);x.strokeStyle=WHITE;x.lineWidth=8;x.fillStyle='rgba(244,241,232,.10)';
+  x.beginPath();x.rect(150,915,right-150,85);x.fill();x.stroke();x.restore();
+  // gap at the right end glows orange as it closes
+  x.save();x.shadowColor=ORA;x.shadowBlur=30;x.fillStyle=ORA;x.fillRect(right+4,912,Math.max(0,930-right-8),92);x.restore();
+  // push arrow along the deck
+  const pulse=1+0.1*Math.sin(t*8);
+  if(p>0.18)arrow(right-200,880,0,140*pulse,ORA,10);
+  const n=Math.round((P.cm||84)*k);
+  txt(P.unit||'GROWS (CM)',300,560,54,WHITE);pop(1+0.12*Math.sin(t*8)*(k<1?1:0),300,700,String(n),150,ORA);
+  txt(p<0.45?'WINTER':'SUMMER',540,1240,58,p<0.45?TEAL:YEL);
+  if(p>0.84){const s2=back(prog(p,0.84,0.93)),L2=(P.label||'ALMOST|A METRE').split('|');L2.forEach((w,i)=>pop(s2,700,560+i*90+(i?40:0),w,i?70:56,YEL))}
+}
+
+// ---------- mode "teeth" ----------
+const CY=860, ROAD_T=500, ROAD_B=1220, NF=6;
+function comb(side,edge){ // side -1 = left comb (fingers point right), +1 = right comb; edge = x of the comb's base line
+  const pitch=(ROAD_B-ROAD_T)/NF, fw=pitch*0.42, flen=230;
+  x.fillStyle=side<0?'#c9ced8':'#aeb5c3';x.strokeStyle=DARK;x.lineWidth=4;
+  // base plate
+  if(side<0){x.fillRect(0,ROAD_T,edge,ROAD_B-ROAD_T)}else{x.fillRect(edge,ROAD_T,W-edge,ROAD_B-ROAD_T)}
+  for(let i=0;i<NF;i++){const yc=ROAD_T+pitch*(i+(side<0?0.27:0.73));
+    x.beginPath();
+    if(side<0){x.moveTo(edge,yc-fw/2);x.lineTo(edge+flen-fw/2,yc-fw/2);x.arc(edge+flen-fw/2,yc,fw/2,-Math.PI/2,Math.PI/2);x.lineTo(edge,yc+fw/2)}
+    else{x.moveTo(edge,yc-fw/2);x.lineTo(edge-flen+fw/2,yc-fw/2);x.arc(edge-flen+fw/2,yc,fw/2,-Math.PI/2,Math.PI/2,true);x.lineTo(edge,yc+fw/2)}
+    x.closePath();x.fill();x.stroke()}
+}
+function drawTeeth(t,p,P){bg();
+  // gap breathes: opens and closes twice
+  const g=0.5-0.5*Math.cos(prog(p,0.1,0.75)*Math.PI*4); // 0..1
+  const gap=mix(20,120,g), L=420-gap/2, R=660+gap/2;
+  const intro=back(prog(p,0,0.1));
+  x.save();x.translate(540,CY);x.scale(0.85+0.15*intro,0.85+0.15*intro);x.translate(-540,-CY);
+  // dark gap underneath
+  x.fillStyle=DARK;x.fillRect(L,ROAD_T,R-L,ROAD_B-ROAD_T);
+  comb(-1,L);comb(1,R);
+  // orange glow where the fingers overlap = the road never has a hole
+  x.save();x.globalAlpha=0.35+0.2*Math.sin(t*6);x.fillStyle=ORA;x.fillRect(R-230,ROAD_T-14,(L+230)-(R-230),10);x.fillRect(R-230,ROAD_B+4,(L+230)-(R-230),10);x.restore();
+  // a tyre rolling across (top view: dark rounded rectangle)
+  if(p>0.55){const k=ease(prog(p,0.55,0.9)),tx=mix(-140,W+140,k);
+    x.save();x.fillStyle='#22262e';x.strokeStyle=ORA;x.lineWidth=6;x.beginPath();x.roundRect(tx-110,CY-60,220,120,40);x.fill();x.stroke();
+    x.strokeStyle='#3a404c';x.lineWidth=5;for(let i=-3;i<=3;i++){x.beginPath();x.moveTo(tx+i*30,CY-55);x.lineTo(tx+i*30,CY+55);x.stroke()}x.restore()}
+  x.restore();
+  // arrows showing the two sides moving
+  const pulse=1+0.1*Math.sin(t*8), dir=Math.sin(prog(p,0.1,0.75)*Math.PI*4)>0?1:-1;
+  if(p>0.1&&p<0.78){arrow(L-260,ROAD_T-70,dir>0?Math.PI:0,90*pulse,ORA,9);arrow(R+260,ROAD_T-70,dir>0?0:Math.PI,90*pulse,ORA,9)}
+  txt('GAP (CM)',430,ROAD_B+65,50,WHITE);
+  pop(1,680,ROAD_B+65,String(Math.round(mix(2,12,g))),90,ORA);
+  if(p>0.86)pop(back(prog(p,0.86,0.95)),540,430,P.label||'WHEELS NEVER DROP IN',60,YEL);
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'grow'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.shadowBlur=0;x.setLineDash([]);
+  if(P.mode==='teeth')drawTeeth(t,p,P);else drawGrow(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

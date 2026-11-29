@@ -53,7 +53,7 @@
     },
     {
       "visual": "illustration of a long road bridge over a calm river on a very hot sunny day, a huge bright sun in the upper part of the sky, wavy heat shimmer lines rising off the bridge deck, the bridge deck glowing bright warm orange as the brightest thing in the frame, bridge big across the middle of the frame between 35 and 65 percent of the height, a few small cars on it, simple pale blue background, no text, no logos",
-      "narration": "Here's the thing. Bridges *grow* on hot days... and those teeth are the trick.",
+      "narration": "Bridges *grow* on hot days... and those teeth are the trick.",
       "delivery": "light",
       "beat": "loop",
       "headline": "BRIDGES *GROW*",
@@ -129,8 +129,8 @@
     },
     {
       "visual": "illustration seen from low at road level of a friendly family car's front tyre rolling smoothly over a steel bridge expansion joint, the rounded metal teeth from both sides slid between each other under the tyre and glowing bright warm orange as the brightest thing in the frame, the tyre and teeth big in the middle of the frame between 30 and 65 percent of the height, a bridge railing and calm river softly behind, nothing important in the lower third, simple cool blue sky, no text, no logos, no brand, no number plate",
-      "narration": "<short pause> So the teeth let the bridge *breathe*, and your tyres never drop in. Send this to whoever flinches at every bridge clunk.",
-      "yt_narration": "<short pause> So that's why bridges have teeth: room to *breathe*. Send this to whoever flinches at every bridge clunk.",
+      "narration": "<short pause> So the teeth let the bridge *breathe*, and your tyres never drop in. Send this to whoever flinches at every clunk.",
+      "yt_narration": "<short pause> So that's why bridges have teeth: room to *breathe*. Send this to whoever flinches at every clunk.",
       "delivery": "reveal",
       "beat": "payoff",
       "share": true,
@@ -170,7 +170,7 @@
       "visual": "2D animation: today's quiz (brain teaser, which planet has the shortest day)",
       "quiz": true,
       "anim": "anims/quiz.html",
-      "narration": "Brain teaser: which planet has the shortest day? Mars, Earth, or Jupiter? Comment your guess.",
+      "narration": "Which planet has the shortest day? Mars, Earth, or Jupiter? Comment your guess.",
       "delivery": "curious",
       "headline": "SUNDAY *BRAIN TEASER*",
       "motion": "push",

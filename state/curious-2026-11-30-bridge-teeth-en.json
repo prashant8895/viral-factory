@@ -1,0 +1,61 @@
+{
+  "id": "curious-2026-11-30-bridge-teeth-en",
+  "channel": "curious-en",
+  "date": "2026-11-30",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "seen-but-missed",
+  "episode": null,
+  "hook_text": "WHY DO BRIDGES HAVE *TEETH*?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-11-30-bridge-teeth-en",
+  "duration": 63.61,
+  "quiz": {
+    "theme": "MYTH OR FACT MONDAY",
+    "kind": "general knowledge",
+    "next_topic": "why the AC clears your foggy windscreen in winter",
+    "next_title": "Why AC clears a foggy windscreen",
+    "question": "Goldfish forget everything after three seconds.",
+    "options": {
+      "A": "Myth",
+      "B": "Fact"
+    },
+    "answer": "A",
+    "keywords": {
+      "A": [
+        "myth",
+        "false"
+      ],
+      "B": [
+        "fact",
+        "true"
+      ]
+    },
+    "sources": [
+      "https://www.livescience.com/goldfish-memory.html",
+      "https://www.discoverwildlife.com/animal-facts/fish/goldfish-memory"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-11-28-bottle-feet-en",
+    "names": []
+  },
+  "tests": [
+    "2026-11-23-short-share",
+    "2026-11-23-trend-audio",
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief"
+  ],
+  "trend_audio": true,
+  "picture_style": "illustration",
+  "voice": "clone",
+  "youtube_cut": {
+    "duration": 45.49,
+    "scenes": 6
+  },
+  "instagram_cut": {
+    "duration": 45.49,
+    "test": "2026-11-28-ig-no-quiz"
+  }
+}

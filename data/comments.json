@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T15:48+05:30",
+  "updated": "2026-11-30T23:35+05:30",
   "errors": {},
   "comments": [
     {
@@ -140,34 +140,6 @@
       "video": "curious-2026-11-17-two-flush-buttons-en",
       "hook": "WHY *TWO* FLUSH BUTTONS?",
       "post_id": "t5mthQmowjw",
-      "replied": true
-    },
-    {
-      "comment_id": "UgyJD-YcPV7vwrshUpJ4AaABAg",
-      "author": "@Gargiwatchesvideos",
-      "text": "A",
-      "time": "2026-11-16T15:41:12Z",
-      "likes": 0,
-      "has_our_reply": true,
-      "platform": "youtube",
-      "channel": "curious-en",
-      "video": "curious-2026-11-16-tap-to-pay-en",
-      "hook": "NO BATTERY. HOW DOES IT *PAY*?",
-      "post_id": "wWBQP_fLdAI",
-      "replied": true
-    },
-    {
-      "comment_id": "UgyQVJXbun-fZykyysN4AaABAg",
-      "author": "@ThyCrimsonKnight",
-      "text": "B",
-      "time": "2026-11-16T14:21:31Z",
-      "likes": 0,
-      "has_our_reply": true,
-      "platform": "youtube",
-      "channel": "curious-en",
-      "video": "curious-2026-11-16-tap-to-pay-en",
-      "hook": "NO BATTERY. HOW DOES IT *PAY*?",
-      "post_id": "wWBQP_fLdAI",
       "replied": true
     }
   ]

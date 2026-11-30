@@ -1,0 +1,235 @@
+{
+  "id": "curious-2026-11-30-bridge-teeth",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": true,
+  "date": "2026-11-30",
+  "slot": "23:30",
+  "bucket": "seen-but-missed",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 11302,
+  "tests": [
+    "2026-11-23-short-share",
+    "2026-11-23-trend-audio",
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief"
+  ],
+  "hook_text": "WHY DO BRIDGES HAVE *TEETH*?",
+  "keywords": [
+    "why do bridges have expansion joints",
+    "bridge expansion joint",
+    "metal teeth on bridges"
+  ],
+  "sources": [
+    "https://azdot.gov/adot-blog/expansion-joints-give-bridges-room-breathe",
+    "https://jalopnik.com/2113429/what-highway-bridge-gaps-are-designed-to-do/",
+    "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion",
+    "https://courses.lumenlearning.com/suny-physics/chapter/13-2-thermal-expansion-of-solids-and-liquids/",
+    "https://mbcc.sika.com/en-ae/products/specialty-products-and-brands/watson-bowman-acme/wabo-finger-joint",
+    "https://structurae.net/en/products-services/tensa-flex-rc-sliding-finger-joints"
+  ],
+  "scenes": [
+    {
+      "visual": "close-up illustration, seen from a low angle just above the road, of a steel bridge expansion joint running straight across a grey road from left to right: two steel plates meet in a seam, rounded steel fingers from the near plate slot neatly between rounded steel fingers from the far plate, like two hair combs pushed into each other, the fingers glowing bright warm orange as the brightest thing in the frame, the joint big across the middle of the frame between 40 and 60 percent of the height, a normal-sized car front tyre resting on the road just behind the joint on the right, bridge railings either side, plain soft cool blue sky, nothing in the lower third, no text, no logos",
+      "narration": "Ever hear that *clunk* driving onto a bridge? Those metal teeth... why?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.57,
+          "r": 0.17,
+          "on": "teeth"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-11-30-bridge-teeth/s1.jpg"
+    },
+    {
+      "visual": "illustration of a long road bridge over a calm river on a very hot sunny day, a huge bright sun in the upper part of the sky, wavy heat shimmer lines rising off the bridge deck, the bridge deck glowing bright warm orange as the brightest thing in the frame, bridge big across the middle of the frame between 35 and 65 percent of the height, a few small cars on it, simple pale blue background, no text, no logos",
+      "narration": "Turns out bridges *grow* on hot days. Those teeth are the trick.",
+      "delivery": "light",
+      "beat": "loop",
+      "headline": "BRIDGES *GROW*",
+      "motion": "drift_right",
+      "sfx": "whoosh",
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.55,
+          "y": 0.63,
+          "r": 0.09,
+          "on": "grow"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-11-30-bridge-teeth/s2.jpg",
+      "yt_narration": "Bridges actually *grow* on hot days."
+    },
+    {
+      "visual": "2D animation: side view of a bridge deck (dashed outline) between two banks; a sun rises and the deck stretches toward the right bank, the orange gap closing; counter GROWS (CM) 0 to 84, WINTER then SUMMER, then ALMOST A METRE",
+      "narration": "Heat stretches steel a little. Winter to summer, a kilometre of bridge grows almost a *metre*. So where does it go?",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 1/3: IT *STRETCHES*",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": [],
+      "anim": "anims/bridge-teeth.html",
+      "anim_params": {
+        "mode": "grow",
+        "cm": 84,
+        "label": "ALMOST|A METRE"
+      },
+      "yt_narration": "Winter to summer, a kilometre of steel bridge grows almost a *metre*. Where does it go?"
+    },
+    {
+      "visual": "illustration of a concrete road on a hot day that has buckled upward into a sharp tent-shaped hump where two slabs pushed into each other, jagged cracks across the hump glowing bright warm orange as the brightest thing in the frame, two orange traffic cones beside it, seen from a low angle at road level, the hump big in the middle of the frame between 35 and 65 percent of the height, nothing important in the lower third, simple pale blue sky, no text, no logos",
+      "narration": "Bolt both ends down, and that push has nowhere to go. Concrete *cracks*. Roads buckle. Unless...",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "STEP 2/3: NO *ROOM*",
+      "motion": "push",
+      "sfx": "crash",
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.51,
+          "y": 0.45,
+          "r": 0.12,
+          "on": "cracks"
+        },
+        {
+          "type": "cross",
+          "x": 0.25,
+          "y": 0.55,
+          "on": "buckle"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-11-30-bridge-teeth/s4.jpg"
+    },
+    {
+      "visual": "2D animation: top view of the joint, two steel combs with fingers slid between each other; the gap opens and closes while the fingers never come apart, counter GAP (CM) moves; a tyre rolls across; WHEELS NEVER DROP IN",
+      "narration": "So engineers leave a gap with teeth on both sides. Like laced *fingers*, they slide apart and back.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 3/3: THE *TEETH*",
+      "motion": "push",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/bridge-teeth.html",
+      "anim_params": {
+        "mode": "teeth",
+        "label": "WHEELS NEVER DROP IN"
+      },
+      "yt_narration": "So engineers leave a gap with teeth, like laced *fingers*, sliding apart and back."
+    },
+    {
+      "visual": "illustration seen from low at road level of a friendly family car's front tyre rolling smoothly over a steel bridge expansion joint, the rounded metal teeth from both sides slid between each other under the tyre and glowing bright warm orange as the brightest thing in the frame, the tyre and teeth big in the middle of the frame between 30 and 65 percent of the height, a bridge railing and calm river softly behind, nothing important in the lower third, simple cool blue sky, no text, no logos, no brand, no number plate",
+      "narration": "<short pause> So the teeth let the bridge *breathe*, and tyres never drop in. Send this to whoever flinches at every clunk.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "ROOM TO *BREATHE*",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.63,
+          "y": 0.63,
+          "r": 0.1,
+          "on": "teeth"
+        },
+        {
+          "type": "tick",
+          "x": 0.3,
+          "y": 0.62,
+          "on": "breathe"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-11-30-bridge-teeth/s6.jpg",
+      "yt_narration": "<short pause> So that's why bridges have teeth: room to *breathe*. Send this to whoever flinches at every clunk."
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Saturday's answer: B, ABBA. These legends got it first.",
+      "narration_none": "It was B, ABBA. Nobody got it this time.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (myth or fact, goldfish memory)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Myth or fact? Goldfish forget everything after three seconds. Comment your guess.",
+      "delivery": "curious",
+      "headline": "MYTH OR *FACT*?",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why do bridges have expansion joints? Metal teeth #shorts",
+    "description": "Why do bridges have expansion joints, those metal teeth you clunk over? Heat makes steel and concrete stretch: a steel bridge about a kilometre long can grow by almost a metre between a freezing winter and a hot summer. Lock both ends and that push cracks concrete and buckles roads. So engineers leave gaps, and on long bridges the gap gets steel 'finger' teeth from both sides that slide in and out, so the bridge can move while your tyres roll over a smooth surface.\n\nToday's quiz (Myth or Fact Monday): goldfish forget everything after three seconds. A) Myth B) Fact. Comment your guess 👇\nNext video: Why AC clears a foggy windscreen\n\nSources: Arizona DOT, Jalopnik, OpenStax University Physics, Lumen Physics, Watson Bowman Acme, mageba\nAI visuals\n#shorts #didyouknow #bridges",
+    "tags": [
+      "why do bridges have expansion joints",
+      "bridge expansion joint",
+      "metal teeth on bridges",
+      "finger joint bridge",
+      "why do bridges have gaps",
+      "thermal expansion",
+      "bridge",
+      "bridges",
+      "engineering",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "You've driven over them a hundred times: why do bridges have expansion joints, those metal teeth that go clunk? 🌉\nHeat stretches steel, so a long bridge can grow almost a metre from winter to summer; a bridge expansion joint lets it, and the metal teeth on bridges slide in and out so your tyres never drop into the gap.\nSend this to whoever flinches at every bridge clunk.\n\nSources: Arizona DOT, OpenStax Physics, Watson Bowman Acme\nAI visuals\n#ohthatswhy #bridges #civilengineering #howitworks #everydayscience\n\nToday's quiz (Myth or Fact Monday): goldfish forget everything after three seconds. A) Myth B) Fact. Comment your guess 👇\nNext video: Why AC clears a foggy windscreen"
+  },
+  "facebook": {
+    "description": "Most people think a bridge is one solid, fixed piece. So why do bridges have expansion joints, those metal teeth you clunk over?\nHeat stretches steel: a long bridge can grow almost a metre from winter to summer. Lock it down and the concrete cracks, so engineers leave a gap with steel teeth that slide in and out, and your tyres never drop in. Send this to whoever flinches at every bridge clunk. AI visuals.\n\nToday's quiz (Myth or Fact Monday): goldfish forget everything after three seconds. A) Myth B) Fact. Comment your guess 👇\nNext video: Why AC clears a foggy windscreen"
+  },
+  "quiz": {
+    "theme": "MYTH OR FACT MONDAY",
+    "kind": "general knowledge",
+    "next_topic": "why the AC clears your foggy windscreen in winter",
+    "next_title": "Why AC clears a foggy windscreen",
+    "question": "Goldfish forget everything after three seconds.",
+    "options": {
+      "A": "Myth",
+      "B": "Fact"
+    },
+    "answer": "A",
+    "keywords": {
+      "A": [
+        "myth",
+        "false"
+      ],
+      "B": [
+        "fact",
+        "true"
+      ]
+    },
+    "sources": [
+      "https://www.livescience.com/goldfish-memory.html",
+      "https://www.discoverwildlife.com/animal-facts/fish/goldfish-memory"
+    ]
+  }
+}

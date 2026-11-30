@@ -365,6 +365,25 @@ def pad_to(sa: SceneAudio, seconds: float) -> SceneAudio:
     return SceneAudio(sa.path, (len(frames) // 2 + extra) / sr, sa.words)
 
 
+def tempo(sa: SceneAudio, factor: float) -> SceneAudio:
+    """Play a scene's voice `factor` times faster without changing the pitch (ffmpeg atempo).
+    Word timings shrink with it so captions stay in sync."""
+    import subprocess
+
+    if abs(factor - 1.0) < 1e-4:
+        return sa
+    with wave.open(str(sa.path), "rb") as f:
+        sr = f.getframerate()
+    tmp = sa.path.with_suffix(".tempo.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sa.path), "-filter:a", f"atempo={factor:.5f}",
+                    "-ac", "1", "-ar", str(sr), "-c:a", "pcm_s16le", str(tmp)], check=True)
+    tmp.replace(sa.path)
+    with wave.open(str(sa.path), "rb") as f:
+        duration = f.getnframes() / f.getframerate()
+    words = [Word(w.text, w.start / factor, w.end / factor, w.emph) for w in sa.words]
+    return SceneAudio(sa.path, duration, words)
+
+
 def synthesize(scene: dict, out: Path, voices: dict, speed: float = 1.05, engine: str = "kokoro",
                styles: dict | None = None) -> SceneAudio:
     """Speak one scene. Each speaker gets its own voice; lines are joined with a short gap."""

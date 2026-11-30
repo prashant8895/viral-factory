@@ -498,6 +498,24 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
         if last.duration < _spoken_end(last) + hold:
             scene_audio[-1] = tts.pad_to(last, _spoken_end(last) + hold)
     total = sum(a.duration for a in scene_audio)
+    # 2026-11-30: the 29 Nov video failed three renders at 66.5 / 66.2 / 65.7 s against the 65 s
+    # cap (trimming words barely moves the Gemini voice), so nothing posted. A small overshoot is
+    # now fixed here: the spoken scenes play up to max_auto_tighten (4%) faster, pitch unchanged.
+    # The quiz card keeps its full hold. A bigger overshoot still fails below and needs a cut.
+    limit = cap if is_cut else _max_seconds(job, ch)
+    over = total - (limit - 0.1)
+    if total > limit and scene_audio:
+        body_idx = list(range(len(scene_audio)))
+        if job["scenes"][-1].get("quiz"):
+            body_idx = body_idx[:-1]
+        body = sum(scene_audio[i].duration for i in body_idx)
+        factor = body / (body - over) if body > over else 99.0
+        if factor <= 1.0 + float(ch.get("max_auto_tighten", 0.04)):
+            print(f"[length] {total:.1f} s > {limit:.0f} s cap: speeding the voice up {(factor - 1) * 100:.1f}% "
+                  f"to fit", flush=True)
+            for i in body_idx:
+                scene_audio[i] = tts.tempo(scene_audio[i], factor)
+            total = sum(a.duration for a in scene_audio)
     if is_cut and total > cap + 0.5:
         raise ValueError(f"YouTube cut runs {total:.1f} s; it is capped at {cap:.0f} s (YouTube viewers watch "
                          f"~23 s, so shorter = more of it seen). Cut about {(total - cap) * 2.4:.0f} words with "

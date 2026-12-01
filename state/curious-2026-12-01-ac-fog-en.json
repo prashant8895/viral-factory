@@ -1,0 +1,69 @@
+{
+  "id": "curious-2026-12-01-ac-fog-en",
+  "channel": "curious-en",
+  "date": "2026-12-01",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "WHY DOES *AC* CLEAR FOG?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-12-01-ac-fog-en",
+  "duration": 61.15,
+  "quiz": {
+    "theme": "GUESS THE NUMBER TUESDAY",
+    "kind": "pop culture",
+    "next_topic": "why foil has a shiny side and a dull side",
+    "next_title": "Why foil is shiny on one side",
+    "question": "How many keys does a standard piano have?",
+    "options": {
+      "A": "Under 70",
+      "B": "80 to 90",
+      "C": "Over 100"
+    },
+    "answer": "B",
+    "keywords": {
+      "A": [
+        "under 70",
+        "under seventy",
+        "less than 70"
+      ],
+      "B": [
+        "80 to 90",
+        "88",
+        "eighty"
+      ],
+      "C": [
+        "over 100",
+        "over a hundred",
+        "more than 100"
+      ]
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Piano",
+      "https://www.classicfm.com/discover-music/instruments/piano/why-pianos-have-88-keys/",
+      "https://www.kawaius.com/faq/how-many-keys-are-on-a-piano"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-11-30-bridge-teeth-en",
+    "names": []
+  },
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "illustration",
+  "voice": "clone",
+  "youtube_cut": {
+    "duration": 44.78,
+    "scenes": 6
+  },
+  "instagram_cut": {
+    "duration": 44.78,
+    "test": "2026-11-28-ig-no-quiz"
+  }
+}

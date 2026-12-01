@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Why the car AC clears a foggy windscreen. Clouds-Short style: dark navy, one object, one orange number.
+// params.mode:
+//  "glass": side view. A simple head on the left breathes out warm puffs (orange) that drift to a cold
+//           windscreen pane (dashed outline, icy blue) on the right. Each puff leaves droplets; the glass
+//           fogs up white. Counter "BREATHS" climbs 0 -> params.breaths (default 12).
+//           params.label pops at the end ("FOG = YOUR|BREATH", | = line break).
+//  "coil":  side view of the air duct behind the dashboard. Wet air (dots carrying orange droplets)
+//           flows left to right through a very cold coil (icy zig-zag). Droplets stick to the coil,
+//           grow and drip down a drain pipe out under the car. Air leaving on the right is dry.
+//           A bar "WATER IN THE AIR" drops from full to low. params.label pops at the end.
+// Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',TEAL='#3fc1c9',ICE='#9fe3ff',GREY='#5b6b86',DARK='#0e1828';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>1-Math.pow(1-clamp(t),3), back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const mix=(a,b,k)=>a+(b-a)*k;
+function rnd(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+function bg(){x.fillStyle=NAVY;x.fillRect(0,0,W,H)}
+function drop(px,py,r,col){x.save();x.fillStyle=col;x.beginPath();x.moveTo(px,py-r*1.6);
+  x.bezierCurveTo(px+r*1.1,py-r*0.4,px+r,py+r,px,py+r);x.bezierCurveTo(px-r,py+r,px-r*1.1,py-r*0.4,px,py-r*1.6);x.fill();x.restore()}
+
+// ---------- mode "glass" ----------
+function drawGlass(t,p,P){bg();
+  const N=P.breaths||12, GX=760, GT=470, GB=1180;
+  // windscreen pane, slanted like a real one
+  const fog=ease(prog(p,0.1,0.85));
+  x.save();x.beginPath();x.moveTo(GX-40,GB);x.lineTo(GX+140,GT);x.lineTo(GX+250,GT);x.lineTo(GX+70,GB);x.closePath();
+  x.fillStyle='rgba(159,227,255,.14)';x.fill();
+  x.fillStyle=`rgba(244,241,232,${0.75*fog})`;x.fill();
+  x.setLineDash([24,14]);x.strokeStyle=ICE;x.lineWidth=8;x.stroke();x.restore();
+  txt('COLD GLASS',GX+110,GB+70,48,ICE);
+  // droplets on the glass, more as the fog builds
+  const nd=Math.floor(70*fog);
+  for(let i=0;i<nd;i++){const v=rnd(i),u=rnd(i+99);const yy=mix(GT+30,GB-30,v),xx=mix(GX-40,GX+140,(GB-yy)/(GB-GT))+30+u*120;
+    drop(xx,yy,5+rnd(i+7)*5,'rgba(255,255,255,.9)')}
+  // head on the left
+  const HX=230,HY=820;
+  x.fillStyle='#ffcf9e';x.beginPath();x.arc(HX,HY,110,0,7);x.fill();
+  x.fillStyle=DARK;x.beginPath();x.arc(HX+45,HY-25,12,0,7);x.fill();
+  x.strokeStyle=DARK;x.lineWidth=8;x.beginPath();x.arc(HX+95,HY+40,16,0,7);x.stroke();
+  // breaths: one puff each, travelling to the glass
+  const n=Math.min(N,Math.floor(prog(p,0.05,0.85)*N+0.0001)+ (p>0.05?1:0));
+  const per=0.8/N;
+  for(let i=0;i<N;i++){const s=0.05+i*per,k=prog(p,s,s+per*2.2);if(k<=0||k>=1)continue;
+    const px=mix(HX+130,GX+40,ease(k)),py=HY+40+Math.sin(k*6+i)*30;
+    x.save();x.globalAlpha=1-k*0.6;x.fillStyle=ORA;x.shadowColor=ORA;x.shadowBlur=30;
+    for(let j=0;j<5;j++){x.beginPath();x.arc(px+j*22-44,py+Math.sin(j*2+t*4)*14,26-j*2,0,7);x.fill()}
+    x.restore()}
+  txt('WARM, WET',HX,HY+190,46,ORA);txt('BREATH',HX,HY+245,46,ORA);
+  txt('BREATHS',300,500,54,WHITE);
+  pop(1+0.12*Math.sin(t*8)*(n<N?1:0),300,630,String(Math.min(n,N)),150,ORA);
+  if(p>0.86){const s2=back(prog(p,0.86,0.95)),L=(P.label||'FOG = YOUR|BREATH').split('|');L.forEach((w,i)=>pop(s2,540,1260-(L.length-1-i)*80,w,66,YEL))}
+}
+
+// ---------- mode "coil" ----------
+function drawCoil(t,p,P){bg();
+  const DT=640, DB=980, CX=540;
+  // duct
+  x.fillStyle='rgba(91,107,134,.35)';x.fillRect(0,DT,W,DB-DT);
+  x.strokeStyle=GREY;x.lineWidth=8;x.beginPath();x.moveTo(0,DT);x.lineTo(W,DT);x.moveTo(0,DB);x.lineTo(CX-40,DB);x.moveTo(CX+40,DB);x.lineTo(W,DB);x.stroke();
+  // drain pipe down from the coil
+  x.fillStyle='rgba(91,107,134,.35)';x.fillRect(CX-40,DB,80,190);
+  x.beginPath();x.moveTo(CX-40,DB);x.lineTo(CX-40,DB+190);x.moveTo(CX+40,DB);x.lineTo(CX+40,DB+190);x.stroke();
+  // the cold coil: icy zig-zag, glowing
+  const intro=ease(prog(p,0,0.12));
+  x.save();x.shadowColor=ICE;x.shadowBlur=40*intro;x.strokeStyle=ICE;x.lineWidth=16;x.lineJoin='round';
+  x.beginPath();for(let i=0;i<=8;i++){const yy=DT+30+i*((DB-DT-60)/8);x.lineTo(CX+(i%2?60:-60),yy)}x.stroke();x.restore();
+  txt('VERY COLD COIL',CX,DT-50,54,ICE);
+  // air dots flowing left -> right; left ones carry an orange droplet, it is left on the coil
+  for(let i=0;i<26;i++){const lane=DT+40+rnd(i)*(DB-DT-80),speed=180+rnd(i+5)*80;
+    const xx=((t*speed+rnd(i+11)*W)%(W+80))-40;
+    x.fillStyle=TEAL;x.beginPath();x.arc(xx,lane,14,0,7);x.fill();
+    if(xx<CX-70&&p<0.92)drop(xx+18,lane-12,9,ORA)}
+  // water collecting on the coil, then dripping down the pipe
+  const wet=ease(prog(p,0.15,0.6));
+  for(let i=0;i<Math.floor(14*wet);i++){drop(CX+(rnd(i+3)-0.5)*110,DT+40+rnd(i+21)*(DB-DT-80),10,ORA)}
+  if(p>0.35){for(let i=0;i<4;i++){const k=((t*0.9+i/4)%1);drop(CX,DB+20+k*190,12,ORA)}}
+  // puddle under the car
+  const pud=ease(prog(p,0.4,0.9));
+  x.save();x.fillStyle=ORA;x.globalAlpha=0.85;x.beginPath();x.ellipse(CX,DB+215,40+150*pud,14+16*pud,0,0,7);x.fill();x.restore();
+  if(p>0.45)txt('DRIPS OUT UNDER THE CAR',CX,DB+280,46,WHITE);
+  // labels on the air
+  txt('WET AIR',200,DT+(DB-DT)/2,56,ORA);
+  if(p>0.3)pop(back(prog(p,0.3,0.4)),880,DT+(DB-DT)/2,'DRY AIR',56,WHITE);
+  // water-in-the-air bar
+  const lvl=mix(1,0.2,ease(prog(p,0.2,0.75)));
+  txt('WATER IN THE AIR',CX,425,48,WHITE);
+  x.fillStyle=DARK;x.fillRect(240,465,600,44);x.fillStyle=ORA;x.fillRect(240,465,600*lvl,44);
+  x.strokeStyle=WHITE;x.lineWidth=4;x.strokeRect(240,465,600,44);
+  
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'glass'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.shadowBlur=0;x.setLineDash([]);
+  if(P.mode==='coil')drawCoil(t,p,P);else drawGlass(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

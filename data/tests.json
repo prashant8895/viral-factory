@@ -1,146 +1,164 @@
 {
-  "_about": "Every change to how we make videos is a test here (owner 2026-11-27: if it works keep it, else roll back). factory/analyze.py judges each running test per platform: views at 72 h vs the 7 videos before it started, divided by the change on platforms the test doesn't touch (control), must be x1.10+ with seconds watched and skip/watch % no more than 15% worse; 3+ videos at 24 h under 60% of before = early harm stop. factory/experiments.py then keeps it or flips its `switch` values back automatically and sets needs_undo when `rollback` text needs the script run. Max 2 running per platform. status: running | kept | reverted | dropped. Videos carry the id in their job's \"tests\" list.",
-  "tests": [
+ "_about": "Every change to how we make videos is a test here (owner 2026-11-27: if it works keep it, else roll back). factory/analyze.py judges each running test per platform: views at 72 h vs the 7 videos before it started, divided by the change on platforms the test doesn't touch (control), must be x1.10+ with seconds watched and skip/watch % no more than 15% worse; 3+ videos at 24 h under 60% of before = early harm stop. factory/experiments.py then keeps it or flips its `switch` values back automatically and sets needs_undo when `rollback` text needs the script run. Max 2 running per platform. status: running | kept | reverted | dropped. Videos carry the id in their job's \"tests\" list.",
+ "tests": [
+  {
+   "id": "2026-11-19-why-claim-title",
+   "change": "YouTube title and opening headline lead with the surprising fact as a 'Why...' claim, search phrase kept in the title",
+   "kind": "today",
+   "started": "2026-11-19",
+   "videos": 4,
+   "metric": "YouTube views at 24 h above our 556 median",
+   "status": "dropped",
+   "rec": "curious-2026-11-18#1",
+   "ended": "2026-11-22",
+   "note": "Dropped early on 2026-11-22 (owner's call): early numbers negative (cooker whistle 286 at 72 h vs 1,404 before; YouTube 24 h 99-425 vs 556 target; IG 7.6-11.4 s vs 15 s target) and it ran mixed with the bold picture style, so no clean verdict. Make room for the reach tests."
+  },
+  {
+   "id": "2026-11-19-scene2-answer",
+   "change": "Scene 2 gives one real piece of the answer (first step of the chain) before teasing the rest; never a tease-only scene",
+   "kind": "today",
+   "started": "2026-11-19",
+   "videos": 4,
+   "metric": "Instagram seconds watched from 11 s to 15 s+, skip under 40%",
+   "status": "dropped",
+   "rec": "curious-2026-11-18#2",
+   "ended": "2026-11-22",
+   "note": "Dropped early on 2026-11-22 (owner's call): early numbers negative (cooker whistle 286 at 72 h vs 1,404 before; YouTube 24 h 99-425 vs 556 target; IG 7.6-11.4 s vs 15 s target) and it ran mixed with the bold picture style, so no clean verdict. Make room for the reach tests."
+  },
+  {
+   "id": "2026-11-23-short-share",
+   "change": "Whole video 55-65 s (115-135 spoken words incl. the quiz, 6-8 scenes, quiz card 7 s) plus one explicit 'send this to the friend who...' line right after the reveal and as caption line 3",
+   "kind": "format",
+   "started": "2026-11-23",
+   "videos": 5,
+   "metric": "Instagram skip under 35%, Instagram seconds watched 15 s+, shares per 1k 2+, views at 72 h above the 1,404 median",
+   "status": "kept",
+   "rec": "owner 2026-11-22 (chat)",
+   "platforms": [
+    "instagram",
+    "facebook"
+   ],
+   "scope_note": "Judged on Instagram + Facebook only from 2026-11-27: YouTube now gets its own cut (test 2026-11-27-youtube-cut).",
+   "switch": [
     {
-      "id": "2026-11-19-why-claim-title",
-      "change": "YouTube title and opening headline lead with the surprising fact as a 'Why...' claim, search phrase kept in the title",
-      "kind": "today",
-      "started": "2026-11-19",
-      "videos": 4,
-      "metric": "YouTube views at 24 h above our 556 median",
-      "status": "dropped",
-      "rec": "curious-2026-11-18#1",
-      "ended": "2026-11-22",
-      "note": "Dropped early on 2026-11-22 (owner's call): early numbers negative (cooker whistle 286 at 72 h vs 1,404 before; YouTube 24 h 99-425 vs 556 target; IG 7.6-11.4 s vs 15 s target) and it ran mixed with the bold picture style, so no clean verdict. Make room for the reach tests."
+     "file": "channels/curious-en/channel.json",
+     "path": "engagement.share_ask.since",
+     "off": "9999-12-31"
     },
     {
-      "id": "2026-11-19-scene2-answer",
-      "change": "Scene 2 gives one real piece of the answer (first step of the chain) before teasing the rest; never a tease-only scene",
-      "kind": "today",
-      "started": "2026-11-19",
-      "videos": 4,
-      "metric": "Instagram seconds watched from 11 s to 15 s+, skip under 40%",
-      "status": "dropped",
-      "rec": "curious-2026-11-18#2",
-      "ended": "2026-11-22",
-      "note": "Dropped early on 2026-11-22 (owner's call): early numbers negative (cooker whistle 286 at 72 h vs 1,404 before; YouTube 24 h 99-425 vs 556 target; IG 7.6-11.4 s vs 15 s target) and it ran mixed with the bold picture style, so no clean verdict. Make room for the reach tests."
-    },
-    {
-      "id": "2026-11-23-short-share",
-      "change": "Whole video 55-65 s (115-135 spoken words incl. the quiz, 6-8 scenes, quiz card 7 s) plus one explicit 'send this to the friend who...' line right after the reveal and as caption line 3",
-      "kind": "format",
-      "started": "2026-11-23",
-      "videos": 5,
-      "metric": "Instagram skip under 35%, Instagram seconds watched 15 s+, shares per 1k 2+, views at 72 h above the 1,404 median",
-      "status": "kept",
-      "rec": "owner 2026-11-22 (chat)",
-      "platforms": [
-        "instagram",
-        "facebook"
-      ],
-      "scope_note": "Judged on Instagram + Facebook only from 2026-11-27: YouTube now gets its own cut (test 2026-11-27-youtube-cut).",
-      "switch": [
-        {
-          "file": "channels/curious-en/channel.json",
-          "path": "engagement.share_ask.since",
-          "off": "9999-12-31"
-        },
-        {
-          "file": "channels/curious-en/channel.json",
-          "path": "engagement.max_seconds.since",
-          "off": "9999-12-31"
-        }
-      ],
-      "rollback": "prompts/script.md + playbook: full video back to the pre-23-Nov length (60-89 s is fine, Prashant 2026-11-18; spoken words up to ~170), drop the 'send this to the friend who...' scene and caption line 3.",
-      "ended": "2026-12-01",
-      "result": "Instagram views x0.93 vs before (untouched platforms x1.66, context only): doesn't work; Facebook views x1.42 vs before (untouched platforms x1.66, context only): works",
-      "told": true
-    },
-    {
-      "id": "2026-11-23-trend-audio",
-      "change": "Instagram only: today's top trending licensed track from the Instagram Audio API attached muted (audio_volume 0) under our voice",
-      "kind": "format",
-      "started": "2026-11-23",
-      "videos": 5,
-      "metric": "Instagram views at 24 h above the 129 median of 12-22 Nov (Instagram only; YouTube/Facebook unchanged act as control)",
-      "status": "reverted",
-      "rec": "owner 2026-11-22 (chat)",
-      "platforms": [
-        "instagram"
-      ],
-      "switch": [
-        {
-          "file": "channels/curious-en/channel.json",
-          "path": "instagram_trend_audio.on",
-          "off": false
-        }
-      ],
-      "ended": "2026-12-01",
-      "result": "Instagram views x0.93 vs before (untouched platforms x1.54, context only): doesn't work",
-      "rolled_back": [
-        "channels/curious-en/channel.json instagram_trend_audio.on: True -> False"
-      ],
-      "told": true
-    },
-    {
-      "id": "2026-11-27-youtube-cut",
-      "change": "YouTube only: its own 30-45 s cut of the same video (no shoutout or quiz card, closing line loops back into the opening); Instagram and Facebook keep the full video",
-      "kind": "format",
-      "platforms": [
-        "youtube"
-      ],
-      "started": "2026-11-27",
-      "videos": 5,
-      "metric": "YouTube only: views at 72 h above the 507 median of the 7 videos before, YouTube watch % 60%+ (was 32-40% on the full video), seconds watched not below 20 s",
-      "status": "running",
-      "rec": "owner 2026-11-27 (chat): keep Facebook the same, boost YouTube, separate versions per platform are fine",
-      "switch": [
-        {
-          "file": "channels/curious-en/channel.json",
-          "path": "youtube_cut.on",
-          "off": false
-        }
-      ],
-      "rollback": "prompts/script.md step 5e and the playbook 'YouTube cut' row: mark them paused (jobs may keep yt fields; the render ignores them when off).",
-      "note_2026_11_28": "Prashant: the half-sentence loop ending sounded like the video was cut off. From 28 Nov the cut ends on a complete closing sentence plus a 1.5 s hold; video 1 (receipt) used the old ending."
-    },
-    {
-      "id": "2026-11-28-ig-no-quiz",
-      "change": "Instagram only: post the short 30-45 s cut (no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment; Facebook keeps the full video with the quiz",
-      "kind": "format",
-      "platforms": [
-        "instagram"
-      ],
-      "started": "2026-11-28",
-      "videos": 5,
-      "metric": "Instagram only: views at 72 h above the 120 median of the 7 videos before (x1.10+), seconds watched not more than 15% worse, likes per 1k up",
-      "status": "running",
-      "rec": "Prashant 2026-11-28 (chat): 'Instagram videos have gone for a toss. No likes, no new followers. Do something about it'",
-      "why": "Instagram breakouts all came before 13 Nov (2,135 / 1,253 / 602); since the quiz and 'comment A or B, first 3 right get a shoutout' started on 13 Nov, 0 of 14 videos passed 240 views, even fog lights (21 s watched, 29% skip) and two flush buttons (22 s). Meta's engagement-bait rules demote posts that ask for specific comments or reward them.",
-      "note": "Starts while short-share and trend-audio are still waiting for their 72 h verdicts (both have their 5 videos made); Prashant asked for action now.",
-      "switch": [
-        {
-          "file": "channels/curious-en/channel.json",
-          "path": "instagram_cut.on",
-          "off": false
-        }
-      ]
-    },
-    {
-      "id": "2026-11-28-fb-wrong-belief",
-      "change": "Facebook caption only: line 1 states the common wrong belief about the object in plain words, then the question (e.g. 'Most people think the bumps under a soda bottle bottom are just for looks. So why...?'). Instagram and YouTube captions unchanged.",
-      "kind": "today",
-      "platforms": [
-        "facebook"
-      ],
-      "started": "2026-11-28",
-      "videos": 4,
-      "metric": "Facebook views at 72 h at least x1.10 the last 7 Facebook videos, seconds watched not lower",
-      "status": "running",
-      "rec": "curious-2026-11-28#1",
-      "why": "Facebook reach follows seconds watched (rank +0.55 over 23 videos; hits 10.2 s vs 4.4 s typical), and both Facebook breakouts (toothpaste square, fog lights) open by naming what people wrongly think about something they own.",
-      "note": "Self-started at the noon run (no answer on the slate by noon; Facebook had one free test slot). Prashant 2026-11-27: 'if it works, great, or else roll back'.",
-      "rollback": "Facebook caption goes back to line 1 = the hook question (playbook 'Caption (IG/FB)')"
+     "file": "channels/curious-en/channel.json",
+     "path": "engagement.max_seconds.since",
+     "off": "9999-12-31"
     }
-  ]
+   ],
+   "rollback": "prompts/script.md + playbook: full video back to the pre-23-Nov length (60-89 s is fine, Prashant 2026-11-18; spoken words up to ~170), drop the 'send this to the friend who...' scene and caption line 3.",
+   "ended": "2026-12-01",
+   "result": "Instagram views x0.93 vs before (untouched platforms x1.66, context only): doesn't work; Facebook views x1.42 vs before (untouched platforms x1.66, context only): works",
+   "told": true
+  },
+  {
+   "id": "2026-11-23-trend-audio",
+   "change": "Instagram only: today's top trending licensed track from the Instagram Audio API attached muted (audio_volume 0) under our voice",
+   "kind": "format",
+   "started": "2026-11-23",
+   "videos": 5,
+   "metric": "Instagram views at 24 h above the 129 median of 12-22 Nov (Instagram only; YouTube/Facebook unchanged act as control)",
+   "status": "reverted",
+   "rec": "owner 2026-11-22 (chat)",
+   "platforms": [
+    "instagram"
+   ],
+   "switch": [
+    {
+     "file": "channels/curious-en/channel.json",
+     "path": "instagram_trend_audio.on",
+     "off": false
+    }
+   ],
+   "ended": "2026-12-01",
+   "result": "Instagram views x0.93 vs before (untouched platforms x1.54, context only): doesn't work",
+   "rolled_back": [
+    "channels/curious-en/channel.json instagram_trend_audio.on: True -> False"
+   ],
+   "told": true
+  },
+  {
+   "id": "2026-11-27-youtube-cut",
+   "change": "YouTube only: its own 30-45 s cut of the same video (no shoutout or quiz card, closing line loops back into the opening); Instagram and Facebook keep the full video",
+   "kind": "format",
+   "platforms": [
+    "youtube"
+   ],
+   "started": "2026-11-27",
+   "videos": 5,
+   "metric": "YouTube only: views at 72 h above the 507 median of the 7 videos before, YouTube watch % 60%+ (was 32-40% on the full video), seconds watched not below 20 s",
+   "status": "running",
+   "rec": "owner 2026-11-27 (chat): keep Facebook the same, boost YouTube, separate versions per platform are fine",
+   "switch": [
+    {
+     "file": "channels/curious-en/channel.json",
+     "path": "youtube_cut.on",
+     "off": false
+    }
+   ],
+   "rollback": "prompts/script.md step 5e and the playbook 'YouTube cut' row: mark them paused (jobs may keep yt fields; the render ignores them when off).",
+   "note_2026_11_28": "Prashant: the half-sentence loop ending sounded like the video was cut off. From 28 Nov the cut ends on a complete closing sentence plus a 1.5 s hold; video 1 (receipt) used the old ending."
+  },
+  {
+   "id": "2026-11-28-ig-no-quiz",
+   "change": "Instagram only: post the short 30-45 s cut (no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment; Facebook keeps the full video with the quiz",
+   "kind": "format",
+   "platforms": [
+    "instagram"
+   ],
+   "started": "2026-11-28",
+   "videos": 5,
+   "metric": "Instagram only: views at 72 h above the 120 median of the 7 videos before (x1.10+), seconds watched not more than 15% worse, likes per 1k up",
+   "status": "running",
+   "rec": "Prashant 2026-11-28 (chat): 'Instagram videos have gone for a toss. No likes, no new followers. Do something about it'",
+   "why": "Instagram breakouts all came before 13 Nov (2,135 / 1,253 / 602); since the quiz and 'comment A or B, first 3 right get a shoutout' started on 13 Nov, 0 of 14 videos passed 240 views, even fog lights (21 s watched, 29% skip) and two flush buttons (22 s). Meta's engagement-bait rules demote posts that ask for specific comments or reward them.",
+   "note": "Starts while short-share and trend-audio are still waiting for their 72 h verdicts (both have their 5 videos made); Prashant asked for action now.",
+   "switch": [
+    {
+     "file": "channels/curious-en/channel.json",
+     "path": "instagram_cut.on",
+     "off": false
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28-fb-wrong-belief",
+   "change": "Facebook caption only: line 1 states the common wrong belief about the object in plain words, then the question (e.g. 'Most people think the bumps under a soda bottle bottom are just for looks. So why...?'). Instagram and YouTube captions unchanged.",
+   "kind": "today",
+   "platforms": [
+    "facebook"
+   ],
+   "started": "2026-11-28",
+   "videos": 4,
+   "metric": "Facebook views at 72 h at least x1.10 the last 7 Facebook videos, seconds watched not lower",
+   "status": "running",
+   "rec": "curious-2026-11-28#1",
+   "why": "Facebook reach follows seconds watched (rank +0.55 over 23 videos; hits 10.2 s vs 4.4 s typical), and both Facebook breakouts (toothpaste square, fog lights) open by naming what people wrongly think about something they own.",
+   "note": "Self-started at the noon run (no answer on the slate by noon; Facebook had one free test slot). Prashant 2026-11-27: 'if it works, great, or else roll back'.",
+   "rollback": "Facebook caption goes back to line 1 = the hook question (playbook 'Caption (IG/FB)')"
+  },
+  {
+   "id": "2026-12-01-you-moment-opener",
+   "change": "Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening.",
+   "kind": "today",
+   "platforms": [
+    "instagram",
+    "facebook"
+   ],
+   "started": "2026-12-01",
+   "videos": 5,
+   "metric": "Instagram skip at or under 34% (now ~38%) and Facebook seconds watched 7.7 s+ (typical 5.2 s)",
+   "status": "running",
+   "rec": "curious-2026-12-01#1",
+   "why": "Instagram's two breakouts (escalator 2,129, back-window lines 1,250) both open by talking to the viewer about something they do or have seen, skip 34% and 31% vs 45% typical; Facebook hits toothpaste (6,131) and key (1,073) open the same way and held 12.5 s and 7.7 s vs 5.3 s typical.",
+   "note": "Self-started at the noon run (no answer on the slate by noon; Instagram and Facebook each had one free test slot). Prashant 2026-11-27: 'if it works, great, or else roll back'.",
+   "switch": null,
+   "rollback": "Go back to opening on the object or the question itself (playbook section 4, line 1 rule)."
+  }
+ ]
 }

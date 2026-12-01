@@ -1,0 +1,190 @@
+{
+  "id": "curious-2026-12-01-ac-fog",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-01",
+  "slot": "23:30",
+  "bucket": "how it works",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12012,
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "hook_text": "WHY DOES *AC* CLEAR FOG?",
+  "keywords": [
+    "why does ac clear foggy windshield",
+    "car windows fog up",
+    "defog windscreen"
+  ],
+  "sources": [
+    "https://www.jalopnik.com/2104200/car-defrost-air-conditioner-hvac",
+    "https://www.cars.com/articles/2014/11/why-do-my-cars-windows-fog-up",
+    "https://van.physics.illinois.edu/qa/listing.php?id=1511",
+    "https://energyvanguard.com/blog/defogging-your-car-windshield-psychrometrics",
+    "https://www.oreillyauto.com/how-to-hub/car-leaking-water",
+    "https://www.consumerreports.org/car-safety/how-to-clear-up-foggy-car-windshield-windows"
+  ],
+  "scenes": [
+    {
+      "visual": "illustration from the driver's seat of a car on a cold winter morning, the whole inside of the windscreen misted over with soft white fog so the snowy street outside is blurred, a hand in a woolly glove reaching to the dashboard where the air conditioning button glows bright warm orange as the brightest thing in the frame, the windscreen big across the upper-middle of the frame between 25 and 55 percent of the height, the dashboard and the glowing button between 55 and 68 percent, cool blue-grey colours everywhere else, nothing important in the lower third, no text, no logos, no letters on the button",
+      "narration": "Freezing morning, your windscreen's fogged up. So why does the *AC* clear it?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "side-view illustration inside a car of a friendly cartoon driver in a winter coat and scarf breathing out a soft visible puff of warm breath that drifts towards the cold windscreen, the puff glowing bright warm orange as the brightest thing in the frame, where the puff meets the glass a patch of white mist is spreading, the driver's face and the windscreen big in the middle of the frame between 30 and 65 percent of the height, cool blue snowy morning outside, simple background, nothing important in the lower third, no text, no logos",
+      "narration": "That fog? It's mostly *you*. Your breath. And the fix sounds backwards.",
+      "delivery": "light",
+      "beat": "loop",
+      "headline": "IT'S YOUR *BREATH*",
+      "motion": "drift_right",
+      "sfx": "whoosh",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: a simple head breathes warm orange puffs at a cold windscreen pane (dashed icy outline); each puff leaves droplets, the glass fogs white; counter BREATHS 0 to 12; FOG = YOUR BREATH",
+      "narration": "Warm, wet breath hits the cold glass, cools, and drops its water. Like a cold can *sweating*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 1/3: COLD *GLASS*",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": [],
+      "anim": "anims/ac-fog.html",
+      "anim_params": {
+        "mode": "glass",
+        "breaths": 12,
+        "label": "FOG = YOUR|BREATH"
+      }
+    },
+    {
+      "visual": "cutaway illustration of a car dashboard with the front panel cut open to show the hidden air conditioning unit behind it: a fan pushing air through a box with a frosty zig-zag metal cooling coil inside, the coil glowing icy blue-white with a bright warm orange outline as the brightest thing in the frame, small water droplets beading on the coil, the cutaway big in the middle of the frame between 30 and 65 percent of the height, plain dark cool background, nothing important in the lower third, no text, no logos",
+      "narration": "So, more heat? Here's the weird part. Your air goes past a really cold *coil* first.",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "STEP 2/3: A *COLD* COIL",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: wet air flows through a very cold coil in the duct; droplets stick to the coil and drip down a pipe into a puddle under the car; air leaving is dry; bar WATER IN THE AIR drops",
+      "narration": "That coil *sweats* too. Your air's water drips out under the car... but the glass?",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "THE COIL *SWEATS*",
+      "motion": "push",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/ac-fog.html",
+      "anim_params": {
+        "mode": "coil"
+      }
+    },
+    {
+      "visual": "illustration from the driver's seat of a car windscreen clearing from the bottom up: warm air blowing up from the dashboard vents along the glass, shown as soft flowing streaks glowing bright warm orange as the brightest thing in the frame, the bottom half of the glass already crystal clear showing a sunny snowy street, the top still a little misty, the windscreen big in the middle of the frame between 25 and 65 percent of the height, cool blue-white colours elsewhere, nothing important in the lower third, no text, no logos",
+      "narration": "Warmed up, that *dry* air soaks the fog off. <short pause> The AC clears fog by making its own. Send this to whoever blasts the heat.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "STEP 3/3: WARM *DRY* AIR",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": [],
+      "yt_narration": "Warmed up, that *dry* air soaks the fog off. <short pause> The AC clears fog by making its own. Send this to whoever blasts the heat."
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Yesterday's answer: A, myth. These legends got it first.",
+      "narration_none": "It was A, a myth. Nobody got it this time.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (guess the number, piano keys)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Piano keys: under seventy, eighty to ninety, or over a hundred? Comment your guess.",
+      "delivery": "curious",
+      "headline": "GUESS THE *NUMBER*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why does AC clear a foggy windshield? #shorts",
+    "description": "Why does AC clear a foggy windshield (windscreen) on a cold morning? The fog is mostly your own breath: warm, wet air touches the cold glass, cools, and its water turns back into tiny droplets. The AC fixes it by doing the same thing on purpose, out of sight: it pushes the air past a very cold coil behind the dashboard, the water condenses on the coil and drains out under the car. The heater then warms that dry air, and warm dry air soaks the droplets off the glass. In most cars the defrost setting switches the AC on for you.\n\nToday's quiz (Guess the Number Tuesday): how many keys does a standard piano have? A) Under 70 B) 80 to 90 C) Over 100. Comment your guess 👇\nNext video: Why foil is shiny on one side\n\nSources: Jalopnik, Cars.com, University of Illinois Physics Van, Energy Vanguard, O'Reilly Auto Parts, Consumer Reports\nAI visuals\n#shorts #didyouknow #car",
+    "tags": [
+      "why does ac clear foggy windshield",
+      "car windows fog up",
+      "defog windscreen",
+      "foggy windshield",
+      "how to defog car windows",
+      "car ac in winter",
+      "condensation",
+      "car",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Freezing morning, your windscreen's all misted: why does AC clear a foggy windshield, when it blows cold? 🚗\nWhen car windows fog up, it's your warm breath condensing on cold glass; to defog the windscreen, the AC pulls that water out on a very cold coil (it drips out under the car), then the heater warms the now-dry air and it soaks the fog away.\nSend this to whoever just blasts the heat and waits.\n\nSources: Jalopnik, Cars.com, University of Illinois Physics Van\nAI visuals\n#ohthatswhy #car #winterdriving #howitworks #everydayscience\n\nToday's quiz (Guess the Number Tuesday): how many keys does a standard piano have? A) Under 70 B) 80 to 90 C) Over 100. Comment your guess 👇\nNext video: Why foil is shiny on one side"
+  },
+  "facebook": {
+    "description": "Most people think hot air is what clears a fogged-up windscreen. So why does AC clear a foggy windshield even on a freezing morning?\nThe fog is your own warm breath condensing on the cold glass. The AC pulls that water out of the air on a very cold coil (it drips out under the car), then the heater warms the dry air and it soaks the fog right off. Send this to whoever just blasts the heat and waits. AI visuals.\n\nToday's quiz (Guess the Number Tuesday): how many keys does a standard piano have? A) Under 70 B) 80 to 90 C) Over 100. Comment your guess 👇\nNext video: Why foil is shiny on one side"
+  },
+  "quiz": {
+    "theme": "GUESS THE NUMBER TUESDAY",
+    "kind": "pop culture",
+    "next_topic": "why foil has a shiny side and a dull side",
+    "next_title": "Why foil is shiny on one side",
+    "question": "How many keys does a standard piano have?",
+    "options": {
+      "A": "Under 70",
+      "B": "80 to 90",
+      "C": "Over 100"
+    },
+    "answer": "B",
+    "keywords": {
+      "A": [
+        "under 70",
+        "under seventy",
+        "less than 70"
+      ],
+      "B": [
+        "80 to 90",
+        "88",
+        "eighty"
+      ],
+      "C": [
+        "over 100",
+        "over a hundred",
+        "more than 100"
+      ]
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Piano",
+      "https://www.classicfm.com/discover-music/instruments/piano/why-pianos-have-88-keys/",
+      "https://www.kawaius.com/faq/how-many-keys-are-on-a-piano"
+    ]
+  }
+}

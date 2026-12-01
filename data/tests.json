@@ -32,7 +32,7 @@
       "started": "2026-11-23",
       "videos": 5,
       "metric": "Instagram skip under 35%, Instagram seconds watched 15 s+, shares per 1k 2+, views at 72 h above the 1,404 median",
-      "status": "running",
+      "status": "kept",
       "rec": "owner 2026-11-22 (chat)",
       "platforms": [
         "instagram",
@@ -51,7 +51,9 @@
           "off": "9999-12-31"
         }
       ],
-      "rollback": "prompts/script.md + playbook: full video back to the pre-23-Nov length (60-89 s is fine, Prashant 2026-11-18; spoken words up to ~170), drop the 'send this to the friend who...' scene and caption line 3."
+      "rollback": "prompts/script.md + playbook: full video back to the pre-23-Nov length (60-89 s is fine, Prashant 2026-11-18; spoken words up to ~170), drop the 'send this to the friend who...' scene and caption line 3.",
+      "ended": "2026-12-01",
+      "result": "Instagram views x0.93 vs before (untouched platforms x1.66, context only): doesn't work; Facebook views x1.42 vs before (untouched platforms x1.66, context only): works"
     },
     {
       "id": "2026-11-23-trend-audio",
@@ -60,7 +62,7 @@
       "started": "2026-11-23",
       "videos": 5,
       "metric": "Instagram views at 24 h above the 129 median of 12-22 Nov (Instagram only; YouTube/Facebook unchanged act as control)",
-      "status": "running",
+      "status": "reverted",
       "rec": "owner 2026-11-22 (chat)",
       "platforms": [
         "instagram"
@@ -71,6 +73,11 @@
           "path": "instagram_trend_audio.on",
           "off": false
         }
+      ],
+      "ended": "2026-12-01",
+      "result": "Instagram views x0.93 vs before (untouched platforms x1.54, context only): doesn't work",
+      "rolled_back": [
+        "channels/curious-en/channel.json instagram_trend_audio.on: True -> False"
       ]
     },
     {

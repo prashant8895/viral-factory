@@ -91,7 +91,7 @@
   },
   "style_note": "2026-11-23: back to the 12-18 Nov illustration style (soft flat colours, cream background). The bold saturated style from 19 Nov had median 24 h views 762 vs 1,295 and Instagram seconds falling 11.4 -> 6.9 s.",
   "instagram_trend_audio": {
-    "on": true,
+    "on": false,
     "since": "2026-11-23",
     "audio_volume": 0,
     "test": "2026-11-23-trend-audio",

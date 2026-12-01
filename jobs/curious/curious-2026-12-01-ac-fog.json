@@ -4,7 +4,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-01",
   "slot": "23:30",
   "bucket": "how it works",
@@ -39,7 +39,23 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.51,
+          "y": 0.63,
+          "r": 0.08,
+          "on": "AC"
+        },
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.33,
+          "r": 0.14,
+          "on": "fogged"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-01-ac-fog/s1.jpg"
     },
     {
       "visual": "side-view illustration inside a car of a friendly cartoon driver in a winter coat and scarf breathing out a soft visible puff of warm breath that drifts towards the cold windscreen, the puff glowing bright warm orange as the brightest thing in the frame, where the puff meets the glass a patch of white mist is spreading, the driver's face and the windscreen big in the middle of the frame between 30 and 65 percent of the height, cool blue snowy morning outside, simple background, nothing important in the lower third, no text, no logos",
@@ -49,7 +65,16 @@
       "headline": "IT'S YOUR *BREATH*",
       "motion": "drift_right",
       "sfx": "whoosh",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.46,
+          "y": 0.5,
+          "r": 0.1,
+          "on": "breath"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-01-ac-fog/s2.jpg"
     },
     {
       "visual": "2D animation: a simple head breathes warm orange puffs at a cold windscreen pane (dashed icy outline); each puff leaves droplets, the glass fogs white; counter BREATHS 0 to 12; FOG = YOUR BREATH",
@@ -75,7 +100,16 @@
       "headline": "STEP 2/3: A *COLD* COIL",
       "motion": "push",
       "sfx": "riser",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.59,
+          "y": 0.5,
+          "r": 0.16,
+          "on": "coil"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-01-ac-fog/s4.jpg"
     },
     {
       "visual": "2D animation: wet air flows through a very cold coil in the duct; droplets stick to the coil and drip down a pipe into a puddle under the car; air leaving is dry; bar WATER IN THE AIR drops",
@@ -100,8 +134,23 @@
       "headline": "STEP 3/3: WARM *DRY* AIR",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": [],
-      "yt_narration": "Warmed up, that *dry* air soaks the fog off. <short pause> The AC clears fog by making its own. Send this to whoever blasts the heat."
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.52,
+          "y": 0.53,
+          "r": 0.14,
+          "on": "dry"
+        },
+        {
+          "type": "tick",
+          "x": 0.8,
+          "y": 0.52,
+          "on": "off"
+        }
+      ],
+      "yt_narration": "Warmed up, that *dry* air soaks the fog off. <short pause> The AC clears fog by making its own. Send this to whoever blasts the heat.",
+      "image": "jobs/curious/pics/curious-2026-12-01-ac-fog/s6.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",

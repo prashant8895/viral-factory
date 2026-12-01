@@ -53,7 +53,8 @@
       ],
       "rollback": "prompts/script.md + playbook: full video back to the pre-23-Nov length (60-89 s is fine, Prashant 2026-11-18; spoken words up to ~170), drop the 'send this to the friend who...' scene and caption line 3.",
       "ended": "2026-12-01",
-      "result": "Instagram views x0.93 vs before (untouched platforms x1.66, context only): doesn't work; Facebook views x1.42 vs before (untouched platforms x1.66, context only): works"
+      "result": "Instagram views x0.93 vs before (untouched platforms x1.66, context only): doesn't work; Facebook views x1.42 vs before (untouched platforms x1.66, context only): works",
+      "told": true
     },
     {
       "id": "2026-11-23-trend-audio",
@@ -78,7 +79,8 @@
       "result": "Instagram views x0.93 vs before (untouched platforms x1.54, context only): doesn't work",
       "rolled_back": [
         "channels/curious-en/channel.json instagram_trend_audio.on: True -> False"
-      ]
+      ],
+      "told": true
     },
     {
       "id": "2026-11-27-youtube-cut",

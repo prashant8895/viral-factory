@@ -55,5 +55,26 @@
   "instagram_cut": {
     "duration": 43.71,
     "test": "2026-11-28-ig-no-quiz"
-  }
+  },
+  "platforms": {
+    "youtube": {
+      "id": "uWr0wnCQpzc",
+      "url": "https://youtube.com/shorts/uWr0wnCQpzc",
+      "privacy": "public",
+      "cut": "short",
+      "posted_at": "2026-12-02T23:28+05:30"
+    },
+    "instagram": {
+      "id": "18122662369959579",
+      "url": "https://www.instagram.com/reel/DgdJeMcAbVV/",
+      "cut": "short",
+      "posted_at": "2026-12-02T23:30+05:30"
+    },
+    "facebook": {
+      "id": "976415728679899",
+      "url": "https://www.facebook.com/reel/976415728679899",
+      "posted_at": "2026-12-02T23:30+05:30"
+    }
+  },
+  "errors": {}
 }

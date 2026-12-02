@@ -1,8 +1,10 @@
 {
   "id": "curious-2026-12-02-foil-shiny",
   "channel": "curious",
-  "languages": ["en"],
-  "publish": false,
+  "languages": [
+    "en"
+  ],
+  "publish": true,
   "date": "2026-12-02",
   "slot": "23:30",
   "bucket": "seen-but-missed",
@@ -36,7 +38,23 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.45,
+          "y": 0.54,
+          "r": 0.09,
+          "on": "shines"
+        },
+        {
+          "type": "ring",
+          "x": 0.75,
+          "y": 0.61,
+          "r": 0.08,
+          "on": "dull"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-02-foil-shiny/s1.jpg"
     },
     {
       "visual": "illustration of a friendly cartoon home cook in an apron in a kitchen, holding up a baking tray lined with kitchen foil and frowning thoughtfully at it as if choosing which side should face up, the foil on the tray glinting bright warm orange-gold as the brightest thing in the frame, the cook's face and the tray big in the middle of the frame between 30 and 65 percent of the height, simple cool blue-grey kitchen background with an oven, nothing important in the top fifth or the lower third, no text, no logos",
@@ -46,7 +64,22 @@
       "headline": "SHINY SIDE *UP*?",
       "motion": "drift_right",
       "sfx": "whoosh",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.63,
+          "y": 0.6,
+          "r": 0.09,
+          "on": "shiny"
+        },
+        {
+          "type": "cross",
+          "x": 0.82,
+          "y": 0.6,
+          "on": "same"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-02-foil-shiny/s2.jpg"
     },
     {
       "visual": "2D animation: a thick metal block slides between two big steel rollers again and again, coming out thinner each pass; counter SQUEEZE 1 to 5; the thin sheet gets a tear; TOO THIN?",
@@ -58,7 +91,11 @@
       "sfx": "tick",
       "overlays": [],
       "anim": "anims/foil.html",
-      "anim_params": {"mode": "squeeze", "passes": 5, "label": "TOO THIN?"}
+      "anim_params": {
+        "mode": "squeeze",
+        "passes": 5,
+        "label": "TOO THIN?"
+      }
     },
     {
       "visual": "cutaway illustration of a factory rolling mill seen from the side: two huge polished steel rollers, one above the other, with two thin silver sheets of foil stacked together and feeding between them as one, the polished rollers gleaming with a bright warm orange rim light as the brightest thing in the frame, the rollers and the stacked sheets big in the middle of the frame between 30 and 65 percent of the height, plain dark cool blue factory background, nothing important in the top fifth or the lower third, no people, no text, no logos",
@@ -68,7 +105,16 @@
       "headline": "STEP 2/3: *TWO* AT ONCE",
       "motion": "push",
       "sfx": "riser",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.54,
+          "r": 0.08,
+          "on": "two"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-02-foil-shiny/s4.jpg"
     },
     {
       "visual": "2D animation: two thin sheets go through polished rollers stacked; the outer faces come out glinting, the faces pressed together come out matte; the sheets peel apart: SHINY outside, DULL inside; SHEETS 2",
@@ -80,7 +126,10 @@
       "sfx": "ding",
       "overlays": [],
       "anim": "anims/foil.html",
-      "anim_params": {"mode": "double", "label": "TOASTED SANDWICH"}
+      "anim_params": {
+        "mode": "double",
+        "label": "TOASTED SANDWICH"
+      }
     },
     {
       "visual": "close-up illustration of two sheets of kitchen foil being gently peeled apart by two hands, like opening a sandwich: the outer faces of both sheets bright mirror-like silver catching a warm orange-gold glint as the brightest thing in the frame, the two inner faces that were pressed together flat matte grey, the hands and the sheets big in the middle of the frame between 30 and 65 percent of the height, plain soft cool blue background, nothing important in the top fifth or the lower third, no text, no logos",
@@ -92,7 +141,16 @@
       "headline": "THE *HIDDEN* SIDE",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.48,
+          "r": 0.1,
+          "on": "dull"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-02-foil-shiny/s6.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",
@@ -155,8 +213,12 @@
     },
     "answer": "A",
     "keywords": {
-      "A": ["venus"],
-      "B": ["mercury"]
+      "A": [
+        "venus"
+      ],
+      "B": [
+        "mercury"
+      ]
     },
     "sources": [
       "https://science.nasa.gov/venus/facts",

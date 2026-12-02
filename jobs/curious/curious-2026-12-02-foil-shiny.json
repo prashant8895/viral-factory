@@ -79,7 +79,8 @@
           "on": "same"
         }
       ],
-      "image": "jobs/curious/pics/curious-2026-12-02-foil-shiny/s2.jpg"
+      "image": "jobs/curious/pics/curious-2026-12-02-foil-shiny/s2.jpg",
+      "yt": false
     },
     {
       "visual": "2D animation: a thick metal block slides between two big steel rollers again and again, coming out thinner each pass; counter SQUEEZE 1 to 5; the thin sheet gets a tear; TOO THIN?",
@@ -134,7 +135,7 @@
     {
       "visual": "close-up illustration of two sheets of kitchen foil being gently peeled apart by two hands, like opening a sandwich: the outer faces of both sheets bright mirror-like silver catching a warm orange-gold glint as the brightest thing in the frame, the two inner faces that were pressed together flat matte grey, the hands and the sheets big in the middle of the frame between 30 and 65 percent of the height, plain soft cool blue background, nothing important in the top fifth or the lower third, no text, no logos",
       "narration": "So they stay *dull*. <short pause> The dull side was just the hidden middle. Send this to whoever always cooks shiny side up.",
-      "yt_narration": "So they stay *dull*. <short pause> The dull side was just the hidden middle. Send this to whoever always cooks shiny side up.",
+      "yt_narration": "So they stay *dull*. <short pause> The dull side's just the hidden middle. Send this to whoever cooks shiny side up.",
       "delivery": "reveal",
       "beat": "payoff",
       "share": true,

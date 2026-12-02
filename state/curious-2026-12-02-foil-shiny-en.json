@@ -1,0 +1,51 @@
+{
+  "id": "curious-2026-12-02-foil-shiny-en",
+  "channel": "curious-en",
+  "date": "2026-12-02",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "seen-but-missed",
+  "episode": null,
+  "hook_text": "WHY IS FOIL *SHINY* ON ONE SIDE?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-12-02-foil-shiny-en",
+  "duration": 64.76,
+  "quiz": {
+    "theme": "THIS OR THAT WEDNESDAY",
+    "kind": "general knowledge",
+    "next_topic": "why the metal hook on a tape measure is loose",
+    "next_title": "Why your tape measure's hook is loose",
+    "question": "Which planet is hotter?",
+    "options": {
+      "A": "Venus",
+      "B": "Mercury, closest to the Sun"
+    },
+    "answer": "A",
+    "keywords": {
+      "A": [
+        "venus"
+      ],
+      "B": [
+        "mercury"
+      ]
+    },
+    "sources": [
+      "https://science.nasa.gov/venus/facts",
+      "https://livescience.com/space/venus/why-is-venus-hotter-than-mercury-when-mercury-is-closer-to-the-sun",
+      "https://guinnessworldrecords.com/world-records/64987-hottest-planet"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-12-01-ac-fog-en",
+    "names": []
+  },
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "illustration",
+  "voice": "clone"
+}

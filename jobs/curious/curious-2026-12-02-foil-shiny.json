@@ -1,0 +1,167 @@
+{
+  "id": "curious-2026-12-02-foil-shiny",
+  "channel": "curious",
+  "languages": ["en"],
+  "publish": false,
+  "date": "2026-12-02",
+  "slot": "23:30",
+  "bucket": "seen-but-missed",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12022,
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "hook_text": "WHY IS FOIL *SHINY* ON ONE SIDE?",
+  "keywords": [
+    "why is foil shiny on one side",
+    "shiny side of aluminum foil",
+    "which side of foil to use"
+  ],
+  "sources": [
+    "https://www.mentalfloss.com/live-smarter/home/why-tinfoil-has-one-shiny-side",
+    "https://www.scienceabc.com/eyeopeners/why-is-one-side-of-the-aluminum-foil-shiny-while-the-other-is-dull",
+    "https://www.todayifoundout.com/index.php/2014/09/aluminum-foil-shiny-one-side/",
+    "https://huffingtonpost.co.uk/entry/tinfoil-shiny-dull-side-why_uk_6565cbcce4b0827ae615e4f8",
+    "https://www.tomsguide.com/home/is-there-a-right-side-of-aluminum-foil-to-cook-with-heres-the-answer"
+  ],
+  "scenes": [
+    {
+      "visual": "illustration of a hand tearing a fresh sheet of kitchen foil off a roll on a kitchen counter, seen close up from slightly above, the torn sheet curling over so both of its sides show at once: the top face a bright mirror-like silver catching a warm orange-gold glint of light as the brightest thing in the frame, the curled-under face a flat matte grey, the hand and the foil sheet big in the middle of the frame between 30 and 65 percent of the height, plain soft cool blue kitchen background, nothing important in the top fifth or the lower third, no text, no logos, no brand names on the roll",
+      "narration": "Tear off some foil. One side *shines*, the other's dull. Why?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "illustration of a friendly cartoon home cook in an apron in a kitchen, holding up a baking tray lined with kitchen foil and frowning thoughtfully at it as if choosing which side should face up, the foil on the tray glinting bright warm orange-gold as the brightest thing in the frame, the cook's face and the tray big in the middle of the frame between 30 and 65 percent of the height, simple cool blue-grey kitchen background with an oven, nothing important in the top fifth or the lower third, no text, no logos",
+      "narration": "Most people think the shiny side's for cooking. I did too. Both cook the *same*. So why two sides?",
+      "delivery": "light",
+      "beat": "loop",
+      "headline": "SHINY SIDE *UP*?",
+      "motion": "drift_right",
+      "sfx": "whoosh",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: a thick metal block slides between two big steel rollers again and again, coming out thinner each pass; counter SQUEEZE 1 to 5; the thin sheet gets a tear; TOO THIN?",
+      "narration": "Foil starts as a thick block. Steel *rollers* squeeze it thinner, again and again. Then, a problem.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 1/3: *SQUEEZE* IT",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": [],
+      "anim": "anims/foil.html",
+      "anim_params": {"mode": "squeeze", "passes": 5, "label": "TOO THIN?"}
+    },
+    {
+      "visual": "cutaway illustration of a factory rolling mill seen from the side: two huge polished steel rollers, one above the other, with two thin silver sheets of foil stacked together and feeding between them as one, the polished rollers gleaming with a bright warm orange rim light as the brightest thing in the frame, the rollers and the stacked sheets big in the middle of the frame between 30 and 65 percent of the height, plain dark cool blue factory background, nothing important in the top fifth or the lower third, no people, no text, no logos",
+      "narration": "Near the end, one sheet's so thin it'd *tear*. So the trick? Roll *two* sheets at once.",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "STEP 2/3: *TWO* AT ONCE",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: two thin sheets go through polished rollers stacked; the outer faces come out glinting, the faces pressed together come out matte; the sheets peel apart: SHINY outside, DULL inside; SHEETS 2",
+      "narration": "Like a toasted sandwich. The outsides touch the polished rollers and turn *shiny*. The insides only touch each other...",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 3/3: *OUTSIDE* SHINES",
+      "motion": "push",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/foil.html",
+      "anim_params": {"mode": "double", "label": "TOASTED SANDWICH"}
+    },
+    {
+      "visual": "close-up illustration of two sheets of kitchen foil being gently peeled apart by two hands, like opening a sandwich: the outer faces of both sheets bright mirror-like silver catching a warm orange-gold glint as the brightest thing in the frame, the two inner faces that were pressed together flat matte grey, the hands and the sheets big in the middle of the frame between 30 and 65 percent of the height, plain soft cool blue background, nothing important in the top fifth or the lower third, no text, no logos",
+      "narration": "So they stay *dull*. <short pause> The dull side was just the hidden middle. Send this to whoever always cooks shiny side up.",
+      "yt_narration": "So they stay *dull*. <short pause> The dull side was just the hidden middle. Send this to whoever always cooks shiny side up.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "THE *HIDDEN* SIDE",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Yesterday's answer: B, eighty-eight keys. These legends got it first.",
+      "narration_none": "It was B, eighty-eight keys. Nobody got it this time.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (this or that, hottest planet)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Hotter planet: Venus, or Mercury, the one closest to the Sun? Comment your guess.",
+      "delivery": "curious",
+      "headline": "THIS OR *THAT*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why is foil shiny on one side? #shorts",
+    "description": "Why is foil shiny on one side and dull on the other? Foil is made by squeezing aluminium (aluminum) between steel rollers, again and again. At the very end a single sheet is so thin it would tear, so two sheets go through the rollers stacked together. The outer faces touch the polished steel rollers and come out shiny; the faces pressed against each other come out dull. And which side of foil to use? For ordinary foil it makes no real difference: both sides cook the same (non-stick foil is the exception: its coated side is labelled).\n\nToday's quiz (This or That Wednesday): which planet is hotter? A) Venus B) Mercury, the closest to the Sun. Comment your guess 👇\nNext video: Why your tape measure's hook is loose\n\nSources: Mental Floss, ScienceABC, Today I Found Out, HuffPost UK (quoting Reynolds), Tom's Guide\nAI visuals\n#shorts #didyouknow #foil",
+    "tags": [
+      "why is foil shiny on one side",
+      "shiny side of aluminum foil",
+      "which side of foil to use",
+      "aluminium foil shiny side",
+      "foil dull side",
+      "how is foil made",
+      "kitchen hacks",
+      "foil",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Tear off some foil: why is foil shiny on one side and dull on the other? ✨\nAt the last squeeze the foil's too thin to go through alone, so two sheets are rolled together: the outsides touch the polished rollers (the shiny side of aluminum foil), the insides only touch each other (dull). Which side of foil to use? Either: both cook the same.\nSend this to whoever always cooks shiny side up.\n\nSources: Mental Floss, ScienceABC, HuffPost UK (quoting Reynolds)\nAI visuals\n#ohthatswhy #foil #kitchenhacks #howitworks #everydayscience\n\nToday's quiz (This or That Wednesday): which planet is hotter? A) Venus B) Mercury, the closest to the Sun. Comment your guess 👇\nNext video: Why your tape measure's hook is loose"
+  },
+  "facebook": {
+    "description": "Most people think the shiny side of foil is the side to cook on. So why is foil shiny on one side at all?\nAt the last squeeze, foil is too thin to go through the rollers alone, so two sheets are rolled together. The outsides touch the polished steel rollers and come out shiny; the insides only touch each other and come out dull. Both sides cook the same (unless it's non-stick foil). Send this to whoever always cooks shiny side up. AI visuals.\n\nToday's quiz (This or That Wednesday): which planet is hotter? A) Venus B) Mercury, the closest to the Sun. Comment your guess 👇\nNext video: Why your tape measure's hook is loose"
+  },
+  "quiz": {
+    "theme": "THIS OR THAT WEDNESDAY",
+    "kind": "general knowledge",
+    "next_topic": "why the metal hook on a tape measure is loose",
+    "next_title": "Why your tape measure's hook is loose",
+    "question": "Which planet is hotter?",
+    "options": {
+      "A": "Venus",
+      "B": "Mercury, closest to the Sun"
+    },
+    "answer": "A",
+    "keywords": {
+      "A": ["venus"],
+      "B": ["mercury"]
+    },
+    "sources": [
+      "https://science.nasa.gov/venus/facts",
+      "https://livescience.com/space/venus/why-is-venus-hotter-than-mercury-when-mercury-is-closer-to-the-sun",
+      "https://guinnessworldrecords.com/world-records/64987-hottest-planet"
+    ]
+  }
+}

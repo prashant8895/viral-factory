@@ -1,0 +1,116 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Kitchen foil. Clouds-Short style: dark navy, one object, one orange number.
+// params.mode:
+//  "squeeze": side view of two big steel rollers. A metal block slides through the gap again and
+//             again, coming out thinner each time; the gap closes a little every pass. Counter
+//             "SQUEEZE" 1 -> params.passes (default 5). At the end the thin sheet gets a jagged tear
+//             and params.label pops (default "TOO THIN?").
+//  "double":  the same rollers, but TWO thin sheets go through stacked. Outer faces touch the
+//             polished rollers and come out glinting orange-white; the faces pressed together come
+//             out matte grey. On the right the two sheets peel apart: "SHINY" on the outsides,
+//             "DULL" in between. params.label pops at the start (default "TOASTED SANDWICH", | = line break).
+// Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',GREY='#5b6b86',STEEL='#8796ad',FOIL='#c3ccd8',DULL='#7d8796';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>1-Math.pow(1-clamp(t),3), back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const mix=(a,b,k)=>a+(b-a)*k;
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+function bg(){x.fillStyle=NAVY;x.fillRect(0,0,W,H)}
+const CX=540, SY=900, R=165;   // roller centre x, sheet line y, roller radius
+function roller(cy,ang,polish){
+  x.save();x.translate(CX,cy);
+  const g=x.createLinearGradient(-R,0,R,0);g.addColorStop(0,'#4a5870');g.addColorStop(0.45,STEEL);g.addColorStop(0.55,'#b7c3d4');g.addColorStop(1,'#4a5870');
+  x.fillStyle=g;x.beginPath();x.arc(0,0,R,0,7);x.fill();
+  x.strokeStyle=WHITE;x.lineWidth=7;x.beginPath();x.arc(0,0,R,0,7);x.stroke();
+  // turning marks so the rollers visibly spin
+  x.rotate(ang);x.strokeStyle='rgba(22,35,58,.55)';x.lineWidth=8;
+  for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(40,0);x.lineTo(R-30,0);x.stroke()}
+  x.fillStyle='#2b3850';x.beginPath();x.arc(0,0,34,0,7);x.fill();
+  x.restore();
+  if(polish){x.save();x.globalAlpha=0.6+0.4*Math.sin(polish*6);x.fillStyle=WHITE;x.beginPath();
+    x.ellipse(CX-60,cy-70,14,48,0.5,0,7);x.fill();x.restore()}
+}
+function star(px,py,s,col){x.save();x.translate(px,py);x.scale(s,s);x.fillStyle=col;x.beginPath();
+  for(let i=0;i<8;i++){const r=i%2?7:26,a=i*Math.PI/4;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.restore()}
+
+// ---------- mode "squeeze" ----------
+function drawSqueeze(t,p,P){bg();
+  const N=P.passes||5, intro=back(prog(p,0,0.08));
+  const run=prog(p,0.06,0.84), pass=Math.min(N-1,Math.floor(run*N)), pp=run>=1?1:(run*N-pass);
+  const th=i=>110*Math.pow(0.6,i);
+  const tin=th(pass), tout=th(pass+1);
+  const gap=mix(tin,tout,ease(prog(pp,0,0.15)));
+  x.save();x.translate(CX,SY);x.scale(0.85+0.15*intro,0.85+0.15*intro);x.translate(-CX,-SY);
+  // sheet: thick part left of the gap, thin part right of it
+  const front=CX+pp*470;
+  x.fillStyle=FOIL;x.strokeStyle=WHITE;x.lineWidth=4;
+  x.beginPath();x.rect(70,SY-tin/2,CX-70,tin);x.fill();x.stroke();
+  x.beginPath();x.rect(CX,SY-tout/2,front-CX,tout);x.fill();x.stroke();
+  // tear at the end
+  if(p>0.86){const k=ease(prog(p,0.86,0.92));x.save();x.strokeStyle=ORA;x.lineWidth=9;x.globalAlpha=k;x.beginPath();
+    const tx=CX+300;x.moveTo(tx,SY-60);for(let i=0;i<7;i++)x.lineTo(tx+(i%2?28:-28),SY-60+i*20);x.stroke();x.restore()}
+  const ang=t*3;
+  roller(SY-gap/2-R,-ang,0);roller(SY+gap/2+R,ang,0);
+  x.restore();
+  // counter
+  const n=Math.min(N,pass+1);
+  txt('SQUEEZE',890,1150,50,WHITE);pop(1+0.12*Math.sin(t*8)*(run<1?1:0),890,1260,String(n),130,ORA);
+  // thinner arrow on the left
+  txt('THICK',200,1150,50,WHITE);
+  if(p>0.88){const L=(P.label||'TOO THIN?').split('|');L.forEach((w,i)=>pop(back(prog(p,0.88,0.96)),CX,470+i*90,w,86,YEL))}
+}
+
+// ---------- mode "double" ----------
+function drawDouble(t,p,P){bg();
+  const intro=back(prog(p,0,0.08)), ST=22;           // each sheet's thickness
+  const front=CX+ease(prog(p,0.12,0.5))*470;
+  const split=ease(prog(p,0.55,0.72))*140;           // how far the sheets peel apart on the right
+  x.save();x.translate(CX,SY);x.scale(0.85+0.15*intro,0.85+0.15*intro);x.translate(-CX,-SY);
+  // incoming stack (left), plain foil both sheets
+  x.fillStyle=FOIL;x.fillRect(70,SY-ST,CX-70,ST*2);
+  x.strokeStyle=WHITE;x.lineWidth=3;x.strokeRect(70,SY-ST,CX-70,ST*2);
+  x.strokeStyle=NAVY;x.lineWidth=3;x.beginPath();x.moveTo(70,SY);x.lineTo(CX,SY);x.stroke();
+  // outgoing stack (right): upper sheet and lower sheet, peeling apart after the rollers
+  const sheet=(dir)=>{ // dir -1 upper, +1 lower
+    x.beginPath();x.moveTo(CX,dir<0?SY-ST:SY);
+    const pts=[];for(let i=0;i<=30;i++){const u=i/30,px=mix(CX,front,u),off=dir*split*Math.pow(clamp((px-(CX+120))/350),1.4);pts.push([px,off])}
+    return pts};
+  [-1,1].forEach(dir=>{const pts=sheet(dir);
+    const y0=dir<0?SY-ST:SY;
+    x.fillStyle=DULL;x.beginPath();pts.forEach(([a,o],i)=>i?x.lineTo(a,y0+o):x.moveTo(a,y0+o));
+    for(let i=pts.length-1;i>=0;i--)x.lineTo(pts[i][0],y0+ST+pts[i][1]);x.closePath();x.fill();
+    // outer face = shiny (glowing), inner face = matte grey
+    const outerY=dir<0?0:ST, innerY=dir<0?ST:0;
+    x.save();x.shadowColor=ORA;x.shadowBlur=30;x.strokeStyle='#fff3dc';x.lineWidth=9;x.beginPath();
+    pts.forEach(([a,o],i)=>i?x.lineTo(a,y0+outerY+o):x.moveTo(a,y0+outerY+o));x.stroke();x.restore();
+    x.strokeStyle='#6a7383';x.lineWidth=7;x.setLineDash([10,8]);x.beginPath();
+    pts.forEach(([a,o],i)=>i?x.lineTo(a,y0+innerY+o):x.moveTo(a,y0+innerY+o));x.stroke();x.setLineDash([]);
+    // glints on the shiny side
+    if(front>CX+150)for(let k=0;k<3;k++){const i=8+k*9;if(i>=pts.length)break;const [a,o]=pts[i];
+      star(a,y0+outerY+o+dir*30,0.7+0.3*Math.sin(t*7+k*2),ORA)}
+  });
+  const ang=t*3;
+  roller(SY-ST-R,-ang,t);roller(SY+ST+R,ang,t+1);
+  x.restore();
+  // labels
+  if(p<0.5){const L=(P.label||'TOASTED SANDWICH').split('|');L.forEach((w,i)=>pop(back(prog(p,0.04,0.12)),CX,450+i*70,w,66,YEL))}
+  if(p>0.6){const s=back(prog(p,0.6,0.7));pop(s,905,620,'SHINY',72,ORA);pop(s,905,1180,'SHINY',72,ORA)}
+  if(p>0.72){pop(back(prog(p,0.72,0.82)),905,SY,'DULL',72,WHITE)}
+  // sheet counter (the one number here)
+  txt('SHEETS',170,1150,50,WHITE);pop(1,170,1260,'2',130,ORA);
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'squeeze'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.shadowBlur=0;x.setLineDash([]);
+  if(P.mode==='double')drawDouble(t,p,P);else drawSqueeze(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

@@ -1,0 +1,57 @@
+{
+  "id": "curious-2026-12-03-tape-hook-en",
+  "channel": "curious-en",
+  "date": "2026-12-03",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "WHY IS THE TAPE TIP *LOOSE*?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-12-03-tape-hook-en",
+  "duration": 63.71,
+  "quiz": {
+    "theme": "ODD ONE OUT THURSDAY",
+    "kind": "pop culture",
+    "next_topic": "why phone and calculator keypads are flipped",
+    "next_title": "Why your phone and calculator keypads are flipped",
+    "question": "Who was never a Beatle?",
+    "options": {
+      "A": "Ringo Starr",
+      "B": "George Harrison",
+      "C": "Mick Jagger"
+    },
+    "answer": "C",
+    "keywords": {
+      "A": [
+        "ringo",
+        "starr"
+      ],
+      "B": [
+        "george",
+        "harrison"
+      ],
+      "C": [
+        "mick",
+        "jagger"
+      ]
+    },
+    "sources": [
+      "https://www.britannica.com/topic/the-Beatles",
+      "https://www.britannica.com/topic/the-Rolling-Stones"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-12-02-foil-shiny-en",
+    "names": []
+  },
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "illustration",
+  "voice": "clone"
+}

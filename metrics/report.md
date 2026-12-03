@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 03 Dec 2026, 03:37 IST. English page, 28 videos, 46,411 views in total (YouTube 17,485, Instagram 10,213, Facebook 18,713). Median watch 17% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
+Updated 03 Dec 2026, 06:44 IST. English page, 28 videos, 46,495 views in total (YouTube 17,496, Instagram 10,284, Facebook 18,715). Median watch 17% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,9 +10,9 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 28 | 17,485 | 589 | 737 / 349 | 23 s | 39% |
-| Instagram | 28 | 10,213 | 144 | 132 / 120 | 11 s | 17% |
-| Facebook | 28 | 18,713 | 226 | 214 / 295 | 5.2 s | 8% |
+| YouTube | 28 | 17,496 | 589 | 737 / 349 | 23 s | 39% |
+| Instagram | 28 | 10,284 | 144 | 132 / 120 | 11 s | 17% |
+| Facebook | 28 | 18,715 | 226 | 215 / 295 | 5.2 s | 8% |
 
 ### YouTube
 
@@ -69,7 +69,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 #### Why it works on Facebook
 
-- What moves with views here (rank correlation, + = more of it, more views): seconds watched +0.55; % still watching at 10% +0.34; replays per 1k views +0.28; % still watching at half way +0.14; likes per 1k views +0.01
+- What moves with views here (rank correlation, + = more of it, more views): seconds watched +0.55; % still watching at 10% +0.34; replays per 1k views +0.27; % still watching at half way +0.13; likes per 1k views +0.02
 - Hit: WHAT'S THIS TOOTHPASTE SQUARE? (6,111). Why: seconds watched 12.5 vs 5 typical; % still watching at half way 21.3 vs 14.65 typical; likes per 1k views 6.8 vs 3.4 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
 - Hit: WHY ARE FOG LIGHTS SO LOW? (5,144). Why: seconds watched 12 vs 5 typical; % still watching at half way 18.8 vs 14.65 typical; likes per 1k views 5 vs 3.4 typical. Content: line 1 is a direct Why/How/What question; title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
 - Hit: WHY ONLY YOUR KEY WORKS (1,068). Why: seconds watched 7.7 vs 5 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); title carries a twist in CAPS ('NOT a shoe cleaner', 'They started WHITE'); about a car part or a household object people own
@@ -82,10 +82,10 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 ## What to do next
 
-- bucket: 'seen-but-missed' beats 'how it works' (1,578 vs 1,252 median views, 2,128 vs 1,557 average, 11 vs 12 videos). Lean towards 'seen-but-missed'.
-- picture_style: 'illustration' beats 'illustration-bold' (1,375 vs 918 median views, 1,919 vs 900 average, 17 vs 4 videos). Lean towards 'illustration'.
-- voice: 'clone' leads on median views (1,360 vs 974) but not on average (1,725 vs 1,454): it lifts the weak videos, not the hits. No change yet.
-- length_band: '50-70s' beats '40-50s' (1,375 vs 974 median views, 2,076 vs 1,454 average, 13 vs 7 videos). Lean towards '50-70s'.
+- bucket: 'seen-but-missed' beats 'how it works' (1,578 vs 1,254 median views, 2,135 vs 1,557 average, 11 vs 12 videos). Lean towards 'seen-but-missed'.
+- picture_style: 'illustration' beats 'illustration-bold' (1,394 vs 918 median views, 1,924 vs 900 average, 17 vs 4 videos). Lean towards 'illustration'.
+- voice: 'clone' leads on median views (1,375 vs 974) but not on average (1,729 vs 1,454): it lifts the weak videos, not the hits. No change yet.
+- length_band: '50-70s' beats '40-50s' (1,394 vs 974 median views, 2,083 vs 1,454 average, 13 vs 7 videos). Lean towards '50-70s'.
 - People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.
 - Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.
 - Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.
@@ -120,9 +120,9 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-02 | WHY IS FOIL SHINY ON ONE SIDE? | seen-but-missed | curiosity | 65s | -2m | – | – | 1,360 | – / 26% / 16% | 16 s / – | 29% | 0 | 0 | 1 | 1,126 | 233 |
-| 2026-12-01 | WHY DOES AC CLEAR FOG? | how it works | curiosity | 61s | -12m | 1,263 | – | 1,263 | – / 18% / 8% | 11 s / – | 40% | 0 | 0 | 810 | 121 | 332 |
-| 2026-11-30 | WHY DO BRIDGES HAVE TEETH? | seen-but-missed | curiosity | 64s | -2m | 1,146 | 1,392 | 1,392 | 29% / 20% / 3% | 13 s / 13 s | 28% | 0 | 0 | 227 | 952 | 213 |
+| 2026-12-02 | WHY IS FOIL SHINY ON ONE SIDE? | seen-but-missed | curiosity | 65s | -2m | – | – | 1,438 | – / 26% / 16% | 17 s / – | 31% | 0 | 0 | 8 | 1,197 | 233 |
+| 2026-12-01 | WHY DOES AC CLEAR FOG? | how it works | curiosity | 61s | -12m | 1,263 | – | 1,267 | – / 18% / 8% | 11 s / – | 40% | 0 | 0 | 814 | 121 | 332 |
+| 2026-11-30 | WHY DO BRIDGES HAVE TEETH? | seen-but-missed | curiosity | 64s | -2m | 1,146 | 1,394 | 1,394 | 29% / 20% / 2.9% | 13 s / 13 s | 28% | 0 | 0 | 227 | 952 | 215 |
 | 2026-11-28 | WHY DO BOTTLES HAVE FEET? | seen-but-missed | curiosity | 64s | -2m | 794 | 1,080 | 1,079 | 40% / 20% / 6.5% | 13 s / 18 s | 34% | 0.9 | 0 | 736 | 132 | 211 |
 | 2026-11-27 | WHY DOES MY RECEIPT GO BLACK? | how it works | curiosity | 62s | -2m | 2,368 | 2,385 | 2,386 | 33% / 16% / 10% | 10 s / 14 s | 32% | 0 | 0 | 1,005 | 1,123 | 258 |
 | 2026-11-26 | WHY THREE QR SQUARES? | how it works | curiosity | 60s | -2m | 423 | 430 | 430 | 59% / 15% / 5% | 9.1 s / 35 s | 50% | 0 | 0 | 104 | 112 | 214 |
@@ -167,22 +167,22 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 | 2026-11-27-youtube-cut | YouTube only: its own 30-45 s cut of the same video (no shoutout or quiz card, closing line loops back into the opening); Instagram and Facebook keep the full video | 2026-11-27 | 5 (2/5) | 1,732 / 1,209 | 11 s / 9.1 s | 33% / 38% | waiting |
 | 2026-11-28-ig-no-quiz | Instagram only: post the short 30-45 s cut (no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment; Facebook keeps the full video with the quiz | 2026-11-28 | 4 (1/5) | 1,080 / 1,209 | 13 s / 9.1 s | 34% / 36% | waiting |
 | 2026-11-28-fb-wrong-belief | Facebook caption only: line 1 states the common wrong belief about the object in plain words, then the question (e.g. 'Most people think the bumps under a soda bottle bottom are just for looks. So why...?'). Instagram and YouTube captions unchanged. | 2026-11-28 | 4 (1/4) | 1,080 / 1,209 | 13 s / 9.1 s | 34% / 36% | waiting |
-| 2026-12-01-you-moment-opener | Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening. | 2026-12-01 | 2 (0/5) | – / 1,080 | 14 s / 9.6 s | 35% / 36% | waiting |
+| 2026-12-01-you-moment-opener | Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening. | 2026-12-01 | 2 (0/5) | – / 1,080 | 14 s / 9.6 s | 36% / 36% | waiting |
 
 Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 - 2026-11-27-youtube-cut: YouTube 870/349 views, 16 s/22 s, 36%/32%: **waiting**
 - 2026-11-28-ig-no-quiz: Instagram 132/129 views, 13 s/9.1 s, 34%/36%: **waiting**
 - 2026-11-28-fb-wrong-belief: Facebook 211/258 views, 4.1 s/5.4 s, 6.5%/9.1%: **waiting**
-- 2026-12-01-you-moment-opener: Instagram –/132 views, 14 s/9.6 s, 35%/36%: **waiting**; Facebook –/258 views, 7.7 s/5.4 s, 12%/9.1%: **waiting**
+- 2026-12-01-you-moment-opener: Instagram –/132 views, 14 s/9.6 s, 36%/36%: **waiting**; Facebook –/258 views, 7.7 s/5.4 s, 12%/9.1%: **waiting**
 
 ## By bucket
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| seen-but-missed | 11 | 1,308 | 1,578 | 2,128 | 20% | 13 s | 0 |
+| seen-but-missed | 11 | 1,308 | 1,578 | 2,135 | 20% | 13 s | 0 |
 | myth busted (too few) | 1 | 1,322 | 1,375 | 1,375 | 12% | 8.3 s | 0 |
-| how it works | 12 | 1,012 | 1,252 | 1,557 | 13% | 11 s | 0 |
+| how it works | 12 | 1,012 | 1,254 | 1,557 | 13% | 11 s | 0 |
 | why does it happen (too few) | 2 | 753 | 930 | 930 | 13% | 4.1 s | 0 |
 | careful health (too few) | 1 | 438 | 647 | 647 | 18% | 7.3 s | 0 |
 | india everyday (too few) | 1 | 203 | 441 | 441 | 23% | 9.7 s | 0 |
@@ -192,7 +192,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
 | none (too few) | 1 | 2,206 | 3,424 | 3,424 | 42% | 18 s | 2.6 |
-| curiosity | 21 | 1,204 | 1,360 | 1,725 | 16% | 11 s | 0 |
+| curiosity | 21 | 1,204 | 1,375 | 1,729 | 16% | 11 s | 0 |
 | question | 4 | 1,078 | 1,284 | 1,336 | 23% | 9.5 s | 0 |
 | myth (too few) | 2 | 450 | 708 | 708 | 17% | 7 s | 0 |
 
@@ -200,7 +200,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| illustration | 17 | 1,265 | 1,375 | 1,919 | 17% | 11 s | 0 |
+| illustration | 17 | 1,265 | 1,394 | 1,924 | 17% | 11 s | 0 |
 | photo | 7 | 808 | 974 | 1,454 | 23% | 9.7 s | 0 |
 | illustration-bold | 4 | 653 | 918 | 900 | 11% | 8.9 s | 0 |
 
@@ -208,13 +208,13 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| clone | 21 | 1,204 | 1,360 | 1,725 | 16% | 11 s | 0 |
+| clone | 21 | 1,204 | 1,375 | 1,729 | 16% | 11 s | 0 |
 | kokoro | 7 | 808 | 974 | 1,454 | 23% | 9.7 s | 0 |
 
 ## By length band
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| 50-70s | 13 | 1,265 | 1,375 | 2,076 | 18% | 11 s | 0 |
+| 50-70s | 13 | 1,265 | 1,394 | 2,083 | 18% | 11 s | 0 |
 | 70s+ | 8 | 671 | 1,060 | 1,155 | 13% | 11 s | 0 |
 | 40-50s | 7 | 808 | 974 | 1,454 | 23% | 9.7 s | 0 |

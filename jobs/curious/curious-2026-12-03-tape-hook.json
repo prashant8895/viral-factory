@@ -4,7 +4,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-03",
   "slot": "23:30",
   "bucket": "how it works",
@@ -36,7 +36,16 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.3,
+          "y": 0.63,
+          "r": 0.08,
+          "on": "wobbles"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-03-tape-hook/s1.jpg"
     },
     {
       "visual": "illustration of a friendly cartoon person at a workbench squinting at the end of a tape measure, wiggling its loose metal hook between finger and thumb with a puzzled frown, the hook glowing warm hot orange as the brightest thing in the frame, the person's face and hand close, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
@@ -47,7 +56,16 @@
       "headline": "BROKEN? *NOPE*",
       "motion": "drift_right",
       "sfx": "whoosh",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.42,
+          "y": 0.59,
+          "r": 0.07,
+          "on": "thickness"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-03-tape-hook/s2.jpg"
     },
     {
       "visual": "2D animation: tape hooked over a plank's edge and pulled (PULL), then pushed flat against a wall (PUSH); LENGTH counter 0 to 30 both times; SAME START?",
@@ -73,7 +91,23 @@
       "headline": "STEP 2/3: *WHERE'S* ZERO?",
       "motion": "push",
       "sfx": "riser",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "arrow",
+          "x": 0.73,
+          "y": 0.6,
+          "dir": "right",
+          "on": "inside"
+        },
+        {
+          "type": "arrow",
+          "x": 0.85,
+          "y": 0.6,
+          "dir": "left",
+          "on": "outside"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-03-tape-hook/s4.jpg"
     },
     {
       "visual": "2D animation: close-up of the hook sliding OUT when pulled and IN when pushed, its thickness lit orange; a kitchen scale with a bowl reads 250 g and counts down to 0 g when TARE lights up",
@@ -101,7 +135,16 @@
       "headline": "THE *SMART* WOBBLE",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.88,
+          "y": 0.56,
+          "r": 0.07,
+          "on": "right"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-03-tape-hook/s6.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",

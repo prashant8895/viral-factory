@@ -1,0 +1,186 @@
+{
+  "id": "curious-2026-12-03-tape-hook",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-03",
+  "slot": "23:30",
+  "bucket": "how it works",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12032,
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "hook_text": "WHY IS THE TAPE TIP *LOOSE*?",
+  "keywords": [
+    "why is the end of a tape measure loose",
+    "tape measure hook loose",
+    "why does a tape measure hook move"
+  ],
+  "sources": [
+    "https://www.protoolreviews.com/why-does-a-tape-measure-hook-move-ask-ptr/",
+    "https://www.mentalfloss.com/culture/design/why-are-ends-of-measuring-tapes-loose",
+    "https://www.thisoldhouse.com/tools/21015038/what-makes-it-wiggle"
+  ],
+  "scenes": [
+    {
+      "visual": "close-up illustration of a hand holding an open yellow tape measure, the steel blade pulled out a little toward the viewer, the small metal hook at the very end of the blade tilted and wobbling with tiny motion lines, the hook glowing warm hot orange as the brightest thing in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
+      "narration": "Pull out a tape measure. That metal hook at the end *wobbles*. Why?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "illustration of a friendly cartoon person at a workbench squinting at the end of a tape measure, wiggling its loose metal hook between finger and thumb with a puzzled frown, the hook glowing warm hot orange as the brightest thing in the frame, the person's face and hand close, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
+      "narration": "Looks broken, right? It's not. It slides on purpose, by its own *thickness*. But why?",
+      "yt_narration": "Looks broken? It's not. It slides by exactly its own *thickness*. Why?",
+      "delivery": "light",
+      "beat": "loop",
+      "headline": "BROKEN? *NOPE*",
+      "motion": "drift_right",
+      "sfx": "whoosh",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: tape hooked over a plank's edge and pulled (PULL), then pushed flat against a wall (PUSH); LENGTH counter 0 to 30 both times; SAME START?",
+      "narration": "See, you measure two ways. Hook an edge and *pull*. Or push it against a *wall*. That's the catch.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 1/3: *TWO* WAYS",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": [],
+      "anim": "anims/tape-hook.html",
+      "anim_params": {
+        "mode": "two",
+        "length": 30,
+        "label": "SAME START?"
+      }
+    },
+    {
+      "visual": "close-up cutaway illustration of the end of a tape measure seen exactly from the side: the long flat yellow steel blade running in from the left and the small grey metal hook bent down at its right end, the hook's thickness clearly visible as a chunky slab with its inner face and outer face, two little rivets holding it in slightly long slots, the hook's edge glowing warm hot orange as the brightest thing in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
+      "narration": "But the hook's got thickness. Pull, you measure from its *inside*. Push, from its *outside*. So where's zero?",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "STEP 2/3: *WHERE'S* ZERO?",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: close-up of the hook sliding OUT when pulled and IN when pushed, its thickness lit orange; a kitchen scale with a bowl reads 250 g and counts down to 0 g when TARE lights up",
+      "narration": "Now watch. Pull, it shifts *out*. Push, it shifts *back*. Like pressing tare on a kitchen scale, so the bowl doesn't count.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 3/3: IT *SLIDES*",
+      "motion": "push",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/tape-hook.html",
+      "anim_params": {
+        "mode": "slide",
+        "weight": 250,
+        "label": "LIKE TARE"
+      }
+    },
+    {
+      "visual": "illustration of a smiling cartoon person measuring a wooden shelf with a yellow tape measure, the blade's metal hook pushed neatly flat against a wall at the end of the shelf, the hook glowing warm hot orange as the brightest thing in the frame, the hand and the hook end close, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
+      "narration": "So zero's always *right*. <short pause> That wobble's a tare button you never press. Send this to whoever thinks theirs is broken.",
+      "yt_narration": "So that wobble keeps zero *right*. A tare button you never press. Send this to whoever thinks theirs is broken.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "THE *SMART* WOBBLE",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Yesterday's answer: A, Venus. These legends got it first.",
+      "narration_none": "It was A, Venus. Nobody got it this time.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (odd one out, never a Beatle)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Odd one out: who was never a Beatle? Ringo Starr, George Harrison, or Mick Jagger? Comment your guess.",
+      "delivery": "curious",
+      "headline": "ODD ONE *OUT*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why is the end of a tape measure loose? #shorts",
+    "description": "Why is the end of a tape measure loose? It isn't broken. The metal hook slides back and forth by exactly its own thickness. Hook it over an edge and pull, and it slides out, so you measure from the hook's inside face. Push it against a wall, and it slides in, so you measure from its outside face. Either way the zero lands in the right place: like pressing tare on a kitchen scale so the bowl doesn't count. That's why a tape measure hook moves, and why you shouldn't try to 'fix' it.\n\nToday's quiz (Odd One Out Thursday): who was never a Beatle? A) Ringo Starr B) George Harrison C) Mick Jagger. Comment your guess 👇\nNext video: Why your phone and calculator keypads are flipped\n\nSources: Pro Tool Reviews, Mental Floss, This Old House\nAI visuals\n#shorts #didyouknow #tapemeasure",
+    "tags": [
+      "why is the end of a tape measure loose",
+      "tape measure hook loose",
+      "why does a tape measure hook move",
+      "tape measure",
+      "tape measure hook",
+      "true zero",
+      "diy tips",
+      "tools",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Pull out a tape measure: why is the end of a tape measure loose? 📏\nThe tape measure hook is loose on purpose. Why does a tape measure hook move? It slides by exactly its own thickness, out when you pull, in when you push, so zero is always right.\nSend this to the friend who thinks theirs is broken.\n\nSources: Pro Tool Reviews, Mental Floss, This Old House\nAI visuals\n#ohthatswhy #tapemeasure #diy #howitworks #everydayscience\n\nToday's quiz (Odd One Out Thursday): who was never a Beatle? A) Ringo Starr B) George Harrison C) Mick Jagger. Comment your guess 👇\nNext video: Why your phone and calculator keypads are flipped"
+  },
+  "facebook": {
+    "description": "Most people think the wobbly hook on a tape measure means it's broken. So why is the end of a tape measure loose?\nIt slides by exactly its own thickness: out when you hook it and pull, in when you push it against a wall, so the zero is right both ways. Like pressing tare on a kitchen scale. Send this to the friend who thinks theirs is broken. AI visuals.\n\nToday's quiz (Odd One Out Thursday): who was never a Beatle? A) Ringo Starr B) George Harrison C) Mick Jagger. Comment your guess 👇\nNext video: Why your phone and calculator keypads are flipped"
+  },
+  "quiz": {
+    "theme": "ODD ONE OUT THURSDAY",
+    "kind": "pop culture",
+    "next_topic": "why phone and calculator keypads are flipped",
+    "next_title": "Why your phone and calculator keypads are flipped",
+    "question": "Who was never a Beatle?",
+    "options": {
+      "A": "Ringo Starr",
+      "B": "George Harrison",
+      "C": "Mick Jagger"
+    },
+    "answer": "C",
+    "keywords": {
+      "A": [
+        "ringo",
+        "starr"
+      ],
+      "B": [
+        "george",
+        "harrison"
+      ],
+      "C": [
+        "mick",
+        "jagger"
+      ]
+    },
+    "sources": [
+      "https://www.britannica.com/topic/the-Beatles",
+      "https://www.britannica.com/topic/the-Rolling-Stones"
+    ]
+  }
+}

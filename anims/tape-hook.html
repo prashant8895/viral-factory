@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Tape measure hook. Clouds-Short style: dark navy, one object, one orange number.
+// params.mode:
+//  "two":   side view, two halves. First half: the hook catches the right edge of a plank and the
+//           tape pulls out to the left ("PULL"); second half: the hook is pushed flat against a wall
+//           ("PUSH"). In both, a counter counts up 0 -> params.length (default 30) as the tape runs out.
+//           params.label pops at the end (default "SAME START?", | = line break).
+//  "slide": big close-up of the hook end from the side. The hook slides OUT (pull arrow), then IN
+//           (push arrow); its own thickness is marked in orange each time. Below, a kitchen scale with
+//           a bowl reads params.weight (default 250) and counts down to 0 when "TARE" lights up:
+//           the moving number. params.label pops at the start (default "LIKE TARE").
+// Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',GREY='#5b6b86',STEEL='#9aa7ba',BLADE='#f2c94c',WOOD='#b9824f';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>1-Math.pow(1-clamp(t),3), back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const mix=(a,b,k)=>a+(b-a)*k;
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+function bg(){x.fillStyle=NAVY;x.fillRect(0,0,W,H)}
+function arrow(x1,y1,x2,y2,col,w){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-w*3*Math.cos(a-0.5),y2-w*3*Math.sin(a-0.5));
+  x.lineTo(x2-w*3*Math.cos(a+0.5),y2-w*3*Math.sin(a+0.5));x.closePath();x.fill()}
+// tape case at (cx,cy)
+function tapeCase(cx,cy){x.fillStyle='#e8eef6';x.strokeStyle=WHITE;x.lineWidth=6;
+  x.beginPath();x.roundRect(cx-120,cy-120,240,240,40);x.fill();x.stroke();
+  x.fillStyle=ORA;x.beginPath();x.arc(cx,cy,62,0,7);x.fill();x.fillStyle=NAVY;x.beginPath();x.arc(cx,cy,22,0,7);x.fill()}
+function blade(x1,x2,y,ticks){x.fillStyle=BLADE;x.fillRect(Math.min(x1,x2),y-16,Math.abs(x2-x1),32);
+  x.strokeStyle='#3a3020';x.lineWidth=3;if(ticks)for(let px=Math.min(x1,x2)+20;px<Math.max(x1,x2);px+=36){x.beginPath();x.moveTo(px,y-16);x.lineTo(px,y-(px%108<36?0:6));x.stroke()}}
+
+// ---------- mode "two" ----------
+function drawTwo(t,p,P){bg();
+  const L=P.length||30, half=p<0.5, q=half?prog(p,0,0.5):prog(p,0.5,1);
+  const run=ease(prog(q,0.15,0.75)), Y=900;
+  const tag=half?'PULL':'PUSH';
+  // the "zero end" sits at x=860 in both halves
+  const Z=860;
+  if(half){ // plank whose right edge is at Z
+    x.fillStyle=WOOD;x.fillRect(110,Y+16,Z-110,90);x.strokeStyle=WHITE;x.lineWidth=5;x.strokeRect(110,Y+16,Z-110,90);
+  }else{ // wall on the right
+    x.fillStyle=GREY;x.fillRect(Z+16,520,120,760);x.strokeStyle=WHITE;x.lineWidth=5;x.strokeRect(Z+16,520,120,760);
+    for(let yy=560;yy<1280;yy+=70){x.strokeStyle='#4a5870';x.lineWidth=4;x.beginPath();x.moveTo(Z+16,yy);x.lineTo(Z+136,yy);x.stroke()}
+  }
+  const caseX=mix(Z-150,240,run);
+  blade(caseX,Z,Y,true);
+  // hook
+  x.fillStyle=STEEL;x.strokeStyle=WHITE;x.lineWidth=4;
+  if(half){x.fillRect(Z,Y-16,16,130);x.strokeRect(Z,Y-16,16,130);}
+  else{x.fillRect(Z,Y-60,16,80);x.strokeRect(Z,Y-60,16,80);}
+  x.fillStyle=ORA;x.beginPath();x.arc(Z+8,Y-90,12,0,7);x.fill();
+  tapeCase(caseX-110,Y-40);
+  // direction arrow
+  const k=back(prog(q,0.05,0.15));
+  if(k>0){x.save();x.globalAlpha=clamp(k);
+    if(half)arrow(caseX-60,Y-240,caseX-240,Y-240,ORA,14);else arrow(caseX+40,Y-240,caseX+220,Y-240,ORA,14);x.restore()}
+  pop(back(prog(q,0,0.1)),540,470,tag,96,YEL);
+  // counter
+  const n=Math.round(L*run);
+  txt('LENGTH',220,1150,50,WHITE);pop(1+0.1*Math.sin(t*8)*(run<1?1:0),220,1255,String(n),130,ORA);
+  if(!half&&q>0.82){const Ls=(P.label||'SAME START?').split('|');Ls.forEach((w,i)=>pop(back(prog(q,0.82,0.92)),700,1170+i*90,w,74,YEL))}
+}
+
+// ---------- mode "slide" ----------
+function drawSlide(t,p,P){bg();
+  const Y=720, HX=640, TH=70;  // hook rest x, hook thickness (drawn big)
+  // phase: 0-0.45 pull (slides out), 0.45-0.9 push (slides in)
+  const out=ease(prog(p,0.08,0.22))*(1-ease(prog(p,0.45,0.6)));
+  const inn=ease(prog(p,0.5,0.6));
+  const off=out*TH - inn*0; // pull: hook moves right by TH; push: back to rest (in)
+  const hx=HX+off;
+  // blade (big, close-up)
+  blade(80,hx,Y,true);
+  // rivets in slots
+  [hx-150,hx-260].forEach(rx=>{x.fillStyle='#2b3850';x.beginPath();x.roundRect(rx-off-22,Y-12,TH+44,24,12);x.fill();
+    x.fillStyle=STEEL;x.beginPath();x.arc(rx,Y,14,0,7);x.fill()});
+  // hook plate going down
+  x.fillStyle=STEEL;x.strokeStyle=WHITE;x.lineWidth=5;x.fillRect(hx,Y-30,TH,250);x.strokeRect(hx,Y-30,TH,250);
+  // thickness marker
+  x.save();x.shadowColor=ORA;x.shadowBlur=24;x.fillStyle=ORA;x.globalAlpha=0.55+0.45*Math.sin(t*6);x.fillRect(hx,Y+150,TH,40);x.restore();
+  // arrows
+  if(p<0.45){const k=back(prog(p,0.02,0.1));if(k>0){arrow(hx+TH+40,Y+110,hx+TH+200,Y+110,ORA,14);pop(k,540,470,'PULL: OUT',84,YEL)}}
+  else{const k=back(prog(p,0.47,0.55));arrow(hx+TH+220,Y+110,hx+TH+50,Y+110,ORA,14);
+    x.fillStyle=GREY;x.fillRect(hx+TH,Y-120,40,380);pop(k,540,470,'PUSH: IN',84,YEL)}
+  if(p<0.12){const Ls=(P.label||'LIKE TARE').split('|');Ls.forEach((w,i)=>pop(back(prog(p,0,0.06)),540,1000,w,70,YEL))}
+  // kitchen scale (lower area, above caption band)
+  const SX=540,SY=1150;
+  x.fillStyle='#e8eef6';x.strokeStyle=WHITE;x.lineWidth=5;x.beginPath();x.roundRect(SX-230,SY-20,460,140,30);x.fill();x.stroke();
+  x.fillStyle=ORA;x.beginPath();x.ellipse(SX,SY-60,150,55,0,0,Math.PI);x.fill(); // bowl
+  x.fillStyle='#0f1a2c';x.beginPath();x.roundRect(SX-120,SY+20,240,80,14);x.fill();
+  const W0=P.weight||250, tare=prog(p,0.62,0.85), v=Math.round(W0*(1-ease(tare)));
+  x.font='700 64px monospace';x.textAlign='center';x.textBaseline='middle';x.fillStyle=ORA;x.fillText(v+' g',SX,SY+62);
+  const tk=p>0.6?1:0;x.fillStyle=tk?YEL:GREY;x.beginPath();x.roundRect(SX+140,SY+36,70,48,10);x.fill();
+  x.font='700 26px sans-serif';x.fillStyle=NAVY;x.fillText('TARE',SX+175,SY+61);
+  if(p>0.86)pop(back(prog(p,0.86,0.94)),SX,1000,'SO IT DOESN\'T COUNT',62,YEL);
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'two'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.shadowBlur=0;x.setLineDash([]);
+  if(P.mode==='slide')drawSlide(t,p,P);else drawTwo(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

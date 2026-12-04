@@ -72,7 +72,8 @@
           "on": "adding"
         }
       ],
-      "image": "jobs/curious/pics/curious-2026-12-04-keypad-flip/s2.jpg"
+      "image": "jobs/curious/pics/curious-2026-12-04-keypad-flip/s2.jpg",
+      "yt_narration": "The calculator's layout is *older*. The phone's came from a *test*."
     },
     {
       "visual": "2D animation: calculator keypad, keys light 1 to 9 climbing from the bottom row up; KEY counter 1 to 9; NOBODY KNOWS WHY",
@@ -88,7 +89,8 @@
         "mode": "old",
         "title": "CALCULATOR",
         "label": "NOBODY KNOWS|WHY"
-      }
+      },
+      "yt_narration": "Old adding machines put seven, eight, nine on top. Phones started fresh."
     },
     {
       "visual": "illustration of a friendly cartoon office worker in a 1960s-style shirt sitting at a desk, pressing the buttons of a big chunky prototype push-button telephone with blank keys, a stopwatch on the desk beside it, the person's hand and the keypad close and big, the keypad glowing warm hot orange as the brightest thing in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
@@ -124,12 +126,13 @@
         "mode": "read",
         "title": "PHONE",
         "label": "LIKE A PAGE"
-      }
+      },
+      "yt_narration": "One, two, three on top won. Like reading a *page*."
     },
     {
       "visual": "illustration of a smiling cartoon person at a desk holding up a smartphone dial pad in one hand next to an open book in the other, the phone keypad's blank keys glowing warm hot orange as the brightest thing in the frame, a plain pocket calculator lying on the desk below, the hands and phone close, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
       "narration": "So your phone reads like a book. <short pause> Your calculator's an old *adding* machine. Send this to your calculator friend.",
-      "yt_narration": "So your phone keypad reads like a *book*, and your calculator's an old adding machine. Send this to your calculator friend.",
+      "yt_narration": "So phones read like a *book*, calculators like old adding machines. Send this to your calculator friend.",
       "delivery": "reveal",
       "beat": "payoff",
       "share": true,

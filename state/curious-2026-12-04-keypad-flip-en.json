@@ -1,0 +1,57 @@
+{
+  "id": "curious-2026-12-04-keypad-flip-en",
+  "channel": "curious-en",
+  "date": "2026-12-04",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "seen-but-missed",
+  "episode": null,
+  "hook_text": "WHY ARE KEYPADS *FLIPPED*?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-12-04-keypad-flip-en",
+  "duration": 64.75,
+  "quiz": {
+    "theme": "FINISH THE FACT FRIDAY",
+    "kind": "general knowledge",
+    "next_topic": "what the yellow bumpy tiles at crossings mean",
+    "next_title": "Why those yellow bumpy tiles are at every crossing",
+    "question": "An octopus has three...",
+    "options": {
+      "A": "eyes",
+      "B": "hearts",
+      "C": "tongues"
+    },
+    "answer": "B",
+    "keywords": {
+      "A": [
+        "eye",
+        "eyes"
+      ],
+      "B": [
+        "heart",
+        "hearts"
+      ],
+      "C": [
+        "tongue",
+        "tongues"
+      ]
+    },
+    "sources": [
+      "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
+      "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-12-03-tape-hook-en",
+    "names": []
+  },
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "illustration",
+  "voice": "clone"
+}

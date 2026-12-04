@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T23:36+05:30",
+  "updated": "2026-12-05T00:21+05:30",
   "errors": {},
   "comments": [
     {
@@ -8,13 +8,13 @@
       "text": "C",
       "time": "2026-12-04T05:44:45Z",
       "likes": 0,
-      "has_our_reply": false,
+      "has_our_reply": true,
       "platform": "youtube",
       "channel": "curious-en",
       "video": "curious-2026-12-03-tape-hook-en",
       "hook": "WHY IS THE TAPE TIP *LOOSE*?",
       "post_id": "1Or3-EypX5g",
-      "replied": false
+      "replied": true
     },
     {
       "comment_id": "UgwRGISC3TFAmU6HFch4AaABAg",

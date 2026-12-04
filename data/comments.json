@@ -1,7 +1,21 @@
 {
-  "updated": "2026-12-04T07:51+05:30",
+  "updated": "2026-12-04T21:39+05:30",
   "errors": {},
   "comments": [
+    {
+      "comment_id": "Ugz0zRG-6K9uuIQCof94AaABAg",
+      "author": "@Gargiwatchesvideos",
+      "text": "C",
+      "time": "2026-12-04T05:44:45Z",
+      "likes": 0,
+      "has_our_reply": false,
+      "platform": "youtube",
+      "channel": "curious-en",
+      "video": "curious-2026-12-03-tape-hook-en",
+      "hook": "WHY IS THE TAPE TIP *LOOSE*?",
+      "post_id": "1Or3-EypX5g",
+      "replied": false
+    },
     {
       "comment_id": "UgwRGISC3TFAmU6HFch4AaABAg",
       "author": "@Gargiwatchesvideos",
@@ -70,20 +84,6 @@
       "video": "curious-2026-11-21-iron-click-en",
       "hook": "WHY YOUR IRON *CLICKS*",
       "post_id": "WvBsLjhhPPc",
-      "replied": true
-    },
-    {
-      "comment_id": "UgyboZCOviso9JZESTZ4AaABAg",
-      "author": "@Gargiwatchesvideos",
-      "text": "B",
-      "time": "2026-11-20T15:49:32Z",
-      "likes": 0,
-      "has_our_reply": true,
-      "platform": "youtube",
-      "channel": "curious-en",
-      "video": "curious-2026-11-20-key-lock-en",
-      "hook": "WHY ONLY YOUR *KEY* WORKS",
-      "post_id": "_Y7MnJBP5Zk",
       "replied": true
     }
   ]

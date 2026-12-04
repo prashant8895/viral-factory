@@ -4,7 +4,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-04",
   "slot": "23:30",
   "bucket": "seen-but-missed",
@@ -37,7 +37,23 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.23,
+          "y": 0.427,
+          "r": 0.06,
+          "on": "top"
+        },
+        {
+          "type": "ring",
+          "x": 0.636,
+          "y": 0.585,
+          "r": 0.06,
+          "on": "bottom"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-04-keypad-flip/s1.jpg"
     },
     {
       "visual": "illustration of a chunky old-fashioned mechanical adding machine from the early 1900s on a wooden office desk, seen from the front and slightly above, a block of round blank keys on its front and a big side crank handle, a hand resting on the crank, the block of keys glowing warm hot orange as the brightest thing in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
@@ -47,7 +63,16 @@
       "headline": "THE *OLDER* ONE",
       "motion": "drift_right",
       "sfx": "whoosh",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.43,
+          "y": 0.64,
+          "r": 0.06,
+          "on": "adding"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-04-keypad-flip/s2.jpg"
     },
     {
       "visual": "2D animation: calculator keypad, keys light 1 to 9 climbing from the bottom row up; KEY counter 1 to 9; NOBODY KNOWS WHY",
@@ -74,7 +99,16 @@
       "headline": "STEP 2/3: THE *TEST*",
       "motion": "push",
       "sfx": "riser",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.6,
+          "y": 0.625,
+          "r": 0.07,
+          "on": "keypads"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-04-keypad-flip/s4.jpg"
     },
     {
       "visual": "2D animation: phone keypad, a reading line sweeps row by row, keys light 1 to 9 left to right, top to bottom; KEY counter 1 to 9; LIKE A PAGE",
@@ -102,7 +136,16 @@
       "headline": "TWO *FAMILY* TREES",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.28,
+          "y": 0.5,
+          "r": 0.08,
+          "on": "book"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-04-keypad-flip/s6.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",

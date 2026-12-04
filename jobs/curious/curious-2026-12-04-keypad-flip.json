@@ -1,0 +1,187 @@
+{
+  "id": "curious-2026-12-04-keypad-flip",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-04",
+  "slot": "23:30",
+  "bucket": "seen-but-missed",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12042,
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "hook_text": "WHY ARE KEYPADS *FLIPPED*?",
+  "keywords": [
+    "why are phone and calculator keypads different",
+    "phone keypad vs calculator keypad",
+    "why is the calculator keypad upside down"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Telephone_keypad",
+    "https://en.wikipedia.org/wiki/Keypad",
+    "https://www.apa.org/research/action/button",
+    "https://electronics.howstuffworks.com/question641.htm"
+  ],
+  "scenes": [
+    {
+      "visual": "close-up illustration of two hands: the left hand holds a smartphone showing a number dial pad, the right hand holds a pocket calculator, the two keypads side by side and big, every key a plain blank rounded button with no numbers or symbols on it, the top-left key of the phone pad and the bottom-left key of the calculator's three-by-three block both glowing warm hot orange as the brightest things in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
+      "narration": "Your phone's got one, two, three on top. Your calculator? The *bottom*. Why?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "illustration of a chunky old-fashioned mechanical adding machine from the early 1900s on a wooden office desk, seen from the front and slightly above, a block of round blank keys on its front and a big side crank handle, a hand resting on the crank, the block of keys glowing warm hot orange as the brightest thing in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
+      "narration": "Turns out, the calculator's layout is the *older* one. It came from adding machines. The phone's? From a *test*.",
+      "delivery": "light",
+      "beat": "loop",
+      "headline": "THE *OLDER* ONE",
+      "motion": "drift_right",
+      "sfx": "whoosh",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: calculator keypad, keys light 1 to 9 climbing from the bottom row up; KEY counter 1 to 9; NOBODY KNOWS WHY",
+      "narration": "Those machines put seven, eight, nine on top. Nobody's quite sure *why*. Calculators kept it... phones started fresh.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 1/3: *BOTTOM* UP",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": [],
+      "anim": "anims/keypad.html",
+      "anim_params": {
+        "mode": "old",
+        "title": "CALCULATOR",
+        "label": "NOBODY KNOWS|WHY"
+      }
+    },
+    {
+      "visual": "illustration of a friendly cartoon office worker in a 1960s-style shirt sitting at a desk, pressing the buttons of a big chunky prototype push-button telephone with blank keys, a stopwatch on the desk beside it, the person's hand and the keypad close and big, the keypad glowing warm hot orange as the brightest thing in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
+      "narration": "Some say phones were flipped to slow us down. *Little* proof. Really, Bell Labs tested keypads on *people*. Which won?",
+      "yt_narration": "So Bell Labs tested keypads on real *people*. Which won?",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "STEP 2/3: THE *TEST*",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: phone keypad, a reading line sweeps row by row, keys light 1 to 9 left to right, top to bottom; KEY counter 1 to 9; LIKE A PAGE",
+      "narration": "One, two, three on top. Left to right, top to bottom, like reading a *page*. People dialled a bit *faster*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 3/3: *READ* IT",
+      "motion": "push",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/keypad.html",
+      "anim_params": {
+        "mode": "read",
+        "title": "PHONE",
+        "label": "LIKE A PAGE"
+      }
+    },
+    {
+      "visual": "illustration of a smiling cartoon person at a desk holding up a smartphone dial pad in one hand next to an open book in the other, the phone keypad's blank keys glowing warm hot orange as the brightest thing in the frame, a plain pocket calculator lying on the desk below, the hands and phone close, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no numbers, no logos, no brand names",
+      "narration": "So your phone reads like a book. <short pause> Your calculator's an old *adding* machine. Send this to whoever lives on a calculator.",
+      "yt_narration": "So your phone keypad reads like a *book*, and your calculator's an old adding machine. Send this to whoever lives on a calculator.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "TWO *FAMILY* TREES",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Yesterday's answer: C, Mick Jagger. These legends got it first.",
+      "narration_none": "It was C, Mick Jagger. Nobody got it this time.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (finish the fact, octopus)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Finish the fact: an octopus has three... eyes, hearts, or tongues? Comment your guess.",
+      "delivery": "curious",
+      "headline": "FINISH THE *FACT*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why are phone and calculator keypads different? #shorts",
+    "description": "Why are phone and calculator keypads different? The calculator layout is the older one: it came from ten-key adding machines, with seven, eight, nine on top. Nobody knows for sure why they started that way. When push-button phones were designed, Bell Labs tested different layouts on real people, and one, two, three on top won: it reads left to right, top to bottom, like a page, and people dialled slightly faster with it. The popular story that phones were flipped to slow fast typists down has little proof. That's the phone keypad vs calculator keypad story.\n\nToday's quiz (Finish the Fact Friday): an octopus has three... A) eyes B) hearts C) tongues. Comment your guess 👇\nNext video: Why those yellow bumpy tiles are at every crossing\n\nSources: Wikipedia (Telephone keypad, Keypad), American Psychological Association, HowStuffWorks\nAI visuals\n#shorts #didyouknow #keypad",
+    "tags": [
+      "why are phone and calculator keypads different",
+      "phone keypad vs calculator keypad",
+      "why is the calculator keypad upside down",
+      "keypad",
+      "calculator",
+      "phone keypad",
+      "bell labs",
+      "design history",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Your phone vs your calculator: why are phone and calculator keypads different? 📱🧮\nPhone keypad vs calculator keypad: the calculator kept the old adding-machine order (why is the calculator keypad upside down? nobody knows for sure), while phones got one, two, three on top after Bell Labs tested layouts on real people. It reads like a page.\nSend this to the friend who lives on a calculator.\n\nSources: Wikipedia, American Psychological Association, HowStuffWorks\nAI visuals\n#ohthatswhy #keypad #calculator #didyouknow #howitworks\n\nToday's quiz (Finish the Fact Friday): an octopus has three... A) eyes B) hearts C) tongues. Comment your guess 👇\nNext video: Why those yellow bumpy tiles are at every crossing"
+  },
+  "facebook": {
+    "description": "Most people think phone keypads were flipped on purpose to slow fast typists down. So why are phone and calculator keypads different?\nThe calculator kept the old adding-machine layout, seven, eight, nine on top. Phones got one, two, three on top because Bell Labs tested layouts on real people and that one reads like a page, left to right, top to bottom. Send this to the friend who lives on a calculator. AI visuals.\n\nToday's quiz (Finish the Fact Friday): an octopus has three... A) eyes B) hearts C) tongues. Comment your guess 👇\nNext video: Why those yellow bumpy tiles are at every crossing"
+  },
+  "quiz": {
+    "theme": "FINISH THE FACT FRIDAY",
+    "kind": "general knowledge",
+    "next_topic": "what the yellow bumpy tiles at crossings mean",
+    "next_title": "Why those yellow bumpy tiles are at every crossing",
+    "question": "An octopus has three...",
+    "options": {
+      "A": "eyes",
+      "B": "hearts",
+      "C": "tongues"
+    },
+    "answer": "B",
+    "keywords": {
+      "A": [
+        "eye",
+        "eyes"
+      ],
+      "B": [
+        "heart",
+        "hearts"
+      ],
+      "C": [
+        "tongue",
+        "tongues"
+      ]
+    },
+    "sources": [
+      "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
+      "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
+    ]
+  }
+}

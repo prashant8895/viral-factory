@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Number keypads. Clouds-Short style: dark navy, one keypad, one orange number.
+// params.mode:
+//  "old":  a calculator keypad (7-8-9 on top, 0 at the bottom). Keys light up 1 -> 9 starting
+//          bottom-left and climbing upward; a big orange counter shows the key that's lit.
+//          params.title pops on top (default "CALCULATOR"), params.label at the end (default "WHY?").
+//  "read": a phone keypad (1-2-3 on top). A reading line sweeps row by row, left to right, top to
+//          bottom, like lines on a page; keys light 1 -> 9 with the counter.
+//          params.title (default "PHONE"), params.label at the end (default "LIKE A PAGE").
+// Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',GREY='#5b6b86',KEY='#24344f';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>1-Math.pow(1-clamp(t),3), back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+function arrow(x1,y1,x2,y2,col,w){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-w*3*Math.cos(a-0.5),y2-w*3*Math.sin(a-0.5));
+  x.lineTo(x2-w*3*Math.cos(a+0.5),y2-w*3*Math.sin(a+0.5));x.closePath();x.fill()}
+const CX=[346,540,734], RY=[560,734,908], ZY=1082, KW=170, KH=150;
+// position of digit d (1-9) for each layout
+function pos(d,phone){const i=d-1,col=i%3,row=Math.floor(i/3);return [CX[col], phone?RY[row]:RY[2-row]]}
+function key(cx,cy,label,lit,glow){
+  x.save();if(lit){x.shadowColor=ORA;x.shadowBlur=40*glow}
+  x.fillStyle=lit?ORA:KEY;x.strokeStyle=lit?YEL:GREY;x.lineWidth=5;
+  x.beginPath();x.roundRect(cx-KW/2,cy-KH/2,KW,KH,28);x.fill();x.stroke();x.restore();
+  txt(label,cx,cy+4,84,lit?NAVY:WHITE)}
+function body(){x.fillStyle='#1d2c46';x.strokeStyle=GREY;x.lineWidth=6;x.beginPath();x.roundRect(220,470,640,710,50);x.fill();x.stroke()}
+
+function drawPad(t,p,P,phone){
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  body();
+  // which key is lit: 1..9 across 0.1-0.8 of the scene
+  const s=prog(p,0.1,0.8), n=p<0.1?0:Math.min(9,1+Math.floor(s*9));
+  for(let d=1;d<=9;d++){const [kx,ky]=pos(d,phone);key(kx,ky,String(d),d<=n,d===n?1:0.3)}
+  key(540,ZY,'0',false,0);
+  // reading line (phone) or climbing arrow (calculator)
+  if(n>0&&p<0.85){
+    if(phone){const row=Math.floor((n-1)/3),within=((s*9)%3)/3,y=RY[row]+KH/2+18;
+      x.save();x.globalAlpha=0.9;arrow(CX[0]-80,y,CX[0]-80+within*(CX[2]-CX[0]+160),y,YEL,10);x.restore()}
+    else{const k=ease(s);x.save();x.globalAlpha=0.9;arrow(170,RY[2]+60,170,RY[2]+60-k*(RY[2]-RY[0]+120),YEL,12);x.restore()}
+  }
+  pop(back(prog(p,0,0.08)),540,420,P.title||(phone?'PHONE':'CALCULATOR'),78,YEL);
+  // the one moving number
+  if(n>0){txt('KEY',300,1250,46,WHITE);
+  pop(1+0.08*Math.sin(t*9)*(n>0&&n<9?1:0),440,1252,String(n),120,ORA);}
+  if(p>0.85){const Ls=(P.label||(phone?'LIKE A PAGE':'WHY?')).split('|');
+    Ls.forEach((w,i)=>pop(back(prog(p,0.85,0.93)),740,1225+i*70,w,Ls.length>1?58:70,YEL))}
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'old'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.shadowBlur=0;x.setLineDash([]);
+  drawPad(t,p,P,P.mode==='read');
+};
+window.draw(0,6,{});
+</script></body></html>

@@ -66,7 +66,8 @@
           "on": "feet"
         }
       ],
-      "image": "jobs/curious/pics/curious-2026-12-05-bumpy-tiles/s2.jpg"
+      "image": "jobs/curious/pics/curious-2026-12-05-bumpy-tiles/s2.jpg",
+      "yt_narration": "It's not grip. It's a *message*... read with your *feet*."
     },
     {
       "visual": "2D animation: side cross-section of a pavement edge; the kerb step glows, then melts into a ramp and a wheelchair rolls straight down; EDGE gauge empties; NO EDGE?",
@@ -100,12 +101,13 @@
           "on": "starts"
         }
       ],
-      "image": "jobs/curious/pics/curious-2026-12-05-bumpy-tiles/s4.jpg"
+      "image": "jobs/curious/pics/curious-2026-12-05-bumpy-tiles/s4.jpg",
+      "yt_narration": "But that step tells blind people where the road *starts*. The bumps bring it *back*."
     },
     {
       "visual": "2D animation: F and J keycaps with glowing bumps (FEEL IT, DON'T LOOK), then top view of a path of LINES tiles up to DOTS tiles at the road; footprints walk up, STEPS counter 1 to 6, stop on the dots: STOP",
       "narration": "Like the bumps on F and J keys, felt without looking. Dots mean *stop*. Lines mean *this way*. And the colour?",
-      "yt_narration": "Like the bumps on F and J keys, felt without looking. Dots mean *stop*. Lines mean *this way*.",
+      "yt_narration": "Like the bumps on F and J. Dots mean *stop*. Lines mean *this way*.",
       "delivery": "explain",
       "beat": "explain",
       "headline": "STEP 3/3: *DOTS* VS LINES",

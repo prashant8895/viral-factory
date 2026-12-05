@@ -100,7 +100,7 @@
   "slot_since": "2026-11-23",
   "slot_note": "2026-11-23 (owner): global page, so posts go out at 23:30 IST = 18:00 UTC = 6 PM UK / 7 PM Central Europe / 1 PM US East / 10 AM US West, while India is still in its late-night scroll. Was 19:00 IST (8:30 AM US East, 1:30 PM UK). From slot_since the render uses this slot whatever the job or pitch doc says.",
   "youtube_cut": {
-    "on": true,
+    "on": false,
     "since": "2026-11-27",
     "max_seconds": 45,
     "need_loop_line": true,

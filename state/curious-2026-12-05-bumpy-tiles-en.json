@@ -1,0 +1,55 @@
+{
+  "id": "curious-2026-12-05-bumpy-tiles-en",
+  "channel": "curious-en",
+  "date": "2026-12-05",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "seen-but-missed",
+  "episode": null,
+  "hook_text": "WHY ARE THESE TILES *BUMPY*?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-12-05-bumpy-tiles-en",
+  "duration": 64.75,
+  "quiz": {
+    "theme": "SHOWBIZ SATURDAY",
+    "kind": "pop culture",
+    "next_topic": "why the pipe under your sink is bent",
+    "next_title": "Why the pipe under your sink is bent",
+    "question": "Which film gave us Let It Go?",
+    "options": {
+      "A": "Frozen",
+      "B": "Moana",
+      "C": "Tangled"
+    },
+    "answer": "A",
+    "keywords": {
+      "A": [
+        "frozen"
+      ],
+      "B": [
+        "moana"
+      ],
+      "C": [
+        "tangled",
+        "rapunzel"
+      ]
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Let_It_Go",
+      "https://www.udiscovermusic.com/stories/let-it-go-frozen-disney-feature/"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-12-04-keypad-flip-en",
+    "names": []
+  },
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "illustration",
+  "voice": "clone"
+}

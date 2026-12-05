@@ -4,7 +4,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-05",
   "slot": "23:30",
   "bucket": "seen-but-missed",
@@ -38,7 +38,16 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.82,
+          "y": 0.6,
+          "r": 0.06,
+          "on": "bumpy"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-05-bumpy-tiles/s1.jpg"
     },
     {
       "visual": "cutaway illustration of the sole of a trainer pressing down onto rows of small round raised domes on a tactile paving tile, side view, the domes pushing up into the soft sole so you can see them felt through the shoe, the domes glowing warm hot yellow-orange as the brightest thing in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
@@ -48,7 +57,16 @@
       "headline": "IT'S A *MESSAGE*",
       "motion": "drift_right",
       "sfx": "whoosh",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.65,
+          "y": 0.6,
+          "r": 0.06,
+          "on": "feet"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-05-bumpy-tiles/s2.jpg"
     },
     {
       "visual": "2D animation: side cross-section of a pavement edge; the kerb step glows, then melts into a ramp and a wheelchair rolls straight down; EDGE gauge empties; NO EDGE?",
@@ -73,7 +91,16 @@
       "headline": "STEP 2/3: *LOST* EDGE",
       "motion": "push",
       "sfx": "riser",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.72,
+          "y": 0.66,
+          "r": 0.06,
+          "on": "starts"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-05-bumpy-tiles/s4.jpg"
     },
     {
       "visual": "2D animation: F and J keycaps with glowing bumps (FEEL IT, DON'T LOOK), then top view of a path of LINES tiles up to DOTS tiles at the road; footprints walk up, STEPS counter 1 to 6, stop on the dots: STOP",
@@ -101,7 +128,16 @@
       "headline": "A KERB YOU *FEEL*",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "arrow",
+          "x": 0.45,
+          "y": 0.695,
+          "dir": "down",
+          "on": "spot"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-05-bumpy-tiles/s6.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",

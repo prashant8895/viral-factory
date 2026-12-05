@@ -1,0 +1,183 @@
+{
+  "id": "curious-2026-12-05-bumpy-tiles",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-05",
+  "slot": "23:30",
+  "bucket": "seen-but-missed",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12052,
+  "tests": [
+    "2026-11-27-youtube-cut",
+    "2026-11-28-ig-no-quiz",
+    "2026-11-28-fb-wrong-belief",
+    "2026-12-01-you-moment-opener"
+  ],
+  "hook_text": "WHY ARE THESE TILES *BUMPY*?",
+  "keywords": [
+    "what are the bumpy tiles at crossings for",
+    "tactile paving meaning",
+    "why are there bumps at crosswalks"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Tactile_paving",
+    "https://www.nidirect.gov.uk/articles/pedestrian-facilities-blind-and-partially-sighted-people",
+    "https://theweek.com/100250/google-doodle-what-are-tenji-blocks",
+    "https://dcp.ucla.edu/tenji-blocks",
+    "https://www.computerhope.com/issues/ch000922.htm"
+  ],
+  "scenes": [
+    {
+      "visual": "close-up illustration of a pair of everyday trainers standing on a strip of bumpy tactile paving tiles at the edge of a city street crossing, seen from above and slightly in front, rows of small round raised domes on the tiles glowing warm hot yellow-orange as the brightest thing in the frame, the plain grey road with white crossing stripes just beyond the toes, plain soft cool blue-grey background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "At the crossing, your shoes land on these bumpy tiles. What are they *for*?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "cutaway illustration of the sole of a trainer pressing down onto rows of small round raised domes on a tactile paving tile, side view, the domes pushing up into the soft sole so you can see them felt through the shoe, the domes glowing warm hot yellow-orange as the brightest thing in the frame, plain soft cool blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Lots of us think grip. I did too. It's a *message*... one you read with your *feet*.",
+      "delivery": "light",
+      "beat": "loop",
+      "headline": "IT'S A *MESSAGE*",
+      "motion": "drift_right",
+      "sfx": "whoosh",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: side cross-section of a pavement edge; the kerb step glows, then melts into a ramp and a wheelchair rolls straight down; EDGE gauge empties; NO EDGE?",
+      "narration": "Crossings often get a ramp, so wheelchairs roll *straight* down. But the ramp erases the *step*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 1/3: THE *RAMP*",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": [],
+      "anim": "anims/tactile.html",
+      "anim_params": {
+        "mode": "ramp",
+        "label": "NO EDGE?"
+      }
+    },
+    {
+      "visual": "illustration of a person seen from behind and slightly to the side, walking with a long white cane towards the edge of a street crossing where the pavement slopes down flat to the road with no step, the strip of bumpy tactile paving tiles at the edge glowing warm hot yellow-orange as the brightest thing in the frame, the cane tip just touching the tiles, plain soft cool blue-grey background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "But that step is how blind people know where the road *starts*. So the bumps bring it *back*.",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "STEP 2/3: *LOST* EDGE",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: F and J keycaps with glowing bumps (FEEL IT, DON'T LOOK), then top view of a path of LINES tiles up to DOTS tiles at the road; footprints walk up, STEPS counter 1 to 6, stop on the dots: STOP",
+      "narration": "Like the bumps on F and J keys, felt without looking. Dots mean *stop*. Lines mean *this way*. And the colour?",
+      "yt_narration": "Like the bumps on F and J keys, felt without looking. Dots mean *stop*. Lines mean *this way*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 3/3: *DOTS* VS LINES",
+      "motion": "push",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/tactile.html",
+      "anim_params": {
+        "mode": "tiles",
+        "label": "STOP"
+      }
+    },
+    {
+      "visual": "illustration of a smiling cartoon person with glasses squinting slightly and pointing down at a strip of bright yellow bumpy tactile paving tiles at a street crossing, the bright tiles standing out sharply against the plain grey pavement around them, the tiles glowing warm hot yellow-orange as the brightest thing in the frame, the hand and tiles close and big, plain soft cool blue-grey background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "So weak eyes can *spot* it too. <short pause> Those bumps are a kerb you can *feel*. Send this to whoever thinks they're for grip.",
+      "yt_narration": "So those bumpy tiles? A kerb you can *feel*. Send this to whoever thinks they're for grip.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "A KERB YOU *FEEL*",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Yesterday's answer: B, three hearts. These legends got it first.",
+      "narration_none": "It was B, three hearts. Nobody got it this time.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (showbiz saturday, Let It Go)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Quick one: which film gave us Let It Go... Frozen, Moana, or Tangled? Comment your guess.",
+      "delivery": "curious",
+      "headline": "SHOWBIZ *SATURDAY*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "What are the bumpy tiles at crossings for? #shorts",
+    "description": "What are the bumpy tiles at crossings for? Many crossings have a flat ramp so wheelchairs can roll straight down, but that takes away the kerb step blind people use to tell where the pavement ends and the road starts. The bumps (tactile paving) put that edge back, felt underfoot, a bit like the bumps on your F and J keys. Round dots mean stop, road ahead; long lines mean walk this way. The bright colour helps people with weak eyesight see them too. Tactile paving started in Japan in 1967.\n\nToday's quiz (Showbiz Saturday): which film gave us Let It Go? A) Frozen B) Moana C) Tangled. Comment your guess 👇\nNext video: Why the pipe under your sink is bent\n\nSources: Wikipedia (Tactile paving), nidirect (UK government), The Week, UCLA, Computer Hope\nAI visuals\n#shorts #didyouknow #tactilepaving",
+    "tags": [
+      "what are the bumpy tiles at crossings for",
+      "tactile paving meaning",
+      "why are there bumps at crosswalks",
+      "tactile paving",
+      "bumpy tiles",
+      "crossing",
+      "accessibility",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Waiting at the crossing: what are the bumpy tiles at crossings for? 👟\nTactile paving meaning, simply: ramps at crossings take away the kerb step blind people feel for, so the bumps put that edge back underfoot. Dots mean stop, lines mean this way (that's why there are bumps at crosswalks).\nSend this to whoever thinks they're just for grip.\n\nSources: Wikipedia, nidirect (UK government), The Week, UCLA\nAI visuals\n#ohthatswhy #tactilepaving #accessibility #didyouknow #howitworks\n\nToday's quiz (Showbiz Saturday): which film gave us Let It Go? A) Frozen B) Moana C) Tangled. Comment your guess 👇\nNext video: Why the pipe under your sink is bent"
+  },
+  "facebook": {
+    "description": "Most people think the bumpy tiles at crossings are just there for grip. So what are the bumpy tiles at crossings for?\nCrossings often get a flat ramp for wheelchairs, which takes away the kerb step blind people use to find the road's edge. The bumps put that edge back, felt underfoot: round dots mean stop, long lines mean walk this way, and the bright colour helps people with weak eyesight spot them. Send this to whoever thinks they're just for grip. AI visuals.\n\nToday's quiz (Showbiz Saturday): which film gave us Let It Go? A) Frozen B) Moana C) Tangled. Comment your guess 👇\nNext video: Why the pipe under your sink is bent"
+  },
+  "quiz": {
+    "theme": "SHOWBIZ SATURDAY",
+    "kind": "pop culture",
+    "next_topic": "why the pipe under your sink is bent",
+    "next_title": "Why the pipe under your sink is bent",
+    "question": "Which film gave us Let It Go?",
+    "options": {
+      "A": "Frozen",
+      "B": "Moana",
+      "C": "Tangled"
+    },
+    "answer": "A",
+    "keywords": {
+      "A": [
+        "frozen"
+      ],
+      "B": [
+        "moana"
+      ],
+      "C": [
+        "tangled",
+        "rapunzel"
+      ]
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Let_It_Go",
+      "https://www.udiscovermusic.com/stories/let-it-go-frozen-disney-feature/"
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-06",
   "slot": "23:30",
   "bucket": "how it works",
@@ -37,7 +37,16 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.585,
+          "y": 0.63,
+          "r": 0.07,
+          "on": "bend"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-06-sink-bend/s1.jpg"
     },
     {
       "visual": "clean cutaway illustration of a U-shaped sink drain pipe seen from the side, the pipe drawn see-through like a glass tube, a pool of water resting in the bottom of the U and filling both sides of the dip, the water glowing warm bright orange-yellow as the brightest thing in the frame, the rest of the pipe pale grey, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
@@ -47,7 +56,16 @@
       "headline": "IT HOLDS *WATER*",
       "motion": "drift_right",
       "sfx": "whoosh",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.59,
+          "r": 0.1,
+          "on": "water"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-06-sink-bend/s2.jpg"
     },
     {
       "visual": "2D animation: side view of the U-bend under a sink; water pours through, the dip stays full, WATER LEFT counter 0 to 2 INCHES; green smelly air drifts in from the sewer side and bounces off the water: BLOCKED",
@@ -73,7 +91,16 @@
       "headline": "STEP 2/3: THE *SEWER*",
       "motion": "push",
       "sfx": "riser",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.545,
+          "y": 0.52,
+          "r": 0.06,
+          "on": "water"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-06-sink-bend/s4.jpg"
     },
     {
       "visual": "2D animation: the same U-bend, full of water; WEEKS UNUSED counter 0 to 8 while the water dries up; once the dip is empty, green smelly air drifts straight through and out of the sink: SMELL!",
@@ -101,7 +128,16 @@
       "headline": "A *PLUG* OF WATER",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.7,
+          "y": 0.62,
+          "r": 0.06,
+          "on": "plug"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-06-sink-bend/s6.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",

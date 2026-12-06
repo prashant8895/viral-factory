@@ -1,0 +1,186 @@
+{
+  "id": "curious-2026-12-06-sink-bend",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-06",
+  "slot": "23:30",
+  "bucket": "how it works",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12062,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "hook_text": "WHY IS THIS PIPE *BENT*?",
+  "keywords": [
+    "why is the pipe under the sink bent",
+    "what is a p trap",
+    "sink drain smells like sewer"
+  ],
+  "sources": [
+    "https://www.oatey.com/faqs-blog-videos-case-studies/blog/what-p-trap-and-how-does-it-work",
+    "https://www.angi.com/articles/what-is-a-p-trap.htm",
+    "https://www.thisoldhouse.com/plumbing/how-a-trap-can-lose-water",
+    "https://engineerfix.com/what-causes-a-dry-p-trap-and-how-to-fix-it/",
+    "https://en.wikipedia.org/wiki/Alexander_Cumming",
+    "https://blog.sciencemuseum.org.uk/a-flushing-story/"
+  ],
+  "scenes": [
+    {
+      "visual": "close-up illustration of the open cupboard under a kitchen sink, seen from the front at crouching height, a hand holding the cupboard door open on the left, the white drain pipe coming down from the basin and dipping into a big U-shaped bend before turning sideways into the wall, the U-shaped bend glowing warm bright orange as the brightest thing in the frame, a few tidy cleaning bottles in soft muted colours at the sides, plain soft cool blue-grey cupboard background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Under your sink, the pipe dips into a U. Why the *bend*?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "clean cutaway illustration of a U-shaped sink drain pipe seen from the side, the pipe drawn see-through like a glass tube, a pool of water resting in the bottom of the U and filling both sides of the dip, the water glowing warm bright orange-yellow as the brightest thing in the frame, the rest of the pipe pale grey, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "I always thought it was bad plumbing. But that dip *always* holds water. On *purpose*.",
+      "delivery": "light",
+      "beat": "loop",
+      "headline": "IT HOLDS *WATER*",
+      "motion": "drift_right",
+      "sfx": "whoosh",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: side view of the U-bend under a sink; water pours through, the dip stays full, WATER LEFT counter 0 to 2 INCHES; green smelly air drifts in from the sewer side and bounces off the water: BLOCKED",
+      "narration": "Okay, so water runs through, but the dip stays *full*. About two inches, sitting there like a *plug*. Against what?",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 1/3: A WATER *PLUG*",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": [],
+      "anim": "anims/sink-trap.html",
+      "anim_params": {
+        "mode": "seal",
+        "inches": 2,
+        "label": "BLOCKED"
+      }
+    },
+    {
+      "visual": "clean cutaway illustration of the plumbing under a kitchen sink and down into the ground, side view: the drain pipe from the sink dips into a U-bend holding water that glows warm bright orange as the brightest thing in the frame, then runs sideways and down into a big dark grey sewer pipe at the bottom, wavy pale green lines of smelly air rising from the sewer pipe up the drain and stopping right at the orange water, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Here's the thing. Your drain leads to the *sewer*. Smelly air drifts up... and hits the water. *Stuck*. Mostly.",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "STEP 2/3: THE *SEWER*",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the same U-bend, full of water; WEEKS UNUSED counter 0 to 8 while the water dries up; once the dip is empty, green smelly air drifts straight through and out of the sink: SMELL!",
+      "narration": "Run the tap, and fresh water swaps in. But leave a sink for *weeks*... it dries, and the smell gets *through*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 3/3: IF IT *DRIES*",
+      "motion": "push",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/sink-trap.html",
+      "anim_params": {
+        "mode": "dry",
+        "weeks": 8,
+        "label": "SMELL!"
+      }
+    },
+    {
+      "visual": "illustration of a smiling cartoon person crouching in front of an open kitchen sink cupboard and pointing at the U-shaped bend in the white drain pipe, the U-bend glowing warm bright orange as the brightest thing in the frame, the person's hand and the bend close and big, plain soft cool blue-grey background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Your toilet bowl does the same. <short pause> So that bend? A *plug* made of water. Send this to whoever calls it bad plumbing.",
+      "yt_narration": "So that bend? A *plug* made of water. Send this to whoever calls it bad plumbing.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "A *PLUG* OF WATER",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Yesterday's answer: A, Frozen. These legends got it first.",
+      "narration_none": "It was A, Frozen. Nobody got it this time.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (sunday brain teaser, months with twenty-eight days)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Brain teaser: how many months have twenty-eight days... one, six, or all twelve? Comment your guess.",
+      "delivery": "curious",
+      "headline": "SUNDAY *BRAIN TEASER*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why is the pipe under the sink bent? #shorts",
+    "description": "Why is the pipe under the sink bent? That U-shaped dip (a P-trap) always keeps a little water in it, about one and a half to two inches. That water works like a plug: smelly air from the sewer drifts up the drain, hits the water and can't get past. Every time you run the tap, fresh water replaces the old. But if a sink isn't used for weeks, the water can dry up, and that's when a sink drain smells like sewer. Your toilet has the same kind of trap; Alexander Cumming put one in his flush toilet patent back in 1775.\n\nToday's quiz (Sunday Brain Teaser): how many months have 28 days? A) One B) Six C) All twelve. Comment your guess 👇\nNext video: Where the water in your fridge goes\n\nSources: Oatey, Angi, This Old House, Engineer Fix, Wikipedia (Alexander Cumming), Science Museum blog\nAI visuals\n#shorts #didyouknow #plumbing",
+    "tags": [
+      "why is the pipe under the sink bent",
+      "what is a p trap",
+      "sink drain smells like sewer",
+      "p trap",
+      "u bend",
+      "sink pipe",
+      "plumbing",
+      "sewer smell",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Under your sink: why is the pipe under the sink bent? 🚰\nWhat is a P trap? It's that U-shaped dip, and it always keeps a plug of water that stops sewer air coming back up. Leave a sink unused for weeks, the water dries, and that's why a sink drain smells like sewer.\nSend this to whoever calls it bad plumbing.\n\nSources: Oatey, Angi, This Old House, Engineer Fix\nAI visuals\n#ohthatswhy #plumbing #sink #howitworks #everydayscience\n\nToday's quiz (Sunday Brain Teaser): how many months have 28 days? A) One B) Six C) All twelve. Comment your guess 👇\nNext video: Where the water in your fridge goes"
+  },
+  "facebook": {
+    "description": "Ever looked in the cupboard and asked: why is the pipe under the sink bent?\nThat U-shaped dip always keeps about two inches of water in it, and the water works like a plug: smelly air from the sewer drifts up the drain and can't get past. Run the tap and fresh water swaps in; leave a sink unused for weeks and it can dry out, which is when the smell gets through. Your toilet has the same trick. Send this to whoever calls it bad plumbing. AI visuals.\n\nToday's quiz (Sunday Brain Teaser): how many months have 28 days? A) One B) Six C) All twelve. Comment your guess 👇\nNext video: Where the water in your fridge goes"
+  },
+  "quiz": {
+    "theme": "SUNDAY BRAIN TEASER",
+    "kind": "general knowledge",
+    "next_topic": "the tiny hole at the back of your fridge",
+    "next_title": "Where the water in your fridge goes",
+    "question": "How many months have 28 days?",
+    "options": {
+      "A": "One",
+      "B": "Six",
+      "C": "All twelve"
+    },
+    "answer": "C",
+    "keywords": {
+      "A": [
+        "one",
+        "february"
+      ],
+      "B": [
+        "six"
+      ],
+      "C": [
+        "all",
+        "twelve",
+        "12"
+      ]
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Month",
+      "https://www.timeanddate.com/calendar/months/"
+    ]
+  }
+}

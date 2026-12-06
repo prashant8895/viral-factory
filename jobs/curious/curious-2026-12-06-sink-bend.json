@@ -120,7 +120,7 @@
     },
     {
       "visual": "illustration of a smiling cartoon person crouching in front of an open kitchen sink cupboard and pointing at the U-shaped bend in the white drain pipe, the U-bend glowing warm bright orange as the brightest thing in the frame, the person's hand and the bend close and big, plain soft cool blue-grey background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
-      "narration": "Toilets do the same. <short pause> So that bend? A *plug* of water. Send this to whoever calls it bad plumbing.",
+      "narration": "So that bend? <short pause> A *plug* of water. Send this to whoever calls it bad plumbing.",
       "yt_narration": "So that bend? A *plug* of water. Send this to whoever calls it bad plumbing.",
       "delivery": "reveal",
       "beat": "payoff",
@@ -155,7 +155,7 @@
       "visual": "2D animation: today's quiz (sunday brain teaser, months with twenty-eight days)",
       "quiz": true,
       "anim": "anims/quiz.html",
-      "narration": "Brain teaser: how many months have twenty-eight days... one, six, or all twelve? Comment your guess.",
+      "narration": "How many months have twenty-eight days... one, six, or all twelve? Comment your guess.",
       "delivery": "curious",
       "headline": "SUNDAY *BRAIN TEASER*",
       "motion": "push",

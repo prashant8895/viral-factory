@@ -108,7 +108,9 @@
       "rolled_back": [
         "channels/curious-en/channel.json youtube_cut.on: True -> False"
       ],
-      "needs_undo": true
+      "needs_undo": false,
+      "told": true,
+      "undone": "2026-12-06: playbook + prompts/script.md marked rolled back ; render fixed so the short cut is still made for Instagram (ig-no-quiz)"
     },
     {
       "id": "2026-11-28-ig-no-quiz",
@@ -150,7 +152,9 @@
       "ended": "2026-12-06",
       "result": "Facebook views x0.87 vs before (untouched platforms x2.51, context only), watch/skip got worse: doesn't work",
       "rolled_back": [],
-      "needs_undo": true
+      "needs_undo": false,
+      "told": true,
+      "undone": "2026-12-06: playbook + prompts/script.md marked rolled back"
     },
     {
       "id": "2026-12-01-you-moment-opener",

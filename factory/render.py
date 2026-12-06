@@ -289,13 +289,28 @@ def render(job_path: Path) -> list[Path]:
     return produced
 
 
-def _cut_cfg(job: dict) -> dict:
+def _yt_cut_on(job: dict) -> bool:
     """channel.json "youtube_cut" (owner 2026-11-27): YouTube gets its own shorter cut when it's on."""
     try:
-        cfg = channels.load(job["channel"]).get("youtube_cut") or {}
+        cfg = channels.load(job["channel"].split("/")[0]).get("youtube_cut") or {}
     except Exception:
-        return {}
-    return cfg if cfg.get("on") and str(job.get("date") or "") >= cfg.get("since", "9999") else {}
+        return False
+    return bool(cfg.get("on") and str(job.get("date") or "") >= cfg.get("since", "9999"))
+
+
+def _cut_cfg(job: dict) -> dict:
+    """Settings for the short cut. It is made while YouTube posts it (youtube_cut.on) OR Instagram
+    posts it (instagram_cut.on): rolling back the YouTube test (2026-12-06) must not end the
+    Instagram cut test, which still runs. YouTube posts the cut only while youtube_cut.on."""
+    try:
+        cfg = channels.load(job["channel"].split("/")[0]).get("youtube_cut") or {}
+    except Exception:
+        cfg = {}
+    if _yt_cut_on(job):
+        return cfg
+    if _ig_cut_cfg(job):
+        return {"max_seconds": cfg.get("max_seconds", 45), "need_loop_line": cfg.get("need_loop_line", True)}
+    return {}
 
 
 def _ig_cut_cfg(job: dict) -> dict:
@@ -382,7 +397,9 @@ def render_youtube_cut(cut: dict, img_dir: Path | None) -> None:
     shutil.copyfile(final, main_dir / "youtube.mp4")
     dur = json.loads((final.parent / "meta.json").read_text())["duration"]
     meta = json.loads((main_dir / "meta.json").read_text())
-    meta["youtube_video"], meta["youtube_duration"] = "youtube.mp4", dur
+    yt = _yt_cut_on(cut)
+    if yt:  # YouTube posts the cut only while its own test is on (rolled back 2026-12-06)
+        meta["youtube_video"], meta["youtube_duration"] = "youtube.mp4", dur
     ig = _ig_cut_cfg(cut)
     if ig:  # test 2026-11-28-ig-no-quiz: Instagram posts the same short cut, quiz-free caption
         meta["instagram_video"] = "youtube.mp4"
@@ -391,7 +408,8 @@ def render_youtube_cut(cut: dict, img_dir: Path | None) -> None:
     (main_dir / "meta.json").write_text(json.dumps(meta, indent=2))
     sf = ROOT / "state" / f"{cut['id']}.json"
     st = json.loads(sf.read_text())
-    st["youtube_cut"] = {"duration": dur, "scenes": len(cut["scenes"])}
+    if yt:
+        st["youtube_cut"] = {"duration": dur, "scenes": len(cut["scenes"])}
     if ig:
         st["instagram_cut"] = {"duration": dur, "test": ig.get("test")}
     sf.write_text(json.dumps(st, indent=2))

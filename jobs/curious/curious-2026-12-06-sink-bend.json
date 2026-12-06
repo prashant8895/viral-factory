@@ -65,7 +65,8 @@
           "on": "water"
         }
       ],
-      "image": "jobs/curious/pics/curious-2026-12-06-sink-bend/s2.jpg"
+      "image": "jobs/curious/pics/curious-2026-12-06-sink-bend/s2.jpg",
+      "yt_narration": "That dip *always* holds water. On *purpose*."
     },
     {
       "visual": "2D animation: side view of the U-bend under a sink; water pours through, the dip stays full, WATER LEFT counter 0 to 2 INCHES; green smelly air drifts in from the sewer side and bounces off the water: BLOCKED",
@@ -81,7 +82,8 @@
         "mode": "seal",
         "inches": 2,
         "label": "BLOCKED"
-      }
+      },
+      "yt_narration": "Water runs through, but the dip stays *full*. Like a *plug*. Against what?"
     },
     {
       "visual": "clean cutaway illustration of the plumbing under a kitchen sink and down into the ground, side view: the drain pipe from the sink dips into a U-bend holding water that glows warm bright orange as the brightest thing in the frame, then runs sideways and down into a big dark grey sewer pipe at the bottom, wavy pale green lines of smelly air rising from the sewer pipe up the drain and stopping right at the orange water, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
@@ -100,7 +102,8 @@
           "on": "water"
         }
       ],
-      "image": "jobs/curious/pics/curious-2026-12-06-sink-bend/s4.jpg"
+      "image": "jobs/curious/pics/curious-2026-12-06-sink-bend/s4.jpg",
+      "yt_narration": "Your drain leads to the *sewer*. Smelly air drifts up... and hits the water. *Stuck*."
     },
     {
       "visual": "2D animation: the same U-bend, full of water; WEEKS UNUSED counter 0 to 8 while the water dries up; once the dip is empty, green smelly air drifts straight through and out of the sink: SMELL!",

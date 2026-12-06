@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 06 Dec 2026, 13:48 IST. English page, 31 videos, 50,117 views in total (YouTube 19,691, Instagram 11,240, Facebook 19,186). Median watch 17% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
+Updated 06 Dec 2026, 19:45 IST. English page, 31 videos, 50,792 views in total (YouTube 19,696, Instagram 11,910, Facebook 19,186). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,14 +10,14 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 31 | 19,691 | 579 | 372 / 589 | 23 s | 39% |
-| Instagram | 31 | 11,240 | 151 | 358 / 132 | 11 s | 17% |
+| YouTube | 31 | 19,696 | 579 | 372 / 589 | 23 s | 39% |
+| Instagram | 31 | 11,910 | 151 | 358 / 132 | 11 s | 17% |
 | Facebook | 31 | 19,186 | 227 | 235 / 258 | 5.3 s | 8% |
 
 ### YouTube
 
 - YouTube is DOWN: last 5 videos median 372 views vs 589 for the 7 before them.
-- hook_style: 'question' beats 'curiosity' (941 vs 475 median views, 4 vs 24 videos).
+- hook_style: 'question' beats 'curiosity' (941 vs 477 median views, 4 vs 24 videos).
 - picture_style: 'photo' beats 'illustration-bold' (650 vs 304 median views, 7 vs 4 videos).
 - Best: HOW DO SHOP TAGS WORK? (1,312); WHY THIS MESH? (1,289); PLANE WINDOW HOLE? (1,249)
 - Weakest: WHY THREE QR SQUARES? (104); WINTER HAZE? NOT JUST FOG (64); WHY ARE FOG LIGHTS SO LOW? (36)
@@ -36,7 +36,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 - By length band: 40-50s 650 median views, 42% watched (13); 50-70s 590 median views, 39% watched (9); 70s+ 434 median views, 35% watched (8); <40s 372 median views, – watched (1, too few)
 - By bucket: myth busted 1,025 median views, 36% watched (1, too few); why does it happen 611 median views, 52% watched (2, too few); seen-but-missed 590 median views, 39% watched (13); how it works 513 median views, 35% watched (13); careful health 236 median views, 58% watched (1, too few); india everyday 62 median views, 38% watched (1, too few)
-- By cut: full video 581 median views, 40% watched (24); short cut 437 median views, 38% watched (7)
+- By cut: full video 581 median views, 40% watched (24); short cut 441 median views, 38% watched (7)
 
 ### Instagram
 
@@ -44,7 +44,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - bucket: 'seen-but-missed' beats 'how it works' (203 vs 158 median views, 13 vs 13 videos).
 - The 7 videos of 2026-11-06 to 2026-11-11 lead (203 vs 118 median views), but they were 'photo', 'kokoro' all at once (picture_style, voice), so we can't tell which one did it.
 - length_band: '40-50s' beats '50-70s' (212 vs 126 median views, 12 vs 10 videos).
-- cut: 'short cut' beats 'full video' (294 vs 158 median views, 6 vs 25 videos).
+- cut: 'short cut' beats 'full video' (542 vs 158 median views, 6 vs 25 videos).
 - Best: IT'S NOT A SHOE CLEANER! (2,129); BACK WINDOW LINES? (1,250); WHY IS FOIL SHINY ON ONE SIDE? (1,213)
 - Weakest: WHY IT'S HOTTER THAN BOILING (108); WHY ONLY YOUR KEY WORKS (45); WHY DO STARS TWINKLE? (8)
 
@@ -61,9 +61,9 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - **Recommendation:** Instagram reach follows seconds watched (rank correlation +0.51 over 30 videos): its hits had a median 15.8 vs 9.8 for the rest. Aim each Instagram version at 15.8+.
 - **Recommendation:** Instagram reach follows skip rate (first 3 s) (rank correlation -0.46 over 30 videos): its hits had a median 31.8 vs 45.4 for the rest. Aim each Instagram version at 31.8+ or less.
 
-- By length band: 40-50s 212 median views, 20% watched (12); 70s+ 144 median views, 13% watched (8); 50-70s 126 median views, 17% watched (10); <40s 124 median views, 17% watched (1, too few)
+- By length band: 40-50s 212 median views, 21% watched (12); 70s+ 144 median views, 13% watched (8); 50-70s 126 median views, 17% watched (10); <40s 124 median views, 17% watched (1, too few)
 - By bucket: careful health 220 median views, 18% watched (1, too few); seen-but-missed 203 median views, 20% watched (13); how it works 158 median views, 15% watched (13); india everyday 145 median views, 23% watched (1, too few); myth busted 114 median views, 12% watched (1, too few); why does it happen 88 median views, 10% watched (2, too few)
-- By cut: short cut 294 median views, 19% watched (6); full video 158 median views, 16% watched (25)
+- By cut: short cut 542 median views, 20% watched (6); full video 158 median views, 16% watched (25)
 
 ### Facebook
 
@@ -86,9 +86,9 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 ## What to do next
 
-- picture_style: 'illustration' beats 'illustration-bold' (1,386 vs 920 median views, 1,816 vs 901 average, 20 vs 4 videos). Lean towards 'illustration'.
-- voice: 'clone' leads on median views (1,332 vs 974) but not on average (1,664 vs 1,455): it lifts the weak videos, not the hits. No change yet.
-- length_band: '50-70s' beats '40-50s' (1,386 vs 974 median views, 1,918 vs 1,455 average, 16 vs 7 videos). Lean towards '50-70s'.
+- picture_style: 'illustration' beats 'illustration-bold' (1,487 vs 920 median views, 1,850 vs 901 average, 20 vs 4 videos). Lean towards 'illustration'.
+- voice: 'clone' leads on median views (1,386 vs 974) but not on average (1,692 vs 1,455): it lifts the weak videos, not the hits. No change yet.
+- length_band: '50-70s' beats '40-50s' (1,487 vs 974 median views, 1,960 vs 1,455 average, 16 vs 7 videos). Lean towards '50-70s'.
 - People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.
 - Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.
 - Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.
@@ -102,14 +102,14 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - length_band: the platforms disagree (YouTube best: '40-50s', Instagram best: '40-50s', Facebook best: '50-70s'). Don't follow the all-platform rule blindly: YouTube has its own cut, so tune that cut for YouTube and the full video for Instagram and Facebook.
 - bucket: the platforms disagree (YouTube best: 'seen-but-missed', Instagram best: 'seen-but-missed', Facebook best: 'how it works'). Don't follow the all-platform rule blindly: YouTube has its own cut, so tune that cut for YouTube and the full video for Instagram and Facebook.
 - YouTube only: YouTube is DOWN: last 5 videos median 372 views vs 589 for the 7 before them.
-- YouTube only: hook_style: 'question' beats 'curiosity' (941 vs 475 median views, 4 vs 24 videos).
+- YouTube only: hook_style: 'question' beats 'curiosity' (941 vs 477 median views, 4 vs 24 videos).
 - YouTube only: picture_style: 'photo' beats 'illustration-bold' (650 vs 304 median views, 7 vs 4 videos).
 - YouTube best: HOW DO SHOP TAGS WORK? (1,312); WHY THIS MESH? (1,289); PLANE WINDOW HOLE? (1,249). Weakest: WHY THREE QR SQUARES? (104); WINTER HAZE? NOT JUST FOG (64); WHY ARE FOG LIGHTS SO LOW? (36).
 - Instagram only: Instagram is UP: last 5 videos median 358 views vs 132 for the 7 before them.
 - Instagram only: bucket: 'seen-but-missed' beats 'how it works' (203 vs 158 median views, 13 vs 13 videos).
 - Instagram only: The 7 videos of 2026-11-06 to 2026-11-11 lead (203 vs 118 median views), but they were 'photo', 'kokoro' all at once (picture_style, voice), so we can't tell which one did it.
 - Instagram only: length_band: '40-50s' beats '50-70s' (212 vs 126 median views, 12 vs 10 videos).
-- Instagram only: cut: 'short cut' beats 'full video' (294 vs 158 median views, 6 vs 25 videos).
+- Instagram only: cut: 'short cut' beats 'full video' (542 vs 158 median views, 6 vs 25 videos).
 - Instagram best: IT'S NOT A SHOE CLEANER! (2,129); BACK WINDOW LINES? (1,250); WHY IS FOIL SHINY ON ONE SIDE? (1,213). Weakest: WHY IT'S HOTTER THAN BOILING (108); WHY ONLY YOUR KEY WORKS (45); WHY DO STARS TWINKLE? (8).
 - Facebook best: WHAT'S THIS TOOTHPASTE SQUARE? (6,111); WHY ARE FOG LIGHTS SO LOW? (5,144); WHY ONLY YOUR KEY WORKS (1,068). Weakest: NO BATTERY. HOW DOES IT PAY? (131); WHY IT'S HOTTER THAN BOILING (2); WHY ARE KEYPADS FLIPPED? (1).
 - Test '2026-11-28-ig-no-quiz' (Instagram only: post the short 30-45 s cut (no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment; Facebook keeps the full video with the quiz): 7/5 videos, 4 at 72 h, verdict: waiting.
@@ -123,8 +123,8 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-05 | WHY ARE THESE TILES BUMPY? | seen-but-missed | curiosity | 65s | -2m | 1,107 | – | 1,107 | – / 19% / 15% | 12 s / – | 36% | 0 | 0 | 437 | 455 | 215 |
-| 2026-12-04 | WHY ARE KEYPADS FLIPPED? | seen-but-missed | curiosity | 65s | -2m | 497 | – | 497 | – / 17% / 2.4% | 11 s / – | 38% | 0 | 0 | 372 | 124 | 1 |
+| 2026-12-05 | WHY ARE THESE TILES BUMPY? | seen-but-missed | curiosity | 65s | -2m | 1,781 | – | 1,781 | – / 21% / 15% | 14 s / – | 32% | 0 | 0 | 441 | 1,125 | 215 |
+| 2026-12-04 | WHY ARE KEYPADS FLIPPED? | seen-but-missed | curiosity | 65s | -2m | 497 | 497 | 497 | – / 17% / 2.4% | 11 s / – | 38% | 0 | 0 | 372 | 124 | 1 |
 | 2026-12-03 | WHY IS THE TAPE TIP LOOSE? | how it works | curiosity | 64s | -2m | 1,697 | 1,829 | 1,829 | 51% / 25% / 12% | 16 s / 32 s | 31% | 0 | 1 | 1,222 | 358 | 249 |
 | 2026-12-02 | WHY IS FOIL SHINY ON ONE SIDE? | seen-but-missed | curiosity | 65s | -2m | 1,504 | 1,583 | 1,583 | 38% / 26% / 16% | 16 s / 16 s | 32% | 0 | 0 | 135 | 1,213 | 235 |
 | 2026-12-01 | WHY DOES AC CLEAR FOG? | how it works | curiosity | 61s | -12m | 1,263 | 1,283 | 1,289 | 39% / 18% / 8% | 11 s / 17 s | 40% | 0 | 0 | 836 | 121 | 332 |
@@ -136,7 +136,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 | 2026-11-24 | WHAT'S THIS MIRROR TAB? | seen-but-missed | curiosity | 58s | -2m | 772 | 1,004 | 1,006 | 30% / 16% / 9.2% | 9.6 s / 17 s | 38% | 0 | 0 | 590 | 120 | 296 |
 | 2026-11-23 | WHY ARE FOG LIGHTS SO LOW? | how it works | curiosity | 62s | -2m | 5,312 | 5,349 | 5,363 | 29% / 34% / 19% | 21 s / 18 s | 29% | 0.2 | 5 | 41 | 169 | 5,153 |
 | 2026-11-22 | WHY LIFT DOORS SPOT YOUR HAND | how it works | curiosity | 77s | -2m | 544 | 590 | 598 | 32% / 11% / 7% | 8.4 s / 24 s | 36% | 0 | 0 | 251 | 170 | 177 |
-| 2026-11-21 | WHY YOUR IRON CLICKS | how it works | curiosity | 88s | -2m | 762 | 1,209 | 1,241 | 40% / 8.5% / 3.7% | 7.5 s / 35 s | 30% | 0 | 0 | 902 | 129 | 210 |
+| 2026-11-21 | WHY YOUR IRON CLICKS | how it works | curiosity | 88s | -2m | 762 | 1,209 | 1,242 | 40% / 8.5% / 3.7% | 7.5 s / 35 s | 30% | 0 | 0 | 903 | 129 | 210 |
 | 2026-11-20 | WHY ONLY YOUR KEY WORKS | how it works | curiosity | 85s | -5m | 1,321 | 1,462 | 1,473 | 26% / 11% / 9% | 9.1 s / 22 s | 50% | 0 | 2 | 356 | 45 | 1,072 |
 | 2026-11-19 | WHY IT'S HOTTER THAN BOILING | how it works | curiosity | 88s | -2m | 207 | 286 | 291 | 34% / 13% / 1.5% | 11 s / 30 s | 44% | 0 | 0 | 180 | 108 | 3 |
 | 2026-11-18 | HOW DOES IT KNOW? | how it works | curiosity | 86s | -2m | 531 | 875 | 882 | 47% / 13% / 2.3% | 11 s / 40 s | 49% | 0 | 0 | 513 | 158 | 211 |
@@ -184,7 +184,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| seen-but-missed | 13 | 1,267 | 1,578 | 1,942 | 20% | 12 s | 0 |
+| seen-but-missed | 13 | 1,349 | 1,583 | 1,994 | 20% | 13 s | 0 |
 | myth busted (too few) | 1 | 1,322 | 1,375 | 1,375 | 12% | 8.3 s | 0 |
 | how it works | 13 | 1,263 | 1,289 | 1,581 | 15% | 11 s | 0 |
 | why does it happen (too few) | 2 | 753 | 930 | 930 | 13% | 4.1 s | 0 |
@@ -196,7 +196,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
 | none (too few) | 1 | 2,206 | 3,427 | 3,427 | 42% | 18 s | 2.6 |
-| curiosity | 24 | 1,204 | 1,332 | 1,664 | 17% | 11 s | 0 |
+| curiosity | 24 | 1,265 | 1,386 | 1,692 | 17% | 11 s | 0 |
 | question | 4 | 1,078 | 1,284 | 1,336 | 23% | 9.5 s | 0 |
 | myth (too few) | 2 | 450 | 708 | 708 | 17% | 7 s | 0 |
 
@@ -204,7 +204,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| illustration | 20 | 1,265 | 1,386 | 1,816 | 17% | 11 s | 0 |
+| illustration | 20 | 1,294 | 1,487 | 1,850 | 18% | 11 s | 0 |
 | photo | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 | illustration-bold | 4 | 653 | 920 | 901 | 11% | 8.8 s | 0 |
 
@@ -212,13 +212,13 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| clone | 24 | 1,204 | 1,332 | 1,664 | 17% | 11 s | 0 |
+| clone | 24 | 1,265 | 1,386 | 1,692 | 17% | 11 s | 0 |
 | kokoro | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 
 ## By length band
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| 50-70s | 16 | 1,265 | 1,386 | 1,918 | 18% | 11 s | 0 |
+| 50-70s | 16 | 1,294 | 1,487 | 1,960 | 18% | 11 s | 0 |
 | 70s+ | 8 | 671 | 1,062 | 1,156 | 13% | 11 s | 0 |
 | 40-50s | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |

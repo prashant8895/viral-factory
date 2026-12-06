@@ -51,5 +51,9 @@
   ],
   "trend_audio": false,
   "picture_style": "illustration",
-  "voice": "clone"
+  "voice": "clone",
+  "instagram_cut": {
+    "duration": 42.55,
+    "test": "2026-11-28-ig-no-quiz"
+  }
 }

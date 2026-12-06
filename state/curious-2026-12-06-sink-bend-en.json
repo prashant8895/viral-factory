@@ -1,0 +1,55 @@
+{
+  "id": "curious-2026-12-06-sink-bend-en",
+  "channel": "curious-en",
+  "date": "2026-12-06",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "WHY IS THIS PIPE *BENT*?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-12-06-sink-bend-en",
+  "duration": 64.66,
+  "quiz": {
+    "theme": "SUNDAY BRAIN TEASER",
+    "kind": "general knowledge",
+    "next_topic": "the tiny hole at the back of your fridge",
+    "next_title": "Where the water in your fridge goes",
+    "question": "How many months have 28 days?",
+    "options": {
+      "A": "One",
+      "B": "Six",
+      "C": "All twelve"
+    },
+    "answer": "C",
+    "keywords": {
+      "A": [
+        "one",
+        "february"
+      ],
+      "B": [
+        "six"
+      ],
+      "C": [
+        "all",
+        "twelve",
+        "12"
+      ]
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Month",
+      "https://www.timeanddate.com/calendar/months/"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-12-05-bumpy-tiles-en",
+    "names": []
+  },
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "illustration",
+  "voice": "clone"
+}

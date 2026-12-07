@@ -1,0 +1,64 @@
+{
+  "id": "curious-2026-12-07-fridge-hole-en",
+  "channel": "curious-en",
+  "date": "2026-12-07",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "WHAT'S THIS FRIDGE *HOLE*?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-12-07-fridge-hole-en",
+  "duration": 61.7,
+  "quiz": {
+    "theme": "MYTH OR FACT MONDAY",
+    "kind": "pop culture",
+    "next_topic": "why one dead bulb doesn't kill your fairy lights",
+    "next_title": "Why your fairy lights don't all go out",
+    "question": "The Eiffel Tower grows taller in summer.",
+    "options": {
+      "A": "Myth",
+      "B": "Fact"
+    },
+    "answer": "B",
+    "keywords": {
+      "A": [
+        "myth",
+        "false",
+        "fake"
+      ],
+      "B": [
+        "fact",
+        "true",
+        "real"
+      ]
+    },
+    "sources": [
+      "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+      "https://www.thestar.com.my/news/true-or-not/2024/09/10/quickcheckdoes-the-eiffel-tower-in-paris-grow-taller-in-the-summer"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-12-06-sink-bend-en",
+    "names": [
+      {
+        "name": "@Gargiwatchesvideos",
+        "platform": "youtube",
+        "time": "2026-12-07T03:03:21Z",
+        "comment_id": "UgzQbSwkwuRvBqMhjgd4AaABAg"
+      }
+    ]
+  },
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener",
+    "2026-12-07-closeup-hand-frame"
+  ],
+  "trend_audio": false,
+  "picture_style": "illustration",
+  "voice": "clone",
+  "instagram_cut": {
+    "duration": 44.77,
+    "test": "2026-11-28-ig-no-quiz"
+  }
+}

@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-07T03:32+05:30",
+  "updated": "2026-12-07T06:44+05:30",
   "videos": 32,
-  "total_views": 51466.0,
+  "total_views": 51558.0,
   "platform_views": {
-    "youtube": 20041.0,
+    "youtube": 20128.0,
     "instagram": 12053.0,
-    "facebook": 19372.0
+    "facebook": 19377.0
   },
   "median_watch_pct": 17.4,
   "median_shares_per_1k": 0.0,
   "median_ig_watch_s": 10.850000000000001,
   "median_yt_watch_s": 23.0,
   "rules": [
-    "bucket: 'seen-but-missed' beats 'how it works' (1,584 vs 1,266 median views, 1,996 vs 1,514 average, 13 vs 14 videos). Lean towards 'seen-but-missed'.",
-    "picture_style: 'illustration' beats 'illustration-bold' (1,396 vs 920 median views, 1,794 vs 901 average, 21 vs 4 videos). Lean towards 'illustration'.",
-    "voice: 'clone' leads on median views (1,375 vs 974) but not on average (1,651 vs 1,455): it lifts the weak videos, not the hits. No change yet.",
-    "length_band: '50-70s' beats '40-50s' (1,396 vs 974 median views, 1,884 vs 1,455 average, 17 vs 7 videos). Lean towards '50-70s'.",
+    "bucket: 'seen-but-missed' beats 'how it works' (1,584 vs 1,266 median views, 1,996 vs 1,521 average, 13 vs 14 videos). Lean towards 'seen-but-missed'.",
+    "picture_style: 'illustration' beats 'illustration-bold' (1,396 vs 920 median views, 1,799 vs 901 average, 21 vs 4 videos). Lean towards 'illustration'.",
+    "voice: 'clone' leads on median views (1,375 vs 974) but not on average (1,655 vs 1,455): it lifts the weak videos, not the hits. No change yet.",
+    "length_band: '50-70s' beats '40-50s' (1,396 vs 974 median views, 1,890 vs 1,455 average, 17 vs 7 videos). Lean towards '50-70s'.",
     "People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.",
     "Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.",
     "Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.",
     "Voice trial (clone): 25/5 videos made, 5 at 72 h, verdict: keep.",
     "Recommendation for YouTube: YouTube reach depends on the platform's own feed picking the video up (% of views from the Shorts feed goes with views, rank correlation +0.50); videos it drops end up living off search. So the lever is what the feed judges in the first seconds (the next point), not the title or tags.",
-    "Recommendation for YouTube: YouTube reach follows engaged views % (rank correlation +0.49 over 30 videos): its hits had a median 56.25 vs 49.5 for the rest. Aim each YouTube version at 56.25+.",
+    "Recommendation for YouTube: YouTube reach follows engaged views % (rank correlation +0.49 over 30 videos): its hits had a median 56.2 vs 48.9 for the rest. Aim each YouTube version at 56.2+.",
     "Recommendation for Instagram: Instagram reach follows seconds watched (rank correlation +0.54 over 31 videos): its hits had a median 13.8 vs 10.15 for the rest. Aim each Instagram version at 13.8+.",
     "Recommendation for Instagram: Instagram reach follows skip rate (first 3 s) (rank correlation -0.49 over 31 videos): its hits had a median 31.8 vs 45.2 for the rest. Aim each Instagram version at 31.8+ or less.",
     "Recommendation for Facebook: Facebook reach follows seconds watched (rank correlation +0.55 over 31 videos): its hits had a median 10.15 vs 4.9 for the rest. Aim each Facebook version at 10.15+.",
@@ -36,7 +36,6 @@
     "Instagram only: length_band: '40-50s' beats '50-70s' (212 vs 120 median views, 12 vs 11 videos).",
     "Instagram best: IT'S NOT A SHOE CLEANER! (2,129); BACK WINDOW LINES? (1,250); WHY IS FOIL SHINY ON ONE SIDE? (1,213). Weakest: WHY IT'S HOTTER THAN BOILING (108); WHY ONLY YOUR KEY WORKS (45); WHY DO STARS TWINKLE? (8).",
     "Facebook best: WHAT'S THIS TOOTHPASTE SQUARE? (6,111); WHY ARE FOG LIGHTS SO LOW? (5,144); WHY ONLY YOUR KEY WORKS (1,068). Weakest: NO BATTERY. HOW DOES IT PAY? (131); WHY IT'S HOTTER THAN BOILING (2); WHY ARE KEYPADS FLIPPED? (1).",
-    "Test '2026-11-28-ig-no-quiz' (Instagram only: post the short 30-45 s cut (no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment; Facebook keeps the full video with the quiz): 8/5 videos, 5 at 72 h, verdict: keep.",
     "Test '2026-12-01-you-moment-opener' (Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening.): 6/5 videos, 3 at 72 h, verdict: waiting."
   ],
   "flags": [
@@ -72,7 +71,7 @@
         "trusted": true,
         "median_v24": 1263.0,
         "median_views": 1266.0,
-        "mean_views": 1514,
+        "mean_views": 1521,
         "median_ig_watch_s": 10.65,
         "median_watch_pct": 13.9,
         "median_shares_per_1k": 0.0
@@ -129,7 +128,7 @@
         "trusted": true,
         "median_v24": 1265.0,
         "median_views": 1375.0,
-        "mean_views": 1651,
+        "mean_views": 1655,
         "median_ig_watch_s": 10.9,
         "median_watch_pct": 17.1,
         "median_shares_per_1k": 0.0
@@ -164,7 +163,7 @@
         "trusted": true,
         "median_v24": 1294.5,
         "median_views": 1396.0,
-        "mean_views": 1794,
+        "mean_views": 1799,
         "median_ig_watch_s": 11.2,
         "median_watch_pct": 17.6,
         "median_shares_per_1k": 0.0
@@ -199,7 +198,7 @@
         "trusted": true,
         "median_v24": 1265.0,
         "median_views": 1375.0,
-        "mean_views": 1651,
+        "mean_views": 1655,
         "median_ig_watch_s": 10.9,
         "median_watch_pct": 17.1,
         "median_shares_per_1k": 0.0
@@ -223,7 +222,7 @@
         "trusted": true,
         "median_v24": 1294.5,
         "median_views": 1396.0,
-        "mean_views": 1884,
+        "mean_views": 1890,
         "median_ig_watch_s": 11.2,
         "median_watch_pct": 18.15,
         "median_shares_per_1k": 0.0
@@ -255,7 +254,7 @@
   "by_platform": {
     "youtube": {
       "videos": 32,
-      "total_views": 20041.0,
+      "total_views": 20128.0,
       "median_views": 569.0,
       "median_watch_s": 23.0,
       "median_watch_pct": 39.150000000000006,
@@ -315,8 +314,8 @@
             "n": 14,
             "trusted": true,
             "median_v24": 333.0,
-            "median_views": 434.5,
-            "mean_views": 618,
+            "median_views": 471.0,
+            "mean_views": 624,
             "median_ig_watch_s": 28.0,
             "median_watch_pct": 34.8,
             "median_shares_per_1k": 0.0
@@ -361,8 +360,8 @@
             "n": 10,
             "trusted": true,
             "median_v24": 361.0,
-            "median_views": 467.0,
-            "mean_views": 607,
+            "median_views": 509.5,
+            "mean_views": 616,
             "median_ig_watch_s": 23.0,
             "median_watch_pct": 39.2,
             "median_shares_per_1k": 0.0
@@ -397,7 +396,7 @@
             "trusted": true,
             "median_v24": 347.0,
             "median_views": 572.0,
-            "mean_views": 651,
+            "mean_views": 655,
             "median_ig_watch_s": 24.0,
             "median_watch_pct": 39.6,
             "median_shares_per_1k": 0.0
@@ -577,7 +576,7 @@
         ],
         "recommendations": [
           "YouTube reach depends on the platform's own feed picking the video up (% of views from the Shorts feed goes with views, rank correlation +0.50); videos it drops end up living off search. So the lever is what the feed judges in the first seconds (the next point), not the title or tags.",
-          "YouTube reach follows engaged views % (rank correlation +0.49 over 30 videos): its hits had a median 56.25 vs 49.5 for the rest. Aim each YouTube version at 56.25+."
+          "YouTube reach follows engaged views % (rank correlation +0.49 over 30 videos): its hits had a median 56.2 vs 48.9 for the rest. Aim each YouTube version at 56.2+."
         ],
         "features_in_hits": []
       }
@@ -894,7 +893,7 @@
     },
     "facebook": {
       "videos": 32,
-      "total_views": 19372.0,
+      "total_views": 19377.0,
       "median_views": 226.0,
       "median_watch_s": 5.3,
       "median_watch_pct": 8.5,
@@ -1022,7 +1021,7 @@
             "trusted": true,
             "median_v24": 223.0,
             "median_views": 226.5,
-            "mean_views": 605,
+            "mean_views": 606,
             "median_ig_watch_s": 5.3,
             "median_watch_pct": 8.5,
             "median_shares_per_1k": 0.0
@@ -1511,7 +1510,7 @@
       "change": "Instagram only: post the short 30-45 s cut (no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment; Facebook keeps the full video with the quiz",
       "kind": "format",
       "started": "2026-11-28",
-      "status": "running",
+      "status": "kept",
       "videos_made": 8,
       "videos_72h": 5,
       "needed": 5,
@@ -1525,7 +1524,7 @@
         "ig_watch_s": 9.1,
         "skip_pct": 35.5
       },
-      "verdict": "keep",
+      "verdict": "waiting",
       "platforms": [
         "instagram"
       ],
@@ -1551,8 +1550,7 @@
           "verdict": "keep",
           "adj_lift": 2.78
         }
-      },
-      "why": "Instagram views x2.78 vs before (untouched platforms x1.08, context only): works"
+      }
     },
     {
       "id": "2026-11-28-fb-wrong-belief",
@@ -2138,7 +2136,7 @@
       "hook_style": "curiosity",
       "duration": 62.45,
       "late_min": -2,
-      "views": 5363.0,
+      "views": 5364.0,
       "v24": 5312.0,
       "v72": 5349.0,
       "watch_pct": 28.8,
@@ -2383,7 +2381,7 @@
       "hook_style": "curiosity",
       "duration": 63.71,
       "late_min": -2,
-      "views": 1828.0,
+      "views": 1829.0,
       "v24": 1697.0,
       "v72": 1829.0,
       "watch_pct": 24.8,
@@ -2467,13 +2465,13 @@
       "hook_style": "curiosity",
       "duration": 64.66,
       "late_min": -2,
-      "views": 648.0,
+      "views": 738.0,
       "v24": null,
       "v72": null,
       "watch_pct": 12.9,
       "skip_pct": 50.0,
       "follows": 0,
-      "likes_per_1k": 7.7,
+      "likes_per_1k": 6.8,
       "shares_per_1k": 0.0,
       "ig_watch_s": 8.6,
       "yt_watch_s": null,

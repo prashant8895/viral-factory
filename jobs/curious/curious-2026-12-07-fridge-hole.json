@@ -4,7 +4,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-07",
   "slot": "23:30",
   "bucket": "how it works",
@@ -38,7 +38,16 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "arrow",
+          "x": 0.5,
+          "y": 0.655,
+          "dir": "down",
+          "on": "hole"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-07-fridge-hole/s1.jpg"
     },
     {
       "visual": "close-up illustration of the inside back wall of a fridge covered in small beaded water droplets running in little trails, the droplets glowing warm bright orange-yellow as the brightest thing in the frame, the wall pale cool white-blue, an empty glass shelf edge at the bottom, no food, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
@@ -48,7 +57,8 @@
       "headline": "IT MAKES *WATER*",
       "motion": "drift_right",
       "sfx": "whoosh",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-07-fridge-hole/s2.jpg"
     },
     {
       "visual": "2D animation: side cutaway of a fridge; the door opens, warm orange air drifts in and hits the cold back wall, droplets bead up, DROPS counter 0 to 40, label COLD WALL",
@@ -74,7 +84,16 @@
       "headline": "LIKE A *SWEATY* GLASS",
       "motion": "push",
       "sfx": "riser",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "arrow",
+          "x": 0.69,
+          "y": 0.5,
+          "dir": "left",
+          "on": "sweating"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-07-fridge-hole/s4.jpg"
     },
     {
       "visual": "2D animation: the same fridge cutaway; the droplets on the back wall run down the groove, into the orange drain hole and down the tube behind the fridge, DRAINED counter 0 to 40",
@@ -102,7 +121,16 @@
       "headline": "STEP 3/3: A *HIDDEN* TRAY",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "arrow",
+          "x": 0.51,
+          "y": 0.6,
+          "dir": "down",
+          "on": "tray"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-07-fridge-hole/s6.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",

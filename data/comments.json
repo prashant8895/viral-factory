@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T15:47+05:30",
+  "updated": "2026-12-07T23:35+05:30",
   "errors": {},
   "comments": [
     {
@@ -56,20 +56,6 @@
       "video": "curious-2026-11-25-toothpaste-square-en",
       "hook": "WHAT'S THIS TOOTHPASTE *SQUARE*?",
       "post_id": "qOnXNiodzZc",
-      "replied": true
-    },
-    {
-      "comment_id": "UgyxfjENenG_k8lwkuJ4AaABAg",
-      "author": "@Gargiwatchesvideos",
-      "text": "A",
-      "time": "2026-11-24T01:14:15Z",
-      "likes": 0,
-      "has_our_reply": true,
-      "platform": "youtube",
-      "channel": "curious-en",
-      "video": "curious-2026-11-23-fog-lights-en",
-      "hook": "WHY ARE FOG LIGHTS SO *LOW*?",
-      "post_id": "UDyQ5u2aTCM",
       "replied": true
     }
   ]

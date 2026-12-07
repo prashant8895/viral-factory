@@ -1,0 +1,185 @@
+{
+  "id": "curious-2026-12-07-fridge-hole",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-07",
+  "slot": "23:30",
+  "bucket": "how it works",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12072,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener",
+    "2026-12-07-closeup-hand-frame"
+  ],
+  "hook_text": "WHAT'S THIS FRIDGE *HOLE*?",
+  "keywords": [
+    "hole in the back of the fridge",
+    "fridge drain hole",
+    "water at the bottom of the fridge"
+  ],
+  "sources": [
+    "https://media3.bosch-home.com/Documents/9001556820/en-GB/595973259.html",
+    "https://www.bosch-home.co.uk/customer-service/get-support/cooling-and-freezing/water-in-bottom",
+    "https://www.currys.co.uk/techtalk/kitchen-and-home/refrigeration-news/what-causes-fridge-condensation-and-how-to-fix-it.html",
+    "https://www.beko.co.uk/support/faqs/fridges/droplets-of-water-ice-on-fridge-rear-wall",
+    "https://www.samsung.com/uk/support/home-appliances/what-should-i-do-when-water-leaks-from-the-drain-tray-of-the-refrigerator/",
+    "https://products.geappliances.com/appliance/gea-support-search-content?contentId=19367"
+  ],
+  "scenes": [
+    {
+      "visual": "close-up illustration of a hand reaching into an open fridge, seen from just in front at shelf height, the fingertip pointing right next to a small round drain hole at the bottom of the white back wall, a thin vertical groove running down the back wall into the hole with one water drop sliding down it, the hole and the groove big in the frame and glowing warm bright orange as the brightest thing in the frame, the rest of the fridge inside plain pale white and cool blue, no other objects, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Reach into your fridge. That tiny hole at the back? It's a *drain*.",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "close-up illustration of the inside back wall of a fridge covered in small beaded water droplets running in little trails, the droplets glowing warm bright orange-yellow as the brightest thing in the frame, the wall pale cool white-blue, an empty glass shelf edge at the bottom, no food, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Your fridge makes *water* every day. You've just never seen where it goes.",
+      "delivery": "light",
+      "beat": "loop",
+      "headline": "IT MAKES *WATER*",
+      "motion": "drift_right",
+      "sfx": "whoosh",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: side cutaway of a fridge; the door opens, warm orange air drifts in and hits the cold back wall, droplets bead up, DROPS counter 0 to 40, label COLD WALL",
+      "narration": "Open the door, warm air rushes in, hits the *cold* back wall... and turns to drops.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 1/3: WARM AIR *IN*",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": [],
+      "anim": "anims/fridge-drain.html",
+      "anim_params": {
+        "mode": "sweat",
+        "drops": 40,
+        "label": "COLD WALL"
+      }
+    },
+    {
+      "visual": "close-up illustration of a hand holding a cold glass of iced water on a warm sunny day, the outside of the glass covered in water droplets that glow warm bright orange as the brightest thing in the frame, a few drops running down the glass, plain soft background, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Like a cold glass *sweating* on a hot day. So where do the drops go?",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "LIKE A *SWEATY* GLASS",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the same fridge cutaway; the droplets on the back wall run down the groove, into the orange drain hole and down the tube behind the fridge, DRAINED counter 0 to 40",
+      "narration": "They run down a little groove, into the *hole*... and a tube carries them under the fridge.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 2/3: DOWN THE *HOLE*",
+      "motion": "push",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/fridge-drain.html",
+      "anim_params": {
+        "mode": "drain",
+        "drops": 40,
+        "label": "DRAINED"
+      }
+    },
+    {
+      "visual": "clean cutaway illustration of the bottom back corner of a fridge seen from the side, a thin tube coming down from above and dripping water into a shallow plastic tray that sits on top of a rounded dark grey motor, the water in the tray glowing warm bright orange as the brightest thing in the frame, soft pale wisps of steam rising from the tray, everything else in muted cool greys, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Into a tray on the warm *motor*, which dries them away. <short pause> So that hole? A *sweat* drain. Send this to whoever's always got their head in the fridge.",
+      "yt_narration": "Into a tray on the warm *motor*, which dries them away. So that hole? A *sweat* drain. Send this to whoever's always got their head in the fridge.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "STEP 3/3: A *HIDDEN* TRAY",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Yesterday's answer: C, all twelve. These legends got it first.",
+      "narration_none": "It was C, all twelve. Nobody got it this time.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (myth or fact monday, the Eiffel Tower in summer)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Myth or fact: the Eiffel Tower grows taller in summer... myth, or fact? Comment your guess.",
+      "delivery": "curious",
+      "headline": "MYTH OR FACT *MONDAY*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "What's the hole in the back of the fridge for? #shorts",
+    "description": "What's the hole in the back of the fridge for? It's a drain. Every time you open the door, warm, damp kitchen air gets in, and its moisture turns to droplets on the cold back wall, like a cold glass sweating on a hot day. The drops run down a groove into that fridge drain hole, and a tube carries them to a tray by the warm compressor (the motor) underneath, where the heat dries them away. If the hole gets blocked, that's when you find water at the bottom of the fridge.\n\nToday's quiz (Myth or Fact Monday): the Eiffel Tower grows taller in summer. A) Myth B) Fact. Comment your guess 👇\nNext video: Why your fairy lights don't all go out\n\nSources: Bosch, Currys, Beko, Samsung, GE Appliances\nAI visuals\n#shorts #didyouknow #fridge",
+    "tags": [
+      "hole in the back of the fridge",
+      "fridge drain hole",
+      "water at the bottom of the fridge",
+      "fridge",
+      "refrigerator",
+      "fridge drain",
+      "condensation",
+      "defrost drain",
+      "kitchen",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Reach in: what's that hole in the back of the fridge? 🧊\nIt's a fridge drain hole: warm air sneaks in when you open the door, turns to drops on the cold back wall, and they drain down to a tray by the warm motor that dries them. Blocked hole = water at the bottom of the fridge.\nSend this to whoever's always got their head in the fridge.\n\nSources: Bosch, Currys, Beko, Samsung\nAI visuals\n#ohthatswhy #fridge #kitchen #howitworks #everydayscience\n\nToday's quiz (Myth or Fact Monday): the Eiffel Tower grows taller in summer. A) Myth B) Fact. Comment your guess 👇\nNext video: Why your fairy lights don't all go out"
+  },
+  "facebook": {
+    "description": "That hole in the back of the fridge? It's a drain.\nEvery time you open the door, warm, damp air gets in and turns to drops on the cold back wall, just like a cold glass sweats on a hot day. The drops run down a groove, into the hole, and a tube takes them to a tray on the warm motor underneath, where they dry away. Block the hole and you get water at the bottom of the fridge. Send this to whoever's always got their head in the fridge. AI visuals.\n\nToday's quiz (Myth or Fact Monday): the Eiffel Tower grows taller in summer. A) Myth B) Fact. Comment your guess 👇\nNext video: Why your fairy lights don't all go out"
+  },
+  "quiz": {
+    "theme": "MYTH OR FACT MONDAY",
+    "kind": "pop culture",
+    "next_topic": "why one dead bulb doesn't kill your fairy lights",
+    "next_title": "Why your fairy lights don't all go out",
+    "question": "The Eiffel Tower grows taller in summer.",
+    "options": {
+      "A": "Myth",
+      "B": "Fact"
+    },
+    "answer": "B",
+    "keywords": {
+      "A": [
+        "myth",
+        "false",
+        "fake"
+      ],
+      "B": [
+        "fact",
+        "true",
+        "real"
+      ]
+    },
+    "sources": [
+      "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+      "https://www.thestar.com.my/news/true-or-not/2024/09/10/quickcheckdoes-the-eiffel-tower-in-paris-grow-taller-in-the-summer"
+    ]
+  }
+}

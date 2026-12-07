@@ -176,6 +176,23 @@
       "note": "Self-started at the noon run (no answer on the slate by noon; Instagram and Facebook each had one free test slot). Prashant 2026-11-27: 'if it works, great, or else roll back'.",
       "switch": null,
       "rollback": "Go back to opening on the object or the question itself (playbook section 4, line 1 rule)."
+    },
+    {
+      "id": "2026-12-07-closeup-hand-frame",
+      "change": "Scene 1's picture is a close-up of ONE object filling at least half the frame, with a hand (or foot) touching or using it at the moment line 1 describes; no wide rooms, cupboards or car interiors, no second object. Only the scene-1 picture changes.",
+      "kind": "today",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "started": "2026-12-07",
+      "videos": 4,
+      "metric": "Instagram skip (first 3 s) median 32% or less over the next 4 videos (last 3: 38%, 40%, 50%), with Instagram seconds watched not below 11 s.",
+      "status": "running",
+      "rec": "curious-2026-12-07#1",
+      "switch": null,
+      "rollback": "Go back to choosing the scene-1 picture freely (no close-up-with-hand rule)."
     }
   ]
 }

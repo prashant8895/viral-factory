@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Fridge back-wall drain. Clouds-Short style: dark navy, one object, one orange number.
+// Side cutaway of a fridge: door on the left (front), cold back wall on the right with a groove
+// running down to a small drain hole near the bottom, and a tube going down behind the fridge.
+// params.mode:
+//  "sweat": the door swings open, warm orange wavy air drifts in and hits the cold back wall;
+//           droplets bead up on it. Counter "DROPS" 0 -> params.drops (default 40).
+//           params.label pops at the end (default "COLD WALL").
+//  "drain": droplets on the back wall run down the groove, into the hole, and down the tube.
+//           Counter "DROPS DRAINED" 0 -> params.drops (default 40). params.label (default "DRAINED").
+// Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',GREY='#5b6b86',STEEL='#c9d3e0',ICE='#9fd3ff',RED='#ff5a4e';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>1-Math.pow(1-clamp(t),3), back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const mix=(a,b,k)=>a+(b-a)*k;
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+
+// geometry
+const FL=150, FR=740, FT=430, FB=1290, WALL=24;     // fridge body (side view)
+const BW=FR-WALL-10;                                 // inner face of the back wall
+const GX=BW-8;                                        // groove x
+const HOLEY=1150;                                     // drain hole height
+const SHELVES=[640,850,1040];
+// fixed droplet spots on the back wall
+const SPOTS=[];(function(){let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let i=0;i<40;i++)SPOTS.push({y:mix(FT+70,HOLEY-90,r()),dx:-r()*60-14,r:9+r()*9,d:r()})})();
+
+function fridge(doorOpen){
+  // body shell
+  x.fillStyle='#22324f';x.fillRect(FL,FT,FR-FL,FB-FT);
+  x.strokeStyle=STEEL;x.lineWidth=14;x.strokeRect(FL,FT,FR-FL,FB-FT);
+  // back wall: cold, icy blue
+  const g=x.createLinearGradient(BW-50,0,FR,0);g.addColorStop(0,'rgba(159,211,255,0)');g.addColorStop(1,'rgba(159,211,255,.55)');
+  x.fillStyle=g;x.fillRect(BW-60,FT+8,FR-BW+52,FB-FT-16);
+  x.fillStyle=ICE;x.fillRect(BW,FT+8,WALL,FB-FT-16);
+  // shelves
+  x.strokeStyle='rgba(244,241,232,.55)';x.lineWidth=8;
+  SHELVES.forEach(y=>{x.beginPath();x.moveTo(FL+20,y);x.lineTo(BW-30,y);x.stroke()});
+  // groove line and the drain hole (the hole glows orange)
+  x.strokeStyle='rgba(22,35,58,.8)';x.lineWidth=6;x.beginPath();x.moveTo(GX,FT+40);x.lineTo(GX,HOLEY-16);x.stroke();
+  x.fillStyle=ORA;x.beginPath();x.ellipse(GX+4,HOLEY,16,22,0,0,7);x.fill();
+  x.strokeStyle=YEL;x.lineWidth=4;x.stroke();
+  // tube behind the fridge going down
+  x.strokeStyle=STEEL;x.lineWidth=22;x.lineCap='round';
+  x.beginPath();x.moveTo(GX+10,HOLEY);x.lineTo(FR+60,HOLEY+20);x.lineTo(FR+60,1300);x.stroke();
+  x.strokeStyle='#0e1828';x.lineWidth=12;
+  x.beginPath();x.moveTo(GX+10,HOLEY);x.lineTo(FR+60,HOLEY+20);x.lineTo(FR+60,1300);x.stroke();
+  // door (hinged at the front-left bottom corner area; drawn as a panel swinging out)
+  const a=doorOpen*1.05;
+  x.save();x.translate(FL,FT);x.rotate(-a*0.0);
+  x.fillStyle=STEEL;
+  const dw=mix(28,10,doorOpen), dx=-mix(0,120,doorOpen);
+  x.fillRect(dx-dw,0,dw+4,FB-FT);
+  x.restore();
+}
+function counter(label,val){txt(label,915,560,46,WHITE);pop(1,915,670,String(val),130,ORA)}
+function warmAir(px,py,t,a){if(a<=0)return;x.save();x.globalAlpha=clamp(a);x.strokeStyle=ORA;x.lineWidth=10;x.lineCap='round';
+  x.beginPath();for(let i=0;i<=14;i++){const xx=px-40+i*6,yy=py+Math.sin(i*0.8+t*6)*12;i?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke();x.restore()}
+function drop(px,py,r,col){x.fillStyle=col||YEL;x.beginPath();x.moveTo(px,py-r*1.6);
+  x.quadraticCurveTo(px+r,py-r*0.2,px,py+r);x.quadraticCurveTo(px-r,py-r*0.2,px,py-r*1.6);x.fill()}
+
+function drawSweat(t,p,P){
+  const open=ease(prog(p,0.02,0.16))*(1-ease(prog(p,0.62,0.72)));
+  fridge(open);
+  // warm air waves drift in from the open front towards the back wall
+  for(let i=0;i<7;i++){const k=((t*0.45+i/7)%1);const on=prog(p,0.08,0.18)*(1-prog(p,0.6,0.7));
+    const px=mix(FL-80,BW-60,ease(k)), py=480+((i*131)%720);
+    warmAir(px,py,t+i,on*(k<0.85?1:(1-k)/0.15))}
+  {const k=prog(p,0.08,0.16)*(1-prog(p,0.6,0.68));if(k>0){x.save();x.globalAlpha=k;txt('WARM AIR',360,1225,64,ORA);x.restore()}}
+  const n=P.drops||40, grow=ease(prog(p,0.2,0.7)), shown=Math.round(n*grow);
+  for(let i=0;i<shown;i++){const s=SPOTS[i%SPOTS.length];drop(BW+s.dx*0.4,s.y,s.r,YEL)}
+  counter('DROPS',shown);
+  if(p>0.74){const Ls=(P.label||'COLD WALL').split('|');Ls.forEach((w,i)=>pop(back(prog(p,0.74,0.84)),445,1225+i*0,w,84,YEL))}
+}
+
+function drawDrain(t,p,P){
+  fridge(0);
+  const n=P.drops||40; let drained=0;
+  for(let i=0;i<n;i++){const s=SPOTS[i%SPOTS.length];
+    const st=0.08+ (i/n)*0.55, k=prog(p,st,st+0.14);
+    if(k<=0){drop(BW+s.dx*0.4,s.y,s.r,YEL);continue}
+    if(k<0.25){const kk=k/0.25;drop(mix(BW+s.dx*0.4,GX,kk),s.y,s.r,YEL)}
+    else if(k<0.8){const kk=(k-0.25)/0.55;drop(GX,mix(s.y,HOLEY,ease(kk)),s.r*0.9,YEL)}
+    else if(k<1){const kk=(k-0.8)/0.2;
+      const px=kk<0.4?mix(GX+10,FR+60,kk/0.4):FR+60, py=kk<0.4?mix(HOLEY,HOLEY+20,kk/0.4):mix(HOLEY+20,1300,(kk-0.4)/0.6);
+      x.fillStyle=YEL;x.beginPath();x.arc(px,py,8,0,7);x.fill()}
+    else drained++;
+  }
+  counter('DRAINED',drained);
+  // arrow down at the bottom of the tube
+  x.fillStyle=ORA;x.beginPath();x.moveTo(FR+60,1328);x.lineTo(FR+36,1300);x.lineTo(FR+84,1300);x.closePath();x.fill();
+  if(p>0.8){const Ls=(P.label||'DRAINED').split('|');Ls.forEach((w,i)=>pop(back(prog(p,0.8,0.9)),445,500,w,84,YEL))}
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'sweat'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.shadowBlur=0;x.setLineDash([]);
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  if(P.mode==='drain')drawDrain(t,p,P);else drawSweat(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

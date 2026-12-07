@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T23:35+05:30",
+  "updated": "2026-12-08T00:21+05:30",
   "errors": {},
   "comments": [
     {
@@ -8,13 +8,13 @@
       "text": "C",
       "time": "2026-12-07T03:03:21Z",
       "likes": 0,
-      "has_our_reply": false,
+      "has_our_reply": true,
       "platform": "youtube",
       "channel": "curious-en",
       "video": "curious-2026-12-06-sink-bend-en",
       "hook": "WHY IS THIS PIPE *BENT*?",
       "post_id": "2Sb_sTUXAqE",
-      "replied": false
+      "replied": true
     },
     {
       "comment_id": "Ugz0zRG-6K9uuIQCof94AaABAg",

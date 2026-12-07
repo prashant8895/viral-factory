@@ -134,7 +134,8 @@
         }
       ],
       "ended": "2026-12-07",
-      "result": "Instagram views x2.78 vs before (untouched platforms x1.08, context only): works"
+      "result": "Instagram views x2.78 vs before (untouched platforms x1.08, context only): works",
+      "told": true
     },
     {
       "id": "2026-11-28-fb-wrong-belief",

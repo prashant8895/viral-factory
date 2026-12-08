@@ -4,7 +4,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-08",
   "slot": "23:30",
   "bucket": "how it works",
@@ -35,7 +35,16 @@
       "beat": "hook",
       "motion": "push",
       "sfx": "boom",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.55,
+          "r": 0.17,
+          "on": "dead"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-08-fairy-lights/s1.jpg"
     },
     {
       "visual": "2D animation: a string of seven bulbs on one wire; an orange power dot runs from the plug through every bulb in turn and each lights up, then the middle bulb dies and the whole line goes dark, LIT counter 0 to 7 to 0, label ALL OUT?",
@@ -61,7 +70,15 @@
       "motion": "drift_right",
       "sfx": "thud",
       "yt": false,
-      "overlays": []
+      "overlays": [
+        {
+          "type": "cross",
+          "x": 0.74,
+          "y": 0.56,
+          "on": "stops"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-08-fairy-lights/s3.jpg"
     },
     {
       "visual": "2D animation: one huge mini bulb cut open; power flows up one post, across the glowing filament and down the other; below the filament a second coiled wire with a pale coating gets no flow, label COATED WIRE, NO FLOW",
@@ -86,7 +103,23 @@
       "headline": "STEP 2/2: COATING *GONE*",
       "motion": "push",
       "sfx": "tick",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.41,
+          "r": 0.08,
+          "on": "snaps"
+        },
+        {
+          "type": "arrow",
+          "x": 0.62,
+          "y": 0.575,
+          "dir": "left",
+          "on": "shortcut"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-08-fairy-lights/s5.jpg"
     },
     {
       "visual": "2D animation: the same bulb; the filament snaps with sparks, the coating glows orange and burns off, then the power flows through the second wire instead; STILL LIT counter 0 to 49, label BYPASS",
@@ -115,7 +148,16 @@
       "headline": "TAKE ONE *OUT*",
       "motion": "push",
       "sfx": "pop",
-      "overlays": []
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.63,
+          "y": 0.57,
+          "r": 0.1,
+          "on": "gap"
+        }
+      ],
+      "image": "jobs/curious/pics/curious-2026-12-08-fairy-lights/s7.jpg"
     },
     {
       "visual": "2D animation: yesterday's fastest right answers",

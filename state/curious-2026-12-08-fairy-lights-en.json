@@ -1,0 +1,63 @@
+{
+  "id": "curious-2026-12-08-fairy-lights-en",
+  "channel": "curious-en",
+  "date": "2026-12-08",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "ONE DEAD BULB, REST STILL *ON*?",
+  "hook_style": "curiosity",
+  "release": "job-curious-2026-12-08-fairy-lights-en",
+  "duration": 64.97,
+  "quiz": {
+    "theme": "GUESS THE NUMBER TUESDAY",
+    "kind": "general knowledge",
+    "next_topic": "why the tab on a drinks can pushes the lid in instead of pulling it out",
+    "next_title": "Why the tab on your can pushes the lid in",
+    "question": "How many moons does Mars have?",
+    "options": {
+      "A": "Two",
+      "B": "Zero",
+      "C": "Seven"
+    },
+    "answer": "A",
+    "keywords": {
+      "A": [
+        "two",
+        "2",
+        "phobos",
+        "deimos"
+      ],
+      "B": [
+        "zero",
+        "0",
+        "none"
+      ],
+      "C": [
+        "seven",
+        "7"
+      ]
+    },
+    "sources": [
+      "https://science.nasa.gov/mars/moons/",
+      "https://www.space.com/20413-phobos-deimos-mars-moons.html"
+    ]
+  },
+  "shoutouts": {
+    "from": "curious-2026-12-07-fridge-hole-en",
+    "names": []
+  },
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener",
+    "2026-12-07-closeup-hand-frame"
+  ],
+  "trend_audio": false,
+  "picture_style": "illustration",
+  "voice": "clone",
+  "instagram_cut": {
+    "duration": 44.78,
+    "test": "2026-11-28-ig-no-quiz"
+  }
+}

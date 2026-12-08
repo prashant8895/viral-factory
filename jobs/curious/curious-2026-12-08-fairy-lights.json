@@ -1,0 +1,203 @@
+{
+  "id": "curious-2026-12-08-fairy-lights",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-08",
+  "slot": "23:30",
+  "bucket": "how it works",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12082,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener",
+    "2026-12-07-closeup-hand-frame"
+  ],
+  "hook_text": "ONE DEAD BULB, REST STILL *ON*?",
+  "keywords": [
+    "christmas lights one bulb out",
+    "fairy lights one bulb dead",
+    "christmas light shunt"
+  ],
+  "sources": [
+    "https://people.howstuffworks.com/culture-traditions/holidays-christmas/christmas-lights1.htm",
+    "https://www.energy.gov/articles/how-do-holiday-lights-work",
+    "https://patents.google.com/patent/US7342327"
+  ],
+  "scenes": [
+    {
+      "visual": "close-up illustration of a hand holding a short section of a string of tiny fairy lights on thin green wire, seen from just in front, the bulbs big in the frame, all of them glowing warm bright orange-yellow except one bulb right in the middle that is dark grey and unlit, the glowing bulbs the brightest thing in the frame, no other objects, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Untangling your fairy lights, one bulb's dead... but the rest still *glow*. How?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: a string of seven bulbs on one wire; an orange power dot runs from the plug through every bulb in turn and each lights up, then the middle bulb dies and the whole line goes dark, LIT counter 0 to 7 to 0, label ALL OUT?",
+      "narration": "See, power runs through *every* bulb in turn. So one dead bulb should kill them all.",
+      "delivery": "explain",
+      "beat": "loop",
+      "headline": "ONE LONG *LINE*",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/fairy-lights.html",
+      "anim_params": {
+        "mode": "chain",
+        "label": "ALL OUT?"
+      }
+    },
+    {
+      "visual": "illustration of four friendly simple cartoon people standing in a row passing a bright orange bucket of water hand to hand, side view, with one clear empty gap in the line where a person is missing, the bucket stuck in the hands of the person just before the gap, the orange bucket the brightest thing in the frame, everyone else in muted cool blues and greys, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Like a bucket passed down a line. One person drops out... it all *stops*.",
+      "delivery": "light",
+      "beat": "explain",
+      "headline": "LIKE A *BUCKET* LINE",
+      "motion": "drift_right",
+      "sfx": "thud",
+      "yt": false,
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: one huge mini bulb cut open; power flows up one post, across the glowing filament and down the other; below the filament a second coiled wire with a pale coating gets no flow, label COATED WIRE, NO FLOW",
+      "narration": "Here's the trick. Under each filament hides a second wire, coated so *nothing* gets through.",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "STEP 1/2: A *HIDDEN* WIRE",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": [],
+      "anim": "anims/fairy-lights.html",
+      "anim_params": {
+        "mode": "shunt",
+        "label": "COATED WIRE"
+      }
+    },
+    {
+      "visual": "clean cutaway illustration of a single tiny fairy-light bulb seen huge and close up from the side, clear glass, two thin metal support posts standing up inside it, the thin filament across the top of the posts snapped in two, and lower down a tiny coiled wire wrapped across the two posts glowing warm bright orange as the brightest thing in the frame, a small green plastic base at the bottom, everything else in muted cool greys, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Until the filament snaps. Then that coating burns off... and the wire becomes a *shortcut*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 2/2: COATING *GONE*",
+      "motion": "push",
+      "sfx": "tick",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the same bulb; the filament snaps with sparks, the coating glows orange and burns off, then the power flows through the second wire instead; STILL LIT counter 0 to 49, label BYPASS",
+      "narration": "So the bucket just skips the gap. <short pause> A dead bulb? It's a *bypass*.",
+      "yt_narration": "So the power just skips the gap. <short pause> A dead bulb? It's a *bypass*.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "headline": "THE *BYPASS*",
+      "motion": "pull",
+      "sfx": "ding",
+      "overlays": [],
+      "anim": "anims/fairy-lights.html",
+      "anim_params": {
+        "mode": "bypass",
+        "lit": 49,
+        "label": "BYPASS"
+      }
+    },
+    {
+      "visual": "close-up illustration of a hand holding one tiny fairy-light bulb that has just been pulled out of its socket, the empty green plastic socket on the string right next to it glowing warm bright orange as the brightest thing in the frame, every other bulb on the string dark and unlit, no other objects, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "But take one *out*? No shortcut. Just a gap, and it's all dark. Send this to whoever untangles the lights every December.",
+      "yt_narration": "But take one *out*? No shortcut. Just a gap, and it's all dark. Send this to whoever untangles the lights every December.",
+      "delivery": "warm",
+      "beat": "explain",
+      "share": true,
+      "headline": "TAKE ONE *OUT*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: yesterday's fastest right answers",
+      "shoutout": true,
+      "anim": "anims/shoutout.html",
+      "narration": "Yesterday's answer: B, fact. These legends got it first.",
+      "narration_none": "It was B, fact... nobody cracked it. Try today's.",
+      "delivery": "warm",
+      "headline": "*SHOUTOUT*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (guess the number tuesday, moons of Mars)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Quick one: how many moons does Mars have? Two, zero, or seven? Comment your guess.",
+      "delivery": "curious",
+      "headline": "GUESS THE NUMBER *TUESDAY*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "One bulb out, why do Christmas lights stay on? #shorts",
+    "description": "Christmas lights with one bulb out usually keep glowing. Why? In classic mini fairy lights, the power runs through every bulb in turn, like a bucket passed down a line, so one dead bulb should stop the lot (in the first mini lights, it did). The fix: under each filament there's a second little wire, the shunt, with a coating so nothing flows through it. When the filament breaks, that coating burns off and the shunt becomes a shortcut round the dead bulb, so the rest stay lit. Take a bulb right out, though, and there's no shortcut, just a gap, so that string goes dark. (Many LED sets are wired differently.)\n\nToday's quiz (Guess the Number Tuesday): how many moons does Mars have? A) Two B) Zero C) Seven. Comment your guess 👇\nNext video: Why the tab on your can pushes the lid in\n\nSources: HowStuffWorks, US Department of Energy, US patent 7342327\nAI visuals\n#shorts #didyouknow #christmaslights",
+    "tags": [
+      "christmas lights one bulb out",
+      "fairy lights one bulb dead",
+      "christmas light shunt",
+      "christmas lights",
+      "fairy lights",
+      "mini lights",
+      "light bulb",
+      "shunt",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Christmas lights: one bulb out, so why do the rest stay on? 🎄\nFairy lights with one bulb dead keep glowing thanks to a tiny second wire in every bulb, the Christmas light shunt: its coating burns off when the filament breaks, and the power takes the shortcut. Pull the bulb right out, though, and the string goes dark.\nSend this to whoever untangles the lights every December.\n\nSources: HowStuffWorks, US Department of Energy\nAI visuals\n#ohthatswhy #christmaslights #fairylights #howitworks #everydayscience\n\nToday's quiz (Guess the Number Tuesday): how many moons does Mars have? A) Two B) Zero C) Seven. Comment your guess 👇\nNext video: Why the tab on your can pushes the lid in"
+  },
+  "facebook": {
+    "description": "Christmas lights with one bulb out still glow. Why don't they all go dark?\nIn classic mini lights the power passes through every bulb in turn, like a bucket passed down a line, so one dead bulb should stop them all. But under each filament hides a second little wire with a coating. When the filament snaps, the coating burns off and that wire becomes a shortcut, so the rest stay lit. Take the bulb right out, though, and there's just a gap: the whole string goes dark. Send this to whoever untangles the lights every December. AI visuals.\n\nToday's quiz (Guess the Number Tuesday): how many moons does Mars have? A) Two B) Zero C) Seven. Comment your guess 👇\nNext video: Why the tab on your can pushes the lid in"
+  },
+  "quiz": {
+    "theme": "GUESS THE NUMBER TUESDAY",
+    "kind": "general knowledge",
+    "next_topic": "why the tab on a drinks can pushes the lid in instead of pulling it out",
+    "next_title": "Why the tab on your can pushes the lid in",
+    "question": "How many moons does Mars have?",
+    "options": {
+      "A": "Two",
+      "B": "Zero",
+      "C": "Seven"
+    },
+    "answer": "A",
+    "keywords": {
+      "A": [
+        "two",
+        "2",
+        "phobos",
+        "deimos"
+      ],
+      "B": [
+        "zero",
+        "0",
+        "none"
+      ],
+      "C": [
+        "seven",
+        "7"
+      ]
+    },
+    "sources": [
+      "https://science.nasa.gov/mars/moons/",
+      "https://www.space.com/20413-phobos-deimos-mars-moons.html"
+    ]
+  }
+}

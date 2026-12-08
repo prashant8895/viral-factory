@@ -1,0 +1,146 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Fairy lights (classic series mini lights). Clouds-Short style: dark navy, one object, one orange number.
+// params.mode:
+//  "chain":  a string of 7 bulbs on one wire. An orange power dot runs from the plug through every
+//            bulb in turn and each lights as it passes. Then the middle bulb dies and the whole
+//            line goes dark. Counter "LIT" 0 -> 7 -> 0. params.label pops at the end (default "ALL OUT?").
+//  "shunt":  one huge bulb, cut open: power flows up one post, across the glowing filament, down the
+//            other. Under the filament a second coiled wire with a pale coating: no flow through it.
+//            params.label points at it (default "COATED WIRE").
+//  "bypass": the same bulb: the filament snaps, the coating glows orange and burns off, then the
+//            power flows through the second wire instead. Counter "STILL LIT" 0 -> params.lit
+//            (default 49). params.label pops at the end (default "BYPASS").
+// Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',GREY='#5b6b86',STEEL='#c9d3e0',ICE='#9fd3ff',GREEN='#3fae6a',DARK='#2a3956';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>1-Math.pow(1-clamp(t),3), back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const mix=(a,b,k)=>a+(b-a)*k;
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+function glow(px,py,r,col,a){if(a<=0)return;const g=x.createRadialGradient(px,py,0,px,py,r);
+  g.addColorStop(0,col);g.addColorStop(1,'rgba(255,159,28,0)');x.save();x.globalAlpha=clamp(a);x.fillStyle=g;
+  x.beginPath();x.arc(px,py,r,0,7);x.fill();x.restore()}
+function dot(px,py,r,col){x.fillStyle=col||ORA;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+// point along a polyline at fraction k
+function along(pts,k){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+  let want=clamp(k)*L;for(let i=0;i<seg.length;i++){if(want<=seg[i]){const f=seg[i]?want/seg[i]:0;
+    return [mix(pts[i][0],pts[i+1][0],f),mix(pts[i][1],pts[i+1][1],f)]}want-=seg[i]}return pts[pts.length-1]}
+
+// ---------- chain ----------
+const N=7, BX=i=>150+i*130, WY=760;
+function smallBulb(px,py,on,dead){
+  // socket
+  x.fillStyle=GREEN;x.fillRect(px-18,py,36,44);
+  // glass
+  const lit=on&&!dead;
+  if(lit)glow(px,py+110,130,'rgba(255,210,63,.75)',1);
+  x.fillStyle=lit?YEL:(dead?'#3a4866':DARK);
+  x.beginPath();x.ellipse(px,py+110,40,72,0,0,7);x.fill();
+  x.strokeStyle=lit?ORA:STEEL;x.lineWidth=5;x.stroke();
+}
+function drawChain(t,p,P){
+  const wire=[[60,WY-60]];for(let i=0;i<N;i++){wire.push([BX(i)-65,WY+(i%2?18:-10)]);wire.push([BX(i),WY])}wire.push([1020,WY-40]);
+  // plug
+  x.fillStyle=STEEL;x.fillRect(20,WY-110,80,60);x.fillStyle=GREY;x.fillRect(32,WY-140,14,34);x.fillRect(74,WY-140,14,34);
+  // wire
+  x.strokeStyle=GREEN;x.lineWidth=10;x.lineCap='round';x.lineJoin='round';
+  x.beginPath();wire.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
+  // the power dot runs along the wire 0.05 -> 0.5
+  const run=prog(p,0.05,0.5), [dx,dy]=along(wire,run);
+  const off=p>0.68, dying=prog(p,0.58,0.68);
+  let lit=0;
+  for(let i=0;i<N;i++){
+    const reached=along(wire,run)[0]>=BX(i)-2||run>=1;
+    const on=reached&&!off;
+    const dead=(i===3)&&p>0.58;
+    // flicker the middle bulb while it dies
+    let shown=on;if(i===3&&dying>0&&dying<1)shown=on&&Math.sin(t*60)>0;
+    smallBulb(BX(i),WY,shown,dead);
+    if(on&&!(i===3&&p>0.58))lit++;
+  }
+  if(p>0.58&&p<=0.68)lit=Math.max(0,lit);
+  if(run<1&&p<0.58){glow(dx,dy,46,'rgba(255,159,28,.9)',1);dot(dx,dy,14,ORA)}
+  // crack on the dead bulb
+  if(p>0.6){x.strokeStyle=WHITE;x.lineWidth=5;x.beginPath();x.moveTo(BX(3)-14,WY+70);x.lineTo(BX(3)+4,WY+92);x.lineTo(BX(3)-8,WY+104);x.lineTo(BX(3)+12,WY+140);x.stroke()}
+  if(p>0.6)pop(back(prog(p,0.6,0.68)),BX(3),WY+245,'1 DEAD',56,ORA);
+  // counter
+  const val=off?0:lit;
+  txt('LIT',540,1120,48,WHITE);pop(1,540,1230,String(val),140,val?ORA:GREY);
+  if(p>0.76)pop(back(prog(p,0.76,0.86)),540,520,P.label||'ALL OUT?',96,YEL);
+}
+
+// ---------- the big bulb (shunt / bypass) ----------
+const CX=470, GT=440, GB=1150, PL=CX-95, PR=CX+95, FY=640, SY=880, BASE=1150;
+function bigBulb(filOn,filBroken,coat,shuntOn,t){
+  // glass
+  if(filOn)glow(CX,FY,330,'rgba(255,210,63,.55)',1);
+  x.fillStyle='rgba(159,211,255,.10)';x.strokeStyle=ICE;x.lineWidth=8;
+  x.beginPath();x.moveTo(CX-150,BASE);x.bezierCurveTo(CX-170,900,CX-230,700,CX-200,560);
+  x.bezierCurveTo(CX-170,430,CX+170,430,CX+200,560);x.bezierCurveTo(CX+230,700,CX+170,900,CX+150,BASE);x.closePath();x.fill();x.stroke();
+  // socket base
+  x.fillStyle=GREEN;x.fillRect(CX-170,BASE,340,130);x.strokeStyle='#245e3c';x.lineWidth=6;x.strokeRect(CX-170,BASE,340,130);
+  // wires out of the base
+  x.strokeStyle=GREEN;x.lineWidth=14;x.lineCap='round';
+  x.beginPath();x.moveTo(CX-110,BASE+130);x.lineTo(CX-110,1290);x.lineTo(70,1290);x.stroke();
+  x.beginPath();x.moveTo(CX+110,BASE+130);x.lineTo(CX+110,1290);x.lineTo(1010,1290);x.stroke();
+  // posts
+  x.strokeStyle=STEEL;x.lineWidth=10;
+  x.beginPath();x.moveTo(PL,BASE);x.lineTo(PL,FY);x.stroke();
+  x.beginPath();x.moveTo(PR,BASE);x.lineTo(PR,FY);x.stroke();
+  // filament: a zig-zag coil between the post tops
+  x.lineWidth=7;x.strokeStyle=filOn?YEL:(filBroken?GREY:'#8a96aa');
+  if(filOn)glow(CX,FY,120,'rgba(255,210,63,.9)',1);
+  x.beginPath();
+  const segs=12;for(let i=0;i<=segs;i++){const xx=mix(PL,PR,i/segs),yy=FY+(i%2?-16:16)*(i&&i<segs?1:0);
+    if(filBroken&&i===7){x.stroke();x.beginPath();x.moveTo(mix(PL,PR,(i+0.6)/segs),FY+14);continue}
+    i?x.lineTo(xx,yy):x.moveTo(xx,yy)}
+  x.stroke();
+  // shunt: coiled wire wrapped across the posts, lower down
+  if(coat>0){x.save();x.globalAlpha=clamp(coat);x.strokeStyle='rgba(220,235,255,.9)';x.lineWidth=30;x.lineCap='round';
+    x.beginPath();x.moveTo(PL-6,SY);x.lineTo(PR+6,SY);x.stroke();x.restore()}
+  x.strokeStyle=shuntOn?ORA:'#9aa6b8';x.lineWidth=7;x.beginPath();
+  for(let i=0;i<=40;i++){const k=i/40,xx=mix(PL,PR,k),yy=SY+Math.sin(k*Math.PI*14)*11;i?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke();
+}
+function pathFil(){return [[70,1290],[CX-110,1290],[CX-110,BASE+60],[PL,BASE],[PL,FY],[PR,FY],[PR,BASE],[CX+110,BASE+60],[CX+110,1290],[1010,1290]]}
+function pathShunt(){return [[70,1290],[CX-110,1290],[CX-110,BASE+60],[PL,BASE],[PL,SY],[PR,SY],[PR,BASE],[CX+110,BASE+60],[CX+110,1290],[1010,1290]]}
+function flow(path,t,a,n){if(a<=0)return;x.save();x.globalAlpha=clamp(a);for(let i=0;i<n;i++){const k=((t*0.22+i/n)%1);const [px,py]=along(path,k);dot(px,py,11,ORA)}x.restore()}
+function pointer(px,py,tx,ty){x.strokeStyle=YEL;x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(px,py);x.lineTo(tx,ty);x.stroke();
+  const a=Math.atan2(ty-py,tx-px);x.fillStyle=YEL;x.beginPath();x.moveTo(tx,ty);x.lineTo(tx-30*Math.cos(a-0.45),ty-30*Math.sin(a-0.45));
+  x.lineTo(tx-30*Math.cos(a+0.45),ty-30*Math.sin(a+0.45));x.closePath();x.fill()}
+
+function drawShunt(t,p,P){
+  bigBulb(true,false,1,false,t);
+  flow(pathFil(),t,prog(p,0.03,0.12),9);
+  // a little "X" on the second wire: nothing goes through it
+  const k=back(prog(p,0.45,0.55));
+  if(k>0){pointer(900,700,PR+30,SY-6);pop(k,890,620,(P.label||'COATED WIRE').split('|')[0],60,YEL);
+    pop(back(prog(p,0.6,0.7)),CX,SY+90,'NO FLOW',50,WHITE)}
+}
+function drawBypass(t,p,P){
+  const snap=p>0.14, coat=1-prog(p,0.3,0.5), on=p>0.5;
+  bigBulb(!snap,snap,coat,on,t);
+  flow(pathFil(),t,(1-prog(p,0.12,0.16))*prog(p,0,0.04),9);
+  // sparks when it snaps
+  if(snap&&p<0.24){const k=prog(p,0.14,0.24);for(let i=0;i<8;i++){const a=i*0.785;dot(mix(PL,PR,0.62)+Math.cos(a)*k*90,FY+Math.sin(a)*k*90,7*(1-k),YEL)}}
+  // the coating burns off: orange glow on the shunt while it goes
+  if(p>0.28&&p<0.54)glow(CX,SY,200,'rgba(255,159,28,.8)',Math.sin(prog(p,0.28,0.54)*Math.PI));
+  flow(pathShunt(),t,prog(p,0.5,0.56),9);
+  const lit=Math.round((P.lit||49)*ease(prog(p,0.52,0.8)));
+  txt('STILL LIT',905,560,46,WHITE);pop(1,905,670,String(lit),130,lit?ORA:GREY);
+  if(p>0.82)pop(back(prog(p,0.82,0.92)),CX,1050,P.label||'BYPASS',90,YEL);
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'chain'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.shadowBlur=0;x.setLineDash([]);
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  if(P.mode==='shunt')drawShunt(t,p,P);else if(P.mode==='bypass')drawBypass(t,p,P);else drawChain(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

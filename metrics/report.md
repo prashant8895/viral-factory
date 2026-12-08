@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 08 Dec 2026, 06:45 IST. English page, 33 videos, 51,993 views in total (YouTube 20,215, Instagram 12,186, Facebook 19,592). Median watch 17% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
+Updated 08 Dec 2026, 09:15 IST. English page, 33 videos, 52,031 views in total (YouTube 20,252, Instagram 12,186, Facebook 19,593). Median watch 17% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,13 +10,13 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 33 | 20,215 | 538 | 435 / 737 | 23 s | 39% |
+| YouTube | 33 | 20,252 | 538 | 436 / 737 | 23 s | 39% |
 | Instagram | 33 | 12,186 | 151 | 358 / 121 | 11 s | 17% |
-| Facebook | 33 | 19,592 | 226 | 216 / 258 | 5.3 s | 9% |
+| Facebook | 33 | 19,593 | 226 | 216 / 258 | 5.3 s | 9% |
 
 ### YouTube
 
-- YouTube is DOWN: last 5 videos median 435 views vs 737 for the 7 before them.
+- YouTube is DOWN: last 5 videos median 436 views vs 737 for the 7 before them.
 - hook_style: 'question' beats 'curiosity' (941 vs 440 median views, 4 vs 26 videos).
 - The 7 videos of 2026-11-06 to 2026-11-11 lead (650 vs 304 median views), but they were 'photo', 'kokoro' all at once (picture_style, voice), so we can't tell which one did it.
 - Best: HOW DO SHOP TAGS WORK? (1,312); WHY THIS MESH? (1,289); PLANE WINDOW HOLE? (1,249)
@@ -34,8 +34,8 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - **Recommendation:** YouTube reach depends on the platform's own feed picking the video up (% of views from the Shorts feed goes with views, rank correlation +0.49); videos it drops end up living off search. So the lever is what the feed judges in the first seconds (the next point), not the title or tags.
 - **Recommendation:** YouTube reach follows engaged views % (rank correlation +0.50 over 31 videos): its hits had a median 56.25 vs 50.2 for the rest. Aim each YouTube version at 56.25+.
 
-- By length band: 40-50s 650 median views, 44% watched (13); 50-70s 435 median views, 39% watched (11); 70s+ 435 median views, 35% watched (8); <40s 371 median views, 32% watched (1, too few)
-- By bucket: myth busted 1,025 median views, 36% watched (1, too few); why does it happen 611 median views, 52% watched (2, too few); seen-but-missed 590 median views, 40% watched (13); how it works 435 median views, 35% watched (15); careful health 236 median views, 58% watched (1, too few); india everyday 62 median views, 38% watched (1, too few)
+- By length band: 40-50s 650 median views, 44% watched (13); 50-70s 436 median views, 39% watched (11); 70s+ 435 median views, 35% watched (8); <40s 371 median views, 32% watched (1, too few)
+- By bucket: myth busted 1,025 median views, 36% watched (1, too few); why does it happen 611 median views, 52% watched (2, too few); seen-but-missed 590 median views, 40% watched (13); how it works 436 median views, 35% watched (15); careful health 236 median views, 58% watched (1, too few); india everyday 62 median views, 38% watched (1, too few)
 - By cut: full video 542 median views, 40% watched (26); short cut 445 median views, 39% watched (7)
 
 ### Instagram
@@ -86,10 +86,10 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 ## What to do next
 
-- bucket: 'seen-but-missed' beats 'how it works' (1,585 vs 1,243 median views, 1,997 vs 1,448 average, 13 vs 15 videos). Lean towards 'seen-but-missed'.
-- picture_style: 'illustration' beats 'illustration-bold' (1,386 vs 920 median views, 1,736 vs 902 average, 22 vs 4 videos). Lean towards 'illustration'.
-- voice: 'clone' leads on median views (1,332 vs 974) but not on average (1,608 vs 1,455): it lifts the weak videos, not the hits. No change yet.
-- length_band: '50-70s' leads on median views (1,386 vs 974) but not on average (1,809 vs 1,455): it lifts the weak videos, not the hits. No change yet.
+- bucket: 'seen-but-missed' beats 'how it works' (1,585 vs 1,243 median views, 1,997 vs 1,450 average, 13 vs 15 videos). Lean towards 'seen-but-missed'.
+- picture_style: 'illustration' beats 'illustration-bold' (1,386 vs 920 median views, 1,738 vs 902 average, 22 vs 4 videos). Lean towards 'illustration'.
+- voice: 'clone' leads on median views (1,332 vs 974) but not on average (1,610 vs 1,455): it lifts the weak videos, not the hits. No change yet.
+- length_band: '50-70s' leads on median views (1,386 vs 974) but not on average (1,811 vs 1,455): it lifts the weak videos, not the hits. No change yet.
 - People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.
 - Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.
 - Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.
@@ -100,7 +100,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - Recommendation for Instagram: Instagram reach follows skip rate (first 3 s) (rank correlation -0.51 over 32 videos): its hits had a median 31.65 vs 45.85 for the rest. Aim each Instagram version at 31.65+ or less.
 - Recommendation for Facebook: Facebook reach follows seconds watched (rank correlation +0.50 over 32 videos): its hits had a median 10.15 vs 4.95 for the rest. Aim each Facebook version at 10.15+.
 - Recommendation for Facebook: Facebook hits share this: about a car part or a household object people own (100% of hits vs 61% of the rest). Do more of it on Facebook.
-- YouTube only: YouTube is DOWN: last 5 videos median 435 views vs 737 for the 7 before them.
+- YouTube only: YouTube is DOWN: last 5 videos median 436 views vs 737 for the 7 before them.
 - YouTube only: hook_style: 'question' beats 'curiosity' (941 vs 440 median views, 4 vs 26 videos).
 - YouTube only: The 7 videos of 2026-11-06 to 2026-11-11 lead (650 vs 304 median views), but they were 'photo', 'kokoro' all at once (picture_style, voice), so we can't tell which one did it.
 - YouTube best: HOW DO SHOP TAGS WORK? (1,312); WHY THIS MESH? (1,289); PLANE WINDOW HOLE? (1,249). Weakest: WHY THREE QR SQUARES? (104); WINTER HAZE? NOT JUST FOG (64); WHY ARE FOG LIGHTS SO LOW? (36).
@@ -121,8 +121,8 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-07 | WHAT'S THIS FRIDGE HOLE? | how it works | curiosity | 62s | -2m | – | – | 416 | – / 14% / 11% | 8.8 s / – | 43% | 0 | 0 | 76 | 132 | 208 |
-| 2026-12-06 | WHY IS THIS PIPE BENT? | how it works | curiosity | 65s | -2m | 748 | – | 748 | – / 13% / 12% | 8.6 s / – | 50% | 0 | 0 | 435 | 118 | 195 |
+| 2026-12-07 | WHAT'S THIS FRIDGE HOLE? | how it works | curiosity | 62s | -2m | – | – | 453 | – / 14% / 11% | 8.8 s / – | 43% | 0 | 0 | 112 | 132 | 209 |
+| 2026-12-06 | WHY IS THIS PIPE BENT? | how it works | curiosity | 65s | -2m | 748 | – | 749 | – / 13% / 12% | 8.6 s / – | 50% | 0 | 0 | 436 | 118 | 195 |
 | 2026-12-05 | WHY ARE THESE TILES BUMPY? | seen-but-missed | curiosity | 65s | -2m | 1,781 | 1,812 | 1,812 | 45% / 21% / 15% | 14 s / 18 s | 32% | 0 | 0 | 445 | 1,151 | 216 |
 | 2026-12-04 | WHY ARE KEYPADS FLIPPED? | seen-but-missed | curiosity | 65s | -2m | 497 | 496 | 496 | 32% / 17% / 2.4% | 11 s / 12 s | 38% | 0 | 0 | 371 | 124 | 1 |
 | 2026-12-03 | WHY IS THE TAPE TIP LOOSE? | how it works | curiosity | 64s | -2m | 1,697 | 1,829 | 1,829 | 51% / 25% / 12% | 16 s / 32 s | 31% | 0 | 1 | 1,222 | 358 | 249 |
@@ -187,7 +187,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 |---|---|---|---|---|---|---|---|
 | seen-but-missed | 13 | 1,349 | 1,585 | 1,997 | 20% | 13 s | 0 |
 | myth busted (too few) | 1 | 1,322 | 1,375 | 1,375 | 12% | 8.3 s | 0 |
-| how it works | 15 | 1,012 | 1,243 | 1,448 | 13% | 10 s | 0 |
+| how it works | 15 | 1,012 | 1,243 | 1,450 | 13% | 10 s | 0 |
 | why does it happen (too few) | 2 | 753 | 930 | 930 | 13% | 4.1 s | 0 |
 | careful health (too few) | 1 | 438 | 647 | 647 | 18% | 7.3 s | 0 |
 | india everyday (too few) | 1 | 203 | 441 | 441 | 23% | 9.7 s | 0 |
@@ -197,7 +197,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
 | none (too few) | 1 | 2,206 | 3,427 | 3,427 | 42% | 18 s | 2.6 |
-| curiosity | 26 | 1,263 | 1,332 | 1,608 | 17% | 11 s | 0 |
+| curiosity | 26 | 1,263 | 1,332 | 1,610 | 17% | 11 s | 0 |
 | question | 4 | 1,078 | 1,284 | 1,336 | 23% | 9.5 s | 0 |
 | myth (too few) | 2 | 450 | 708 | 708 | 17% | 7 s | 0 |
 
@@ -205,7 +205,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| illustration | 22 | 1,267 | 1,386 | 1,736 | 17% | 11 s | 0 |
+| illustration | 22 | 1,267 | 1,386 | 1,738 | 17% | 11 s | 0 |
 | photo | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 | illustration-bold | 4 | 653 | 920 | 902 | 11% | 8.8 s | 0 |
 
@@ -213,13 +213,13 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| clone | 26 | 1,263 | 1,332 | 1,608 | 17% | 11 s | 0 |
+| clone | 26 | 1,263 | 1,332 | 1,610 | 17% | 11 s | 0 |
 | kokoro | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 
 ## By length band
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| 50-70s | 18 | 1,267 | 1,386 | 1,809 | 18% | 11 s | 0 |
+| 50-70s | 18 | 1,267 | 1,386 | 1,811 | 18% | 11 s | 0 |
 | 70s+ | 8 | 671 | 1,062 | 1,156 | 13% | 11 s | 0 |
 | 40-50s | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |

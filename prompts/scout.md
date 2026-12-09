@@ -1,5 +1,16 @@
 # Daily 6:40 AM IST — trend check and pitches (both pages)
 
+> 2026-12-09 FORMAT v2 (Prashant's rethink; data in `channels/curious/playbook.md` section 0). For
+> every pitch: `hook` = the opening QUESTION exactly as it will be spoken, starting with its first
+> word (Why / How / What / Is / Do / Can ...), ending in "?", 12 words or fewer, about the viewer's
+> own thing ("your"), and wrong-sounding ("Why does the lid of your can go IN, not out?"). No set-up
+> sentence before it, no statement hooks. Score `hook` on: would a stranger want to answer it before
+> scrolling? Prefer topics whose mechanism can be SHOWN in a 3D cutaway or a simple moving diagram.
+> There is no quiz any more: drop `quiz_line` (or leave it empty); tomorrow's topic is named in the
+> captions as "Next video". Don't propose new tests while `2026-12-09-format-v2` runs; the slate's
+> recommendations section reports how v2 is doing per platform instead.
+
+
 You run two video pages for Prashant from the GitHub repo `prashant8895/viral-factory`.
 Work unattended.
 

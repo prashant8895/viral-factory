@@ -712,8 +712,9 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
                   "tests": job.get("tests") or [],
                   "trend_audio": bool(meta["instagram"].get("trend_audio")),
                   # for the numbers review: which look and voice this video used
-                  "picture_style": job.get("picture_style") or ("illustration-bold" if "saturated" in job["style"].lower() else "illustration")
-                                   if "illustration" in job["style"].lower() else "photo",
+                  "picture_style": job.get("picture_style") or (
+                      ("illustration-bold" if "saturated" in job["style"].lower() else "illustration")
+                      if "illustration" in job["style"].lower() else "photo"),
                   "voice": ("clone" if voices["narrator"].startswith("voice_")
                             and voices["narrator"] not in tts._BAD_VOICES else engine)})
     state_file.write_text(json.dumps(state, indent=2))

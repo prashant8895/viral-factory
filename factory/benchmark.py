@@ -26,7 +26,7 @@ from .channels import secret
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "benchmark.json"
-P = "curious-en"
+P = "CURIOUS_EN_"  # secret prefix (channels/curious-en)
 
 QUERIES = {
     "explainer": ["why is there a", "how does it work", "everyday objects explained", "what is this for",

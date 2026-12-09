@@ -1,0 +1,32 @@
+name: Probe video keys
+
+# Free check: are the image-to-video keys set and usable? Prints yes/no only, never a key.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+      POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
+      VIDEO_MODEL: ${{ vars.VIDEO_MODEL }}
+      VIDEO_PROVIDER: ${{ vars.VIDEO_PROVIDER }}
+    steps:
+      - run: |
+          echo "VIDEO_MODEL var: ${VIDEO_MODEL:-<not set>}  VIDEO_PROVIDER var: ${VIDEO_PROVIDER:-<not set>}"
+          if [ -n "$XAI_API_KEY" ]; then
+            echo "XAI_API_KEY: set"
+            curl -s -o /tmp/x.json -w "xAI key check HTTP %{http_code}\n" -H "Authorization: Bearer $XAI_API_KEY" https://api.x.ai/v1/api-key
+            python3 -c "import json;d=json.load(open('/tmp/x.json'));print('xAI blocked:',d.get('api_key_blocked'),'disabled:',d.get('api_key_disabled'),'team_blocked:',d.get('team_blocked'))" || true
+            curl -s -w "\nxAI models HTTP %{http_code}\n" -H "Authorization: Bearer $XAI_API_KEY" https://api.x.ai/v1/video-generation-models | python3 -c "import sys;t=sys.stdin.read();import re;print(re.findall(r'\"id\":\s*\"([^\"]+)\"',t)[:10]);print(t[-40:])" || true
+          else
+            echo "XAI_API_KEY: not set"
+          fi
+          if [ -n "$POLLINATIONS_KEY" ]; then
+            echo "POLLINATIONS_KEY: set"
+            curl -s -w "\nPollinations balance HTTP %{http_code}\n" -H "Authorization: Bearer $POLLINATIONS_KEY" https://gen.pollinations.ai/account/balance | head -c 300; echo
+          else
+            echo "POLLINATIONS_KEY: not set"
+          fi

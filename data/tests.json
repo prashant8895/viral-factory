@@ -170,12 +170,14 @@
       "started": "2026-12-01",
       "videos": 5,
       "metric": "Instagram skip at or under 34% (now ~38%) and Facebook seconds watched 7.7 s+ (typical 5.2 s)",
-      "status": "running",
+      "status": "kept",
       "rec": "curious-2026-12-01#1",
       "why": "Instagram's two breakouts (escalator 2,129, back-window lines 1,250) both open by talking to the viewer about something they do or have seen, skip 34% and 31% vs 45% typical; Facebook hits toothpaste (6,131) and key (1,073) open the same way and held 12.5 s and 7.7 s vs 5.3 s typical.",
       "note": "Self-started at the noon run (no answer on the slate by noon; Instagram and Facebook each had one free test slot). Prashant 2026-11-27: 'if it works, great, or else roll back'.",
       "switch": null,
-      "rollback": "Go back to opening on the object or the question itself (playbook section 4, line 1 rule)."
+      "rollback": "Go back to opening on the object or the question itself (playbook section 4, line 1 rule).",
+      "ended": "2026-12-09",
+      "result": "Instagram views x2.71 vs before (untouched platforms x0.76, context only): works; Facebook views x0.91 vs before (untouched platforms x0.76, context only): doesn't work"
     },
     {
       "id": "2026-12-07-closeup-hand-frame",

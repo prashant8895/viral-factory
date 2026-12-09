@@ -1,0 +1,21 @@
+{
+  "id": "curious-2026-12-09-can-tab-en",
+  "channel": "curious-en",
+  "date": "2026-12-09",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "THE CAN LID GOES *IN*?",
+  "hook_style": "question-first",
+  "release": "job-curious-2026-12-09-can-tab-en",
+  "duration": 32.2,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-12-09-format-v2"
+  ],
+  "trend_audio": false,
+  "picture_style": "3d-render",
+  "voice": "clone"
+}

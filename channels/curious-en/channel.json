@@ -116,10 +116,11 @@
   "style_previous_2026_11_23": "clean hand-drawn 2D editorial illustration, explainer-video style, bold simple shapes, soft flat colours with gentle grain texture, crisp dark outlines, one consistent palette for every scene: warm cream background, charcoal outlines, teal and soft orange accents, simple uncluttered background, clear single subject, not a photo, not 3D render, vertical composition, leave the top third uncluttered for a title",
   "pace_wps": 2.7,
   "pace_max_tempo": 1.15,
-  "pace_note": "2026-12-09: target natural talking pace. Our early videos ran 2.6-3.1 words/s; by December 1.8-2.1 (slow 'teacher' delivery). render.py speeds a slower read up to x1.15 (pitch kept).",
+  "pace_note": "2026-12-09: target natural talking pace. Our early videos ran 2.6-3.1 words/s; by December 1.8-2.1 (slow 'teacher' delivery). render.py speeds a slower read up to x1.15 (pitch kept). Upper bound 3.0 words/s (2026-12-09: the first v2 read came out at 3.3, faster than any video we've posted; our fastest earlier was 3.07).",
   "v2": {
     "since": "2026-12-09",
     "max_seconds": 55,
     "note": "Format v2 (rethink 2026-12-09): question-first opener, natural fast voice, zoom-to-detail cuts every ~2 s, 3D-render pictures, no quiz/shoutout cards, same video on every platform. See playbook section 0."
-  }
+  },
+  "pace_max_wps": 3.0
 }

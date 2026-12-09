@@ -564,8 +564,12 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
         secs = sum(scene_audio[i].duration for i in spoken)
         wps = n_words / max(secs, 0.1)
         factor = min(float(ch.get("pace_max_tempo", 1.15)), target_wps / wps) if wps < target_wps else 1.0
-        print(f"[pace] {wps:.2f} words/s (target {target_wps})" + (f": tempo x{factor:.3f}" if factor > 1.001 else ""), flush=True)
-        if factor > 1.001:
+        top = float(ch.get("pace_max_wps", 0) or 0)  # and never rushed: the first v2 read came out at 3.3
+        if top and wps > top:
+            factor = max(0.88, top / wps)
+        print(f"[pace] {wps:.2f} words/s (target {target_wps}-{top or '-'})"
+              + (f": tempo x{factor:.3f}" if abs(factor - 1) > 0.001 else ""), flush=True)
+        if abs(factor - 1) > 0.001:
             for i in spoken:
                 scene_audio[i] = tts.tempo(scene_audio[i], factor)
     if job["scenes"] and job["scenes"][-1].get("quiz"):

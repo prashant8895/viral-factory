@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T13:21+05:30",
+  "updated": "2026-12-09T13:24+05:30",
   "errors": {},
   "comments": [
     {
@@ -8,13 +8,13 @@
       "text": "B",
       "time": "2026-12-09T01:22:14Z",
       "likes": 0,
-      "has_our_reply": false,
+      "has_our_reply": true,
       "platform": "youtube",
       "channel": "curious-en",
       "video": "curious-2026-12-08-fairy-lights-en",
       "hook": "ONE DEAD BULB, REST STILL *ON*?",
       "post_id": "9pTsV5JSGms",
-      "replied": false
+      "replied": true
     },
     {
       "comment_id": "Ugy-LibANGgNsQZBW7N4AaABAg",

@@ -2,7 +2,9 @@
   "id": "curious-2026-12-09-can-tab",
   "channel": "curious",
   "format": "v2",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "publish": false,
   "date": "2026-12-09",
   "slot": "23:30",
@@ -10,9 +12,15 @@
   "hook_style": "question-first",
   "picture_style": "3d-render",
   "seed": 12092,
-  "tests": ["2026-12-09-format-v2"],
+  "tests": [
+    "2026-12-09-format-v2"
+  ],
   "hook_text": "THE CAN LID GOES *IN*?",
-  "keywords": ["why does the can lid go in", "how does a can tab work", "stay on tab"],
+  "keywords": [
+    "why does the can lid go in",
+    "how does a can tab work",
+    "stay on tab"
+  ],
   "sources": [
     "https://www.smithsonianmag.com/innovation/how-popping-open-a-can-became-the-sound-of-summer-180982527/",
     "https://patents.google.com/patent/US4276993",
@@ -25,7 +33,10 @@
       "delivery": "curious",
       "beat": "hook",
       "motion": "zoom",
-      "focus": {"x": 0.5, "y": 0.55},
+      "focus": {
+        "x": 0.5,
+        "y": 0.55
+      },
       "sfx": "boom",
       "overlays": []
     },
@@ -36,7 +47,10 @@
       "beat": "explain",
       "headline": "IT'S A *LEVER*",
       "motion": "zoom",
-      "focus": {"x": 0.5, "y": 0.5},
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "sfx": "tick",
       "overlays": []
     },
@@ -50,7 +64,11 @@
       "sfx": "whoosh",
       "overlays": [],
       "anim": "anims/can-tab.html",
-      "anim_params": {"mode": "lever", "deg": 40, "label": "A LEVER"}
+      "anim_params": {
+        "mode": "lever",
+        "deg": 40,
+        "label": "A LEVER"
+      }
     },
     {
       "visual": "3D cutaway render of the top of a drinks can sliced in half to show the thin metal lid in cross-section, a thin groove cut almost all the way through the metal around the opening, the groove glowing bright warm orange as the brightest thing in the frame, everything else cool silver, plain dark blue-grey gradient background, no logos, no text",
@@ -59,7 +77,10 @@
       "beat": "rehook",
       "headline": "A HIDDEN *CUT*",
       "motion": "zoom",
-      "focus": {"x": 0.5, "y": 0.5},
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "sfx": "riser",
       "overlays": []
     },
@@ -73,7 +94,11 @@
       "sfx": "pop",
       "overlays": [],
       "anim": "anims/can-tab.html",
-      "anim_params": {"mode": "pushin", "deg": 70, "label": "IN, NOT OUT"}
+      "anim_params": {
+        "mode": "pushin",
+        "deg": 70,
+        "label": "IN, NOT OUT"
+      }
     },
     {
       "visual": "3D x-ray style render looking up from inside an opened drinks can, the small metal flap folded down inside, still joined to the lid by one short uncut strip of metal, that strip glowing bright warm orange as the brightest thing in the frame, everything else translucent cool blue-grey, plain dark gradient background, no logos, no text",
@@ -82,7 +107,10 @@
       "beat": "explain",
       "headline": "THE *HINGE*",
       "motion": "zoom",
-      "focus": {"x": 0.5, "y": 0.5},
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "sfx": "ding",
       "overlays": []
     },
@@ -110,12 +138,29 @@
   "youtube": {
     "title": "Why does the can lid go in, not out? #shorts",
     "description": "Why does the can lid go in instead of coming out? Because the stay-on tab is a lever riveted to the middle of the lid. Lift the back and the front end presses down on a line that's been cut almost all the way through the metal. It snaps, and the flap is pushed into the can, where one short uncut strip works as a hinge so it stays attached. The old ring pulls came right off and ended up as litter; this design means nothing comes off at all.\n\nNext video: blow out a candle, touch a flame to the smoke, and it relights.\n\nSources: Smithsonian Magazine; US patents 4276993 and 4465203\nAI visuals\n#shorts #didyouknow #howitworks",
-    "tags": ["why does the can lid go in", "how does a can tab work", "stay on tab", "can tab", "soda can", "drinks can", "pull tab", "how it works", "did you know", "everyday science", "engineering"]
+    "tags": [
+      "why does the can lid go in",
+      "how does a can tab work",
+      "stay on tab",
+      "can tab",
+      "soda can",
+      "drinks can",
+      "pull tab",
+      "how it works",
+      "did you know",
+      "everyday science",
+      "engineering"
+    ]
   },
   "instagram": {
     "caption": "Why does the can lid go in, not out? 🥤\nHow does a can tab work: it's a lever on a rivet. Lift the back, the nose snaps a pre-cut line and pushes the flap inside, where a little hinge keeps it on. That's the stay on tab: nothing comes off, nothing to throw away.\nSend this to the friend who still opens cans with a spoon.\n\nSources: Smithsonian Magazine, US patents\nAI visuals\n#ohthatswhy #sodacan #engineering #howitworks #didyouknow"
   },
   "facebook": {
     "description": "Why does the can lid go in, not out?\nThe tab is a lever riveted to the lid. Lift the back, the front presses down on a line that's cut almost all the way through, and the flap is pushed into the can. One short uncut strip is a hinge, so it stays on. The old ring pulls came off and got thrown everywhere; this way nothing comes off. Send this to the friend who still opens cans with a spoon. AI visuals."
+  },
+  "next": {
+    "topic": "why a candle relights when you touch a flame to its smoke",
+    "title": "Why a candle relights from its smoke",
+    "pitch": "curious-2026-12-09#1"
   }
 }

@@ -7,7 +7,7 @@
     "narrator": "Iapetus"
   },
   "speed": 1.05,
-  "style": "clean hand-drawn 2D editorial illustration, explainer-video style, bold simple shapes, soft flat colours with gentle grain texture, crisp dark outlines, one consistent palette for every scene: warm cream background, charcoal outlines, teal and soft orange accents, simple uncluttered background, clear single subject, not a photo, not 3D render, vertical composition, leave the top third uncluttered for a title",
+  "style": "bright clean stylised 3D render like a high-end explainer animation, clearly CG and not a photo, soft studio lighting, rich saturated colours, crisp detail on the part that matters, cutaway or x-ray view when the inside matters, simple dark blue-grey gradient background, one clear subject large in frame, vertical composition, top fifth uncluttered for a title",
   "animate_scenes": 0,
   "music": false,
   "tts": "gemini",
@@ -16,5 +16,7 @@
   "note": "Content source for curious-en. Jobs here use \"languages\": [\"en\"] (Hindi page paused 2026-11-12).",
   "languages": [
     "en"
-  ]
+  ],
+  "style_previous_2026_11_23": "clean hand-drawn 2D editorial illustration, explainer-video style, bold simple shapes, soft flat colours with gentle grain texture, crisp dark outlines, one consistent palette for every scene: warm cream background, charcoal outlines, teal and soft orange accents, simple uncluttered background, clear single subject, not a photo, not 3D render, vertical composition, leave the top third uncluttered for a title",
+  "style_note": "2026-12-09: same style as channels/curious-en (format v2, 3D-render cutaways). factory/pictures.py reads THIS file for picture candidates, so keep both in step."
 }

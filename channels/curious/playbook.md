@@ -4,6 +4,74 @@ This file is the rulebook Claude follows every morning for the Curious page.
 Claude may edit the "Learnings" section at the bottom as the numbers come in.
 Everything else changes only when Prashant agrees.
 
+## 0. FORMAT v2 (2026-12-09): read this first, it overrides everything below where they clash
+
+Prashant, 2026-12-09: "Not hook enough, not engaging. It starts with set-up and the question comes
+later. Start directly with an engaging question. The voice elongates words; it should be natural.
+The metric feedback isn't working; nothing has blown up. Rethink the whole process; every change
+backed by data." What the data says, and what changed:
+
+**Where we lose people (our own numbers, 33 English videos, 6 Nov to 8 Dec):**
+- YouTube audience retention (32 Shorts, `data/benchmark.json` → `ours`): viewers who start stay
+  through second 5 (median 102%), then a third leave between second 5 and 10 (67%), and by 20 s only
+  42% are left. YouTube's own relative-retention score puts us at a median 0.355, i.e. below about
+  two thirds of Shorts of the same length.
+- In 25 of 33 videos the question mark came after 9 or more words of set-up (median 11: "Untangling
+  your fairy lights, one bulb's dead... but the rest still glow. How?"), so it landed around second
+  4–6, right where the drop starts. Instagram counts a skip in the first 3 s; our Instagram skip rate
+  is 28–71% (median 40%).
+- Pace fell from 2.6–3.1 words/s (6–11 Nov) to 1.8–2.1 words/s (Dec), after "slow and clear like a
+  teacher" delivery styles. The *stressed* words were sent to the voice in CAPITALS, which Gemini
+  reads as heavy, drawn-out stress: the "elongated words" Prashant hears. The fastest video
+  (tyre black, 2.6 words/s, 43 s) is our only Short with retention above 100% at 10 s (126%).
+- Endings: by 30 s only 32% are still watching, so the 7–11 s quiz card (an unrelated question)
+  played to almost nobody, and Instagram reach rose x2.78 when its version dropped the quiz.
+- Shares: median 0 per 1,000 views before and after the spoken share line (it didn't move Instagram,
+  x0.93). Likes ~0.5% of views. Follows: none recorded.
+- The small-test machinery couldn't work: ~120–1,200 views per platform per video, two to three tests
+  overlapping on the same videos, 5 videos per verdict. The noise is bigger than the effects.
+
+**What gets big views in our niche right now (`data/benchmark.json`, 1,100 English Shorts from the
+last 60 days found by 16 explainer and puzzle searches in the US and India):**
+- Length is not the problem: explainer Shorts at 60–90 s had median 500k views and 48% passed 1M;
+  15–25 s had 417k and 43%. No length band wins clearly.
+- Small channels DO break out in exactly our niche: "Why Do Phantom Traffic Jams Happen?" 15.4M at
+  13k subscribers; "Your Fingers Never Actually Touch (3D Zoom to Atoms)" 14.8M at 17k; "How Do Bike
+  Gears Work?" 10.6M at 9k; "How a USB-C Cable Really Works" 8.5M at 31k; Zack D. Films' "How
+  Electrical Outlets Work" 79M and "How Pencil Sharpeners Work" 27M. Their titles are the plain
+  question or a wrong-sounding claim, and the leaders show the mechanism itself in 3D.
+- Explainer titles with "you/your" had median 1.68M views vs 367k without (n=112 vs 418).
+- Puzzle niche (Prashant's friend's 80k Reel): on YouTube the 1M+ "puzzle" Shorts are mostly kids'
+  paper-craft puzzles, not riddles; on Instagram the top brain-teaser posts are images/carousels
+  with huge comment counts (median 459 comments vs 55 for #didyouknow). Comments, not reach, is what
+  that format buys, and Mosseri says sends and watch time matter more for reaching non-followers.
+  So we keep the explainer niche and borrow the participation: the opening question is one the
+  viewer wants to answer for themselves.
+- Platform rules (Instagram/Mosseri): watch time, likes per reach and sends per reach drive reach;
+  sends matter most for non-followers. From 2 Dec 2026 UNLABELED realistic AI content is not
+  recommended: our pictures are stylised CG (not photo-real) and captions say "AI visuals".
+
+**What changed (all in one package, test `2026-12-09-format-v2`, 7 videos, judged per platform
+against each platform's last 7 videos by `factory/experiments.py`):**
+1. The first sentence IS the question, from word one, ≤12 words, about the viewer's own thing, and
+   it sounds wrong ("Why does the lid of your can go IN, not out?"). Render-checked.
+2. The answer starts by ~second 4. Chain, one comparison, one twist, payoff, END. 85–125 words,
+   35–50 s. Max 22 words per scene (new framing every 2–3 s).
+3. Voice: no CAPS stress, natural brisk styles, gaps between scenes 0.15–0.3 s (were 0.3–0.5), and
+   the render speeds a slow read up to ~2.7 words/s (max x1.15, pitch kept).
+4. Pictures: stylised 3D-render cutaways (was flat editorial illustration), the key part glowing
+   orange on a dark background. Motion: "zoom" cuts wide → closer → close on the exact part being
+   explained, every ~2 s (free, in code).
+5. No quiz card, no shoutout, no spoken share line. The share line stays in the captions. Every
+   platform gets the same video (no separate Instagram cut).
+6. One test at a time. Small per-platform tests are retired until v2 has its verdict.
+
+**Not done yet, needs Prashant:** moving AI video clips for scene 1 (an image-to-video key such as
+xAI's is not set up: `XAI_API_KEY` secret + `VIDEO_MODEL` variable; roughly a few rupees per second
+of video), and Instagram Trial Reels (the API supports `trial_params`: two different openings of
+the same video shown to non-followers, the better one goes to everyone): the next step once v2's
+first numbers are in.
+
 ## 1. What the pages are
 
 **English only since 2026-11-12 (Prashant).** One page, one topic a day:
@@ -442,6 +510,8 @@ Pitches go out at 7:00 AM IST. If there's no approval by 12:00 noon IST,
 Claude makes the top-scored pitch so the day is not missed.
 
 ## 8. Learnings
+
+- 2026-12-09: Rethink after 33 videos with no breakout (Prashant). Format v2, see section 0 for the data and the changes. Sections 4 (script rules: quiz, share line, hook-and-hold beats, YouTube cut) and 5's cut rows are superseded where they clash with section 0.
 
 Claude updates this every Sunday from the metrics. Format: date, what we
 saw, what we change.

@@ -5,7 +5,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-09",
   "slot": "23:30",
   "bucket": "how it works",
@@ -34,11 +34,12 @@
       "beat": "hook",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
+        "x": 0.45,
         "y": 0.55
       },
       "sfx": "boom",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-09-can-tab/s1.jpg"
     },
     {
       "visual": "close-up 3D render of the top of an unopened aluminium drinks can seen from directly above, the ring tab lying flat, the small round rivet in the middle of the tab glowing bright warm orange as the brightest thing in the frame, the rest silver, plain dark blue-grey gradient background, no logos, no brand names, no text",
@@ -52,7 +53,8 @@
         "y": 0.5
       },
       "sfx": "tick",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-09-can-tab/s2.jpg"
     },
     {
       "visual": "2D animation: side cutaway of the can top; the back of the tab lifts, it turns on the rivet and its nose presses down on the lid like a see-saw, LIFT counter 0 to 40 degrees, label A LEVER",
@@ -79,10 +81,11 @@
       "motion": "zoom",
       "focus": {
         "x": 0.5,
-        "y": 0.5
+        "y": 0.43
       },
       "sfx": "riser",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-09-can-tab/s4.jpg"
     },
     {
       "visual": "2D animation: the same cutaway; the nose snaps the weak line and pushes the flap down into the can, swinging on its hinge, FLAP IN counter 0 to 70 degrees, labels HINGE and IN, NOT OUT",
@@ -108,11 +111,12 @@
       "headline": "THE *HINGE*",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.5
+        "x": 0.52,
+        "y": 0.52
       },
       "sfx": "ding",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-09-can-tab/s6.jpg"
     },
     {
       "visual": "3D render of a small pile of old-fashioned detached ring-pull can tabs lying on a sandy pavement, close up, the metal rings catching warm orange light as the brightest thing in the frame, a shallow depth of field, plain soft background, no logos, no text, no people",
@@ -122,7 +126,8 @@
       "headline": "THE OLD *WAY*",
       "motion": "drift_right",
       "sfx": "thud",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-09-can-tab/s7.jpg"
     },
     {
       "visual": "close-up 3D render of an opened aluminium drinks can from just above, the tab folded back and still attached, the opening dark with the flap tucked inside, the tab glowing warm orange as the brightest thing in the frame, plain dark blue-grey gradient background, no logos, no brand names, no text",
@@ -132,7 +137,8 @@
       "headline": "*NOTHING* COMES OFF",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-09-can-tab/s8.jpg"
     }
   ],
   "youtube": {

@@ -1,0 +1,121 @@
+{
+  "id": "curious-2026-12-09-can-tab",
+  "channel": "curious",
+  "format": "v2",
+  "languages": ["en"],
+  "publish": false,
+  "date": "2026-12-09",
+  "slot": "23:30",
+  "bucket": "how it works",
+  "hook_style": "question-first",
+  "picture_style": "3d-render",
+  "seed": 12092,
+  "tests": ["2026-12-09-format-v2"],
+  "hook_text": "THE CAN LID GOES *IN*?",
+  "keywords": ["why does the can lid go in", "how does a can tab work", "stay on tab"],
+  "sources": [
+    "https://www.smithsonianmag.com/innovation/how-popping-open-a-can-became-the-sound-of-summer-180982527/",
+    "https://patents.google.com/patent/US4276993",
+    "https://patents.google.com/patent/US4465203"
+  ],
+  "scenes": [
+    {
+      "visual": "extreme close-up 3D render of a fingertip sliding under the ring tab on top of a cold aluminium drinks can, seen from just above at a slight angle, the round lid huge in the frame, the tab and the small oval opening area glowing warm orange as the brightest thing in the frame, tiny water droplets on the metal, plain dark blue-grey gradient background, no logos, no brand names, no text",
+      "narration": "Why does the lid of your can go *in*, not out?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "zoom",
+      "focus": {"x": 0.5, "y": 0.55},
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "close-up 3D render of the top of an unopened aluminium drinks can seen from directly above, the ring tab lying flat, the small round rivet in the middle of the tab glowing bright warm orange as the brightest thing in the frame, the rest silver, plain dark blue-grey gradient background, no logos, no brand names, no text",
+      "narration": "Because that tab isn't pulling anything. It's a *lever*, riveted in the middle.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "IT'S A *LEVER*",
+      "motion": "zoom",
+      "focus": {"x": 0.5, "y": 0.5},
+      "sfx": "tick",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: side cutaway of the can top; the back of the tab lifts, it turns on the rivet and its nose presses down on the lid like a see-saw, LIFT counter 0 to 40 degrees, label A LEVER",
+      "narration": "Lift the back, and the front end pushes *down*. Like a see-saw.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "LIFT THE *BACK*",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/can-tab.html",
+      "anim_params": {"mode": "lever", "deg": 40, "label": "A LEVER"}
+    },
+    {
+      "visual": "3D cutaway render of the top of a drinks can sliced in half to show the thin metal lid in cross-section, a thin groove cut almost all the way through the metal around the opening, the groove glowing bright warm orange as the brightest thing in the frame, everything else cool silver, plain dark blue-grey gradient background, no logos, no text",
+      "narration": "Right under that nose, the metal's been cut almost all the way through.",
+      "delivery": "build",
+      "beat": "rehook",
+      "headline": "A HIDDEN *CUT*",
+      "motion": "zoom",
+      "focus": {"x": 0.5, "y": 0.5},
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the same cutaway; the nose snaps the weak line and pushes the flap down into the can, swinging on its hinge, FLAP IN counter 0 to 70 degrees, labels HINGE and IN, NOT OUT",
+      "narration": "So the nose snaps that line and shoves the flap *into* the can.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "SNAP, THEN *IN*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": [],
+      "anim": "anims/can-tab.html",
+      "anim_params": {"mode": "pushin", "deg": 70, "label": "IN, NOT OUT"}
+    },
+    {
+      "visual": "3D x-ray style render looking up from inside an opened drinks can, the small metal flap folded down inside, still joined to the lid by one short uncut strip of metal, that strip glowing bright warm orange as the brightest thing in the frame, everything else translucent cool blue-grey, plain dark gradient background, no logos, no text",
+      "narration": "One short bit is never cut. That's a hinge, so the flap stays on.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "THE *HINGE*",
+      "motion": "zoom",
+      "focus": {"x": 0.5, "y": 0.5},
+      "sfx": "ding",
+      "overlays": []
+    },
+    {
+      "visual": "3D render of a small pile of old-fashioned detached ring-pull can tabs lying on a sandy pavement, close up, the metal rings catching warm orange light as the brightest thing in the frame, a shallow depth of field, plain soft background, no logos, no text, no people",
+      "narration": "Why bother? Old ring pulls came right off... and got thrown away everywhere.",
+      "delivery": "light",
+      "beat": "rehook",
+      "headline": "THE OLD *WAY*",
+      "motion": "drift_right",
+      "sfx": "thud",
+      "overlays": []
+    },
+    {
+      "visual": "close-up 3D render of an opened aluminium drinks can from just above, the tab folded back and still attached, the opening dark with the flap tucked inside, the tab glowing warm orange as the brightest thing in the frame, plain dark blue-grey gradient background, no logos, no brand names, no text",
+      "narration": "So the lid goes in, and *nothing* comes off. That's the whole trick.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "headline": "*NOTHING* COMES OFF",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why does the can lid go in, not out? #shorts",
+    "description": "Why does the can lid go in instead of coming out? Because the stay-on tab is a lever riveted to the middle of the lid. Lift the back and the front end presses down on a line that's been cut almost all the way through the metal. It snaps, and the flap is pushed into the can, where one short uncut strip works as a hinge so it stays attached. The old ring pulls came right off and ended up as litter; this design means nothing comes off at all.\n\nNext video: blow out a candle, touch a flame to the smoke, and it relights.\n\nSources: Smithsonian Magazine; US patents 4276993 and 4465203\nAI visuals\n#shorts #didyouknow #howitworks",
+    "tags": ["why does the can lid go in", "how does a can tab work", "stay on tab", "can tab", "soda can", "drinks can", "pull tab", "how it works", "did you know", "everyday science", "engineering"]
+  },
+  "instagram": {
+    "caption": "Why does the can lid go in, not out? 🥤\nHow does a can tab work: it's a lever on a rivet. Lift the back, the nose snaps a pre-cut line and pushes the flap inside, where a little hinge keeps it on. That's the stay on tab: nothing comes off, nothing to throw away.\nSend this to the friend who still opens cans with a spoon.\n\nSources: Smithsonian Magazine, US patents\nAI visuals\n#ohthatswhy #sodacan #engineering #howitworks #didyouknow"
+  },
+  "facebook": {
+    "description": "Why does the can lid go in, not out?\nThe tab is a lever riveted to the lid. Lift the back, the front presses down on a line that's cut almost all the way through, and the flap is pushed into the can. One short uncut strip is a hinge, so it stays on. The old ring pulls came off and got thrown everywhere; this way nothing comes off. Send this to the friend who still opens cans with a spoon. AI visuals."
+  }
+}

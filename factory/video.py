@@ -25,6 +25,11 @@ def run(cmd: list[str]) -> None:
 S = 1.5  # work at 1.5x resolution so the camera move stays smooth
 
 
+def _centre(f: float, z: float) -> float:
+    """Crop position (0-1) that puts point f (0-1 of the picture) in the middle at zoom z."""
+    return 0.5 if z <= 1.0001 else max(0.0, min(1.0, (f * z - 0.5) / (z - 1)))
+
+
 def _motion_filter(z0: float, z1: float, x0: float, x1: float, dur: float, focus_y: float) -> str:
     """Steady, linear camera move (no easing, so nothing bounces): zoom from z0 to z1 and
     drift the frame from x0 to x1 (0 = left edge, 0.5 = centre, 1 = right edge)."""
@@ -70,21 +75,34 @@ def last_frame(clip: Path, out: Path) -> Path:
 #   push  - slow push towards the subject, with cut-ins to tighter framings (default)
 #   pull  - slow pull back, for a reveal
 #   drift_left / drift_right - slow sideways glide at a fixed framing
-MOTIONS = {"push", "pull", "drift_left", "drift_right"}
+#   zoom  - (2026-12-09) cut in step by step on the scene's "focus" point {"x", "y"} (0-1 of the
+#           picture): wide, then closer, then close on the exact part being explained. Free motion
+#           that shows the viewer WHERE to look, a new framing every ~2 s.
+MOTIONS = {"push", "pull", "drift_left", "drift_right", "zoom"}
 LEGACY = {"zoom_in": "push", "zoom_out": "pull", "pan_left": "drift_left", "pan_right": "drift_right"}
 
 
-def _stills(image: Path, dur: float, motion: str, workdir: Path, tag: str) -> list[Path]:
+def _stills(image: Path, dur: float, motion: str, workdir: Path, tag: str,
+            focus: dict | None = None) -> list[Path]:
     """Cut every 2–3 s, but every cut follows the same move, so the camera feels directed."""
     motion = LEGACY.get(motion, motion)
     if motion not in MOTIONS:
         raise ValueError(f"Unknown motion '{motion}'. Use one of: {', '.join(sorted(MOTIONS))}")
-    n = max(1, round(dur / SHOT))
+    if motion == "zoom" and not focus:
+        motion = "push"
+    n = max(1, round(dur / (2.0 if motion == "zoom" else SHOT)))
     d = dur / n
     shots = []
     for i in range(n):
         f = workdir / f"{tag}_{i}.mp4"
-        if motion == "push":  # wide -> medium -> close, each cut slowly pushing in
+        if motion == "zoom":  # wide -> closer -> close, each framing centred on the focus point
+            fx, fy = float(focus.get("x", 0.5)), float(focus.get("y", 0.5))
+            steps = [1.0, 1.45, 1.9, 2.2]
+            z = steps[min(i, len(steps) - 1)] if n > 1 else 1.3
+            z1 = z + 0.06
+            shots.append(still_shot(image, d, z, z1, f, x0=_centre(fx, z), x1=_centre(fx, z1),
+                                    focus_y=_centre(fy, z)))
+        elif motion == "push":  # wide -> medium -> close, each cut slowly pushing in
             z = 1.0 + 0.12 * i
             shots.append(still_shot(image, d, z, z + 0.05, f))
         elif motion == "pull":
@@ -99,9 +117,9 @@ def _stills(image: Path, dur: float, motion: str, workdir: Path, tag: str) -> li
 
 
 def scene_shots(image: Path, dur: float, first_move: str, seed: int, workdir: Path, tag: str,
-                clip: Path | None = None) -> list[Path]:
+                clip: Path | None = None, focus: dict | None = None) -> list[Path]:
     if clip is None:
-        return _stills(image, dur, first_move, workdir, tag)
+        return _stills(image, dur, first_move, workdir, tag, focus)
     length = probe_duration(clip)
     if dur <= length:
         return [clip_shot(clip, dur, workdir / f"{tag}_clip.mp4")]

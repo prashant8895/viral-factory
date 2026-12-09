@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Drinks-can stay-on tab, side cutaway. Dark navy, one object, one orange number.
+// The lid is a line across the top of the can; the tab is riveted in the middle (a lever).
+// params.mode:
+//  "lever":  the back of the tab lifts, the tab turns about the rivet and its nose presses DOWN
+//            on the lid, like a see-saw. Counter "LIFT" 0 -> params.deg (default 40) degrees.
+//  "pushin": the nose breaks the score line and pushes the flap down INTO the can; the flap swings
+//            on an uncut hinge and stays attached. Counter "FLAP IN" 0 -> params.deg (default 70).
+// params.label pops at the end. Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',STEEL='#c9d3e0',SIL='#9fb0c6',DARK='#2a3956',RED='#ff5a4e';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+
+const LY=820, L=150, R=930;          // lid height, can walls
+const RIV=470;                        // rivet x
+const HX=640, SX=880;                 // flap: hinge at HX, score (break) at SX
+const BACK=260, NOSE=700;             // tab ends (x at rest)
+
+function can(){
+  // can body below the lid
+  const g=x.createLinearGradient(L,0,R,0);g.addColorStop(0,'#3b4d6e');g.addColorStop(.5,'#5a6f94');g.addColorStop(1,'#3b4d6e');
+  x.fillStyle=g;x.fillRect(L,LY,R-L,1290-LY);
+  x.fillStyle='#1d2a44';x.fillRect(L+26,LY+26,R-L-52,1290-LY-26);   // inside (dark)
+  // rim
+  x.fillStyle=STEEL;x.beginPath();x.roundRect(L-26,LY-34,60,60,14);x.fill();x.beginPath();x.roundRect(R-34,LY-34,60,60,14);x.fill();
+}
+function lid(flapDeg,broken,glow){
+  x.lineCap='round';
+  // fixed lid: rim -> hinge, and score edge -> rim
+  x.strokeStyle=SIL;x.lineWidth=22;
+  x.beginPath();x.moveTo(L,LY);x.lineTo(HX,LY);x.stroke();
+  x.beginPath();x.moveTo(SX+6,LY);x.lineTo(R,LY);x.stroke();
+  // the flap, hinged at HX, swings down into the can
+  const a=flapDeg*Math.PI/180;
+  x.save();x.translate(HX,LY);x.rotate(a);
+  x.strokeStyle=glow?ORA:SIL;x.beginPath();x.moveTo(0,0);x.lineTo(SX-HX,0);x.stroke();x.restore();
+  // score line marker (the weak groove)
+  if(!broken){x.fillStyle=glow?YEL:'#0e1828';x.beginPath();x.arc(SX,LY,10,0,7);x.fill()}
+  // hinge dot
+  x.fillStyle=YEL;x.beginPath();x.arc(HX,LY,13,0,7);x.fill();
+}
+function tab(deg){
+  // tab: a bar through the rivet; positive deg lifts the back end
+  const a=deg*Math.PI/180;  // positive: back end up, nose down
+  x.save();x.translate(RIV,LY-30);x.rotate(a);
+  x.strokeStyle=ORA;x.lineWidth=30;x.lineCap='round';
+  x.beginPath();x.moveTo(BACK-RIV,0);x.lineTo(NOSE-RIV,0);x.stroke();
+  // finger loop at the back
+  x.strokeStyle=ORA;x.lineWidth=14;x.beginPath();x.ellipse(BACK-RIV+30,0,60,26,0,0,7);x.stroke();
+  x.restore();
+  // rivet
+  x.fillStyle=WHITE;x.beginPath();x.arc(RIV,LY-30,20,0,7);x.fill();x.strokeStyle=NAVY;x.lineWidth=5;x.stroke();
+  // nose tip position (for effects)
+  return [RIV+(NOSE-RIV)*Math.cos(a), LY-30+(NOSE-RIV)*Math.sin(-a)*-1];
+}
+function arrow(px,py,dir,col){x.fillStyle=col;x.beginPath();
+  if(dir==='up'){x.moveTo(px,py-40);x.lineTo(px-30,py);x.lineTo(px+30,py)}else{x.moveTo(px,py+40);x.lineTo(px-30,py);x.lineTo(px+30,py)}
+  x.closePath();x.fill()}
+function counter(label,val){txt(label,540,1120,48,WHITE);pop(1,540,1225,String(val)+'°',130,ORA)}
+
+function drawLever(t,p,P){
+  const max=P.deg||40, k=ease(prog(p,0.12,0.7)), deg=max*k*0.42; // tab turns ~17 deg on screen
+  can();lid(0,false,false);
+  const [nx,ny]=tab(deg);
+  if(k>0.02&&k<0.98){arrow(BACK-20,LY-150-deg*6,'up',YEL);arrow(NOSE+20,LY-95,'down',YEL)}
+  counter('LIFT',Math.round(max*k));
+  if(p>0.74)pop(back(prog(p,0.74,0.84)),540,520,(P.label||'A LEVER'),96,YEL);
+}
+function drawPush(t,p,P){
+  const max=P.deg||70, crack=prog(p,0.1,0.22), swing=ease(prog(p,0.22,0.72));
+  can();
+  lid(max*swing,crack>=1,crack>0&&crack<1);
+  tab(17+12*swing);
+  if(crack>0&&crack<1){for(let i=0;i<8;i++){const a=i*0.785,r=60*crack;x.fillStyle=YEL;x.beginPath();x.arc(SX+Math.cos(a)*r,LY+Math.sin(a)*r,7*(1-crack),0,7);x.fill()}}
+  if(swing>0.05&&p<0.8)arrow(SX-60,LY+60+swing*120,'down',YEL);
+  counter('FLAP IN',Math.round(max*swing));
+  if(p>0.6)pop(back(prog(p,0.6,0.7)),HX-40,LY+80,'HINGE',58,YEL);
+  if(p>0.78)pop(back(prog(p,0.78,0.88)),540,520,(P.label||'IN, NOT OUT'),96,YEL);
+}
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'lever'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  if(P.mode==='pushin')drawPush(t,p,P);else drawLever(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

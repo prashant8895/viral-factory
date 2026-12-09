@@ -75,26 +75,32 @@ def caption_text(text: str) -> str:
 
 
 def _spoken(text: str, engine: str = "kokoro") -> str:
-    """What the voice reads. Gemini: *stressed words* become CAPS (Google: capitals = emphasis)
-    and the delivery tags stay. Kokoro: plain words only."""
+    """What the voice reads: the words only. *stressed words* are shown bigger in the captions but
+    sent to the voice as plain words. Prashant 2026-12-09: the voice "elongates words too much for
+    emphasis"; that came from turning *stressed* words into CAPS, which Gemini reads as heavy,
+    drawn-out stress. Delivery tags (<short pause> etc.) stay for Gemini."""
     if engine != "gemini":
         return caption_text(text).replace("*", "")
-    out = re.sub(r"\*([^*]+)\*", lambda m: m.group(1).upper(), text)
-    return re.sub(r"\s{2,}", " ", out.replace("*", "")).strip()
+    return re.sub(r"\s{2,}", " ", text.replace("*", "")).strip()
 
 
 # Short, reusable turn styles. Google: long or per-line style text causes voice drift, and
 # quoting script words in a style note can get them spoken aloud. So a scene's "delivery"
 # picks one of these instead of free text.
-DELIVERY = {  # every one says "normal volume": soft/intimate words made the voice whisper
-    "curious": "curious and playful, unhurried, every word clearly articulated, full voice at normal volume",
-    "explain": "slow and clear like a good teacher, explaining step by step, crisp words, full voice at normal volume",
-    "lean-in": "clear and engaged, explaining step by step, full voice at normal volume",  # old name
-    "build": "a little more animated but unhurried and clear, normal volume",
-    "light": "light and amused, normal volume",
-    "reveal": "warm and pleased, relaxed, slow and clear, normal volume",
-    "warm": "warm and friendly, normal volume",
-    "serious": "calm and sincere, normal volume",
+# 2026-12-09 (Prashant: "voice should not elongate words, should be natural"). Data: our pace fell
+# from 2.6-3.1 words/s (6-11 Nov) to ~1.9 words/s after the "slow and clear like a teacher" styles,
+# and YouTube retention fell between second 5 and 10 (102% -> 67% median over 32 Shorts). Every style
+# now asks for a natural, brisk, conversational read with no stretched words.
+_BASE = "natural brisk conversational pace, even stress, no stretched words, normal volume"
+DELIVERY = {
+    "curious": "genuinely intrigued, asking a real question; " + _BASE,
+    "explain": "clear and matter-of-fact; " + _BASE,
+    "lean-in": "clear and matter-of-fact; " + _BASE,  # old name
+    "build": "a bit of momentum, like the good part is coming; " + _BASE,
+    "light": "lightly amused; " + _BASE,
+    "reveal": "pleased, landing the answer simply; " + _BASE,
+    "warm": "friendly; " + _BASE,
+    "serious": "calm and sincere; " + _BASE,
 }
 
 
@@ -332,11 +338,13 @@ def scene_gap(scene: dict, text: str) -> float:
     if scene.get("pause_after") is not None:
         return float(scene["pause_after"])
     end = caption_text(text).rstrip()
+    # 2026-12-09: shorter gaps (were 0.45 / 0.5 / 0.3 s); dead air between scenes is where the
+    # 5-10 s drop happens. A scene can still ask for a bigger beat with "pause_after".
     if end.endswith("?"):
-        return 0.45
+        return 0.25
     if end.endswith("...") or end.endswith("…"):
-        return 0.5
-    return 0.3
+        return 0.3
+    return 0.15
 
 
 def scene_lines(scene: dict) -> list[dict]:

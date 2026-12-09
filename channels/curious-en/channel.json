@@ -3,7 +3,7 @@
   "name": "Oh That's Why English",
   "secret_prefix": "CURIOUS_EN_",
   "slot": "23:30",
-  "style": "clean hand-drawn 2D editorial illustration, explainer-video style, bold simple shapes, soft flat colours with gentle grain texture, crisp dark outlines, one consistent palette for every scene: warm cream background, charcoal outlines, teal and soft orange accents, simple uncluttered background, clear single subject, not a photo, not 3D render, vertical composition, leave the top third uncluttered for a title",
+  "style": "bright clean stylised 3D render like a high-end explainer animation, clearly CG and not a photo, soft studio lighting, rich saturated colours, crisp detail on the part that matters, cutaway or x-ray view when the inside matters, simple dark blue-grey gradient background, one clear subject large in frame, vertical composition, top fifth uncluttered for a title",
   "animate_scenes": 0,
   "music": false,
   "look": "poster",
@@ -89,7 +89,7 @@
       "ohthatswhy"
     ]
   },
-  "style_note": "2026-11-23: back to the 12-18 Nov illustration style (soft flat colours, cream background). The bold saturated style from 19 Nov had median 24 h views 762 vs 1,295 and Instagram seconds falling 11.4 -> 6.9 s.",
+  "style_note": "2026-12-09 (rethink, Prashant: 'free hand on pictures'): flat editorial illustrations -> stylised 3D render cutaways. Data: benchmark of 1,100 English Shorts from the last 60 days (data/benchmark.json): the small channels that broke out in our exact niche show the mechanism itself in 3D (How It Works 3D: 14.8M views at 17k subs; OddFrame 'How the Javelin Missile Really Works (3D)': 8.6M), as does Zack D. Films (79M, 27M on 'How X Works'); none of our 33 flat-illustration videos passed 1,300 views on any one platform except two Facebook pushes. Stylised CG, not photoreal: Instagram (2 Dec 2026) stops recommending UNLABELED realistic AI content; captions keep 'AI visuals' and YouTube sets containsSyntheticMedia.",
   "instagram_trend_audio": {
     "on": false,
     "since": "2026-11-23",
@@ -111,6 +111,15 @@
     "on": true,
     "since": "2026-11-28",
     "test": "2026-11-28-ig-no-quiz",
-    "note": "Prashant 2026-11-28 ('Instagram has gone for a toss, do something'): Instagram reach went flat the day the quiz started (13 Nov, 'Comment A or B, first 3 right get a shoutout'): 0 of 14 videos past 240 views since, 3 of 12 before, even with hit-level hold. Meta demotes comment bait. While on, Instagram posts the short cut (same file as YouTube: no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment. Facebook keeps the full video. Made by factory/render.py, posted by factory/publish.py."
+    "note": "Prashant 2026-11-28 ('Instagram has gone for a toss, do something'): Instagram reach went flat the day the quiz started (13 Nov, 'Comment A or B, first 3 right get a shoutout'): 0 of 14 videos past 240 views since, 3 of 12 before, even with hit-level hold. Meta demotes comment bait. While on, Instagram posts the short cut (same file as YouTube: no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment. Facebook keeps the full video. Made by factory/render.py, posted by factory/publish.py. 2026-12-09: v2 jobs have no quiz card, so every platform posts the same full video (youtube_cut returns None for v2)."
+  },
+  "style_previous_2026_11_23": "clean hand-drawn 2D editorial illustration, explainer-video style, bold simple shapes, soft flat colours with gentle grain texture, crisp dark outlines, one consistent palette for every scene: warm cream background, charcoal outlines, teal and soft orange accents, simple uncluttered background, clear single subject, not a photo, not 3D render, vertical composition, leave the top third uncluttered for a title",
+  "pace_wps": 2.7,
+  "pace_max_tempo": 1.15,
+  "pace_note": "2026-12-09: target natural talking pace. Our early videos ran 2.6-3.1 words/s; by December 1.8-2.1 (slow 'teacher' delivery). render.py speeds a slower read up to x1.15 (pitch kept).",
+  "v2": {
+    "since": "2026-12-09",
+    "max_seconds": 55,
+    "note": "Format v2 (rethink 2026-12-09): question-first opener, natural fast voice, zoom-to-detail cuts every ~2 s, 3D-render pictures, no quiz/shoutout cards, same video on every platform. See playbook section 0."
   }
 }

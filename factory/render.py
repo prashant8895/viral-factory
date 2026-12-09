@@ -42,7 +42,9 @@ def check_job(job: dict) -> None:
         raise ValueError(f"Spoken text is {words} words; playbook says Curious 110–135 from 2026-11-23 (drama 60–110)")
     check_search_text(job)
     check_engagement(job)
-    if job.get("hook_style") in ("ever-wondered", "curiosity"):  # Curious house hook since 2026-11-12
+    if job.get("format") == "v2":
+        check_v2_opener(job)
+    elif job.get("hook_style") in ("ever-wondered", "curiosity"):  # Curious house hook since 2026-11-12
         first = tts.caption_text(tts.scene_lines(job["scenes"][0])[0]["text"]).replace("*", "").strip()
         if "?" not in first:
             raise ValueError(f"Line 1 must open a real question the video answers (the 'Ever wondered why...?' idea): {first[:60]!r}")
@@ -62,7 +64,9 @@ def _engagement(job: dict) -> dict:
 
 def _max_seconds(job: dict, ch: dict) -> float:
     """Whole-video cap (voice + quiz hold). 89.5 s = Facebook Reels limit; engagement.max_seconds
-    (from its 'since' date) is the playbook cap."""
+    (from its 'since' date) is the playbook cap. Format v2 (2026-12-09) has its own cap."""
+    if job.get("format") == "v2":
+        return min(89.5, float((ch.get("v2") or {}).get("max_seconds", 55)))
     eng = ch.get("engagement") or {}
     cap = eng.get("max_seconds") or {}
     if cap and str(job.get("date") or "") >= cap.get("since", "9999"):
@@ -70,9 +74,69 @@ def _max_seconds(job: dict, ch: dict) -> float:
     return 89.5
 
 
+QUESTION_START = {"why", "how", "what", "what's", "whats", "which", "where", "who", "when", "is", "are", "do",
+                  "does", "did", "can", "could", "would", "will", "should", "have", "has", "ever", "guess"}
+
+
+def _first_sentence(text: str) -> str:
+    t = tts.caption_text(text).replace("*", "").strip()
+    m = re.search(r"[.?!]", t)
+    return t[: m.end()] if m else t
+
+
+def check_v2_opener(job: dict) -> None:
+    """Format v2 (Prashant 2026-12-09: "start directly with the question; it should be engaging").
+    Data: in 26 of our last 33 videos the question came after 10-14 words of set-up (~5-6 s at our
+    pace), while Instagram counts a skip in the first 3 s and YouTube retention falls hardest from
+    second 5 to 10. So the FIRST sentence is the question, from its first word, and short."""
+    first = _first_sentence(tts.scene_lines(job["scenes"][0])[0]["text"])
+    words = re.findall(r"[A-Za-z0-9']+", first.lower())
+    if not first.endswith("?"):
+        raise ValueError(f"v2: the first sentence must BE the question, ending in '?': {first[:70]!r}")
+    if len(words) > 12:
+        raise ValueError(f"v2: the opening question is {len(words)} words; keep it to 12 or fewer "
+                         f"(said in ~3 s): {first!r}")
+    if words and words[0] not in QUESTION_START:
+        raise ValueError(f"v2: start with the question itself (Why / How / What / Is / Do / Can ...), "
+                         f"not set-up: {first!r}")
+    opener = " ".join(words[:3])
+    for prev in _recent_openers(job):
+        if prev == opener:
+            raise ValueError(f'v2: line 1 starts like one of the last 3 videos ("{opener} ..."): vary it')
+
+
+def check_v2(job: dict) -> None:
+    """Format v2 structure: question first, the answer's first piece by ~second 4, a new framing
+    every ~2-3 s, payoff in the second half, no quiz/shoutout cards (they ran at the end, after
+    most viewers had left: 32% still watching at 30 s)."""
+    sc = job["scenes"]
+    if any(s.get("quiz") or s.get("shoutout") for s in sc):
+        raise ValueError("v2: no quiz or shoutout scenes (the video ends on the payoff)")
+    beats = [s.get("beat") for s in sc]
+    if beats[:1] != ["hook"]:
+        raise ValueError('v2: scene 1 needs "beat": "hook" (the question)')
+    if "payoff" not in beats or beats.index("payoff") < len(sc) // 2:
+        raise ValueError('v2: a "payoff" scene in the second half')
+    for i, s in enumerate(sc):
+        n = sum(len(tts.caption_text(l["text"]).split()) for l in tts.scene_lines(s))
+        if n > 22:
+            raise ValueError(f"v2: scene {i + 1} has {n} words (~8 s on one framing); max 22, split it")
+        if s.get("motion") == "zoom":
+            if not s.get("focus"):
+                raise ValueError(f'v2: scene {i + 1} uses "motion": "zoom" but has no "focus" {{"x","y"}}')
+            if any(o.get("type") in ("arrow", "ring", "cross", "tick") for o in s.get("overlays", [])):
+                raise ValueError(f"v2: scene {i + 1} zooms, so arrows/rings would miss the object; use the zoom itself")
+    words = sum(len(tts.caption_text(l["text"]).split()) for s in sc for l in tts.scene_lines(s))
+    if not 70 <= words <= 140:
+        raise ValueError(f"v2: {words} spoken words; aim for 85-125 (35-50 s at a natural pace)")
+
+
 def check_engagement(job: dict) -> None:
     """Hook + quiz rules (Prashant, 2026-11-13): grab people in the first second, re-hook in the
     middle, pay off late, end with a light quiz (not about tomorrow's topic since 2026-11-21), and thank yesterday's fastest."""
+    if job.get("format") == "v2":
+        check_v2(job)
+        return
     eng = _engagement(job)
     if not eng:
         return
@@ -345,6 +409,8 @@ def youtube_cut(job: dict) -> dict | None:
     the same pictures, animations and (cached) voice, drops the shoutout and quiz card, drops scenes
     marked "yt": false, swaps in a scene's "yt_narration" where given, and ends on a line that runs
     straight back into the opening so the Short loops. Instagram and Facebook keep the full video."""
+    if job.get("format") == "v2":
+        return None  # v2 is already short and has no quiz card: every platform gets the same video
     cfg = _cut_cfg(job)
     if not cfg:
         return None
@@ -487,6 +553,21 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
             print(f"[scene {i + 1}] voice came out much quieter than the rest: re-recording at full voice", flush=True)
             redo = {**job["scenes"][i], "delivery": "full clear voice at normal speaking volume, not whispering"}
             scene_audio[i] = tts.synthesize(redo, work / f"voice_{i}.wav", voices, speed, engine, styles)
+    # 2026-12-09 (Prashant: "the voice should be natural, not elongated"): bring a slow read up to a
+    # natural talking pace. Data: our pace fell from 2.6-3.1 words/s (6-11 Nov) to ~1.9 words/s, and
+    # YouTube retention drops hardest between second 5 and 10 (median 102% -> 67%, 32 Shorts).
+    # atempo keeps the pitch; capped so it never sounds sped up.
+    target_wps = float(ch.get("pace_wps", 0) or 0)
+    spoken = [i for i, sc in enumerate(job["scenes"]) if not sc.get("quiz")]
+    if target_wps and spoken:
+        n_words = sum(len(tts.caption_text(l["text"]).split()) for i in spoken for l in tts.scene_lines(job["scenes"][i]))
+        secs = sum(scene_audio[i].duration for i in spoken)
+        wps = n_words / max(secs, 0.1)
+        factor = min(float(ch.get("pace_max_tempo", 1.15)), target_wps / wps) if wps < target_wps else 1.0
+        print(f"[pace] {wps:.2f} words/s (target {target_wps})" + (f": tempo x{factor:.3f}" if factor > 1.001 else ""), flush=True)
+        if factor > 1.001:
+            for i in spoken:
+                scene_audio[i] = tts.tempo(scene_audio[i], factor)
     if job["scenes"] and job["scenes"][-1].get("quiz"):
         # Prashant 2026-11-21: the quiz card was gone before anyone could read it. Hold it on
         # screen (silence after the voice, music keeps going) for at least quiz_min_seconds,
@@ -566,7 +647,7 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
             action = scene.get("action") or visuals.build_prompt(job, scene, cast)
             clip = visuals.video_clip(img, action, sa.duration, work / f"clip_{i}.mp4")
         shots += video.scene_shots(img, sa.duration, scene.get("motion", "push"),
-                                   int(job.get("seed", 1)) + i, work, f"s{i}", clip)
+                                   int(job.get("seed", 1)) + i, work, f"s{i}", clip, focus=scene.get("focus"))
 
     ass = video.captions_ass(scene_audio, job["hook_text"], work / "captions.ass", job["scenes"],
                              poster=ch.get("look") == "poster",

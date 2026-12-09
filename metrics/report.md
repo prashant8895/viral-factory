@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 09 Dec 2026, 06:28 IST. English page, 34 videos, 52,539 views in total (YouTube 20,520, Instagram 12,305, Facebook 19,714). Median watch 17% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
+Updated 09 Dec 2026, 06:45 IST. English page, 34 videos, 52,539 views in total (YouTube 20,520, Instagram 12,305, Facebook 19,714). Median watch 17% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -110,7 +110,6 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - Instagram only: length_band: '40-50s' beats '50-70s' (212 vs 120 median views, 12 vs 13 videos).
 - Instagram best: IT'S NOT A SHOE CLEANER! (2,129); BACK WINDOW LINES? (1,250); WHY IS FOIL SHINY ON ONE SIDE? (1,213). Weakest: WHY IT'S HOTTER THAN BOILING (108); WHY ONLY YOUR KEY WORKS (45); WHY DO STARS TWINKLE? (8).
 - Facebook best: WHAT'S THIS TOOTHPASTE SQUARE? (6,111); WHY ARE FOG LIGHTS SO LOW? (5,144); WHY ONLY YOUR KEY WORKS (1,068). Weakest: NO BATTERY. HOW DOES IT PAY? (131); WHY IT'S HOTTER THAN BOILING (2); WHY ARE KEYPADS FLIPPED? (1).
-- Test '2026-12-01-you-moment-opener' (Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening.): 8/5 videos, 5 at 72 h, verdict: keep.
 - Test '2026-12-07-closeup-hand-frame' (Scene 1's picture is a close-up of ONE object filling at least half the frame, with a hand (or foot) touching or using it at the moment line 1 describes; no wide rooms, cupboards or car interiors, no second object. Only the scene-1 picture changes.): 2/4 videos, 0 at 72 h, verdict: waiting.
 
 ## Problems in the data or posting
@@ -121,7 +120,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-08 | ONE DEAD BULB, REST STILL ON? | how it works | curiosity | 65s | -2m | – | – | 413 | – / 23% / 3.6% | 15 s / – | 30% | 0 | 0 | 181 | 118 | 114 |
+| 2026-12-08 | ONE DEAD BULB, REST STILL ON? | how it works | curiosity | 65s | -2m | – | – | 413 | – / 23% / 3.5% | 15 s / – | 30% | 0 | 0 | 181 | 118 | 114 |
 | 2026-12-07 | WHAT'S THIS FRIDGE HOLE? | how it works | curiosity | 62s | -2m | 498 | – | 536 | – / 14% / 11% | 8.8 s / – | 43% | 0 | 0 | 193 | 132 | 211 |
 | 2026-12-06 | WHY IS THIS PIPE BENT? | how it works | curiosity | 65s | -2m | 748 | 750 | 750 | 36% / 13% / 12% | 8.6 s / 23 s | 50% | 0 | 0 | 437 | 118 | 195 |
 | 2026-12-05 | WHY ARE THESE TILES BUMPY? | seen-but-missed | curiosity | 65s | -2m | 1,781 | 1,813 | 1,814 | 45% / 21% / 15% | 14 s / 18 s | 32% | 0 | 0 | 446 | 1,151 | 217 |
@@ -174,13 +173,12 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 | 2026-11-27-youtube-cut | YouTube only: its own 30-45 s cut of the same video (no shoutout or quiz card, closing line loops back into the opening); Instagram and Facebook keep the full video | 2026-11-27 | 8 (5/5) | 1,397 / 1,209 | 13 s / 9.1 s | 32% / 38% | reverted |
 | 2026-11-28-ig-no-quiz | Instagram only: post the short 30-45 s cut (no quiz card, no shoutout, share line kept) with a caption that has no quiz and no ask to comment; Facebook keeps the full video with the quiz | 2026-11-28 | 10 (5/5) | 1,397 / 1,209 | 13 s / 9.1 s | 32% / 36% | kept |
 | 2026-11-28-fb-wrong-belief | Facebook caption only: line 1 states the common wrong belief about the object in plain words, then the question (e.g. 'Most people think the bumps under a soda bottle bottom are just for looks. So why...?'). Instagram and YouTube captions unchanged. | 2026-11-28 | 7 (4/4) | 1,340 / 1,209 | 13 s / 9.1 s | 33% / 36% | reverted |
-| 2026-12-01-you-moment-opener | Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening. | 2026-12-01 | 8 (5/5) | 1,583 / 1,397 | 14 s / 10 s | 32% / 34% | keep |
+| 2026-12-01-you-moment-opener | Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening. | 2026-12-01 | 8 (5/5) | 1,583 / 1,397 | 14 s / 10 s | 32% / 34% | kept |
 | 2026-12-07-closeup-hand-frame | Scene 1's picture is a close-up of ONE object filling at least half the frame, with a hand (or foot) touching or using it at the moment line 1 describes; no wide rooms, cupboards or car interiors, no second object. Only the scene-1 picture changes. | 2026-12-07 | 2 (0/4) | – / 1,397 | 12 s / 13 s | 36% / 32% | waiting |
 
 Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
-- 2026-12-01-you-moment-opener: Instagram 358/132 views, 14 s/10 s, 32%/34%: **keep**; Facebook 235/258 views, 7.8 s/5.3 s, 12%/9.2%: **revert**
-- 2026-12-07-closeup-hand-frame: Instagram –/358 views, 12 s/13 s, 36%/32%: **waiting**; Facebook –/216 views, 4.7 s/4.9 s, 7.5%/8%: **waiting**; YouTube –/446 views, –/17 s, –/40%: **waiting**
+- 2026-12-07-closeup-hand-frame: Instagram –/358 views, 12 s/13 s, 36%/32%: **waiting**; Facebook –/216 views, 4.7 s/4.9 s, 7.4%/8%: **waiting**; YouTube –/446 views, –/17 s, –/40%: **waiting**
 
 ## By bucket
 

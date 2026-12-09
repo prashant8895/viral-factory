@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T06:28+05:30",
+  "updated": "2026-12-09T06:45+05:30",
   "videos": 34,
   "total_views": 52539.0,
   "platform_views": {
@@ -35,7 +35,6 @@
     "Instagram only: length_band: '40-50s' beats '50-70s' (212 vs 120 median views, 12 vs 13 videos).",
     "Instagram best: IT'S NOT A SHOE CLEANER! (2,129); BACK WINDOW LINES? (1,250); WHY IS FOIL SHINY ON ONE SIDE? (1,213). Weakest: WHY IT'S HOTTER THAN BOILING (108); WHY ONLY YOUR KEY WORKS (45); WHY DO STARS TWINKLE? (8).",
     "Facebook best: WHAT'S THIS TOOTHPASTE SQUARE? (6,111); WHY ARE FOG LIGHTS SO LOW? (5,144); WHY ONLY YOUR KEY WORKS (1,068). Weakest: NO BATTERY. HOW DOES IT PAY? (131); WHY IT'S HOTTER THAN BOILING (2); WHY ARE KEYPADS FLIPPED? (1).",
-    "Test '2026-12-01-you-moment-opener' (Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening.): 8/5 videos, 5 at 72 h, verdict: keep.",
     "Test '2026-12-07-closeup-hand-frame' (Scene 1's picture is a close-up of ONE object filling at least half the frame, with a hand (or foot) touching or using it at the moment line 1 describes; no wide rooms, cupboards or car interiors, no second object. Only the scene-1 picture changes.): 2/4 videos, 0 at 72 h, verdict: waiting."
   ],
   "flags": [
@@ -73,7 +72,7 @@
         "median_views": 1063.0,
         "mean_views": 1391,
         "median_ig_watch_s": 10.65,
-        "median_watch_pct": 13.25,
+        "median_watch_pct": 13.225000000000001,
         "median_shares_per_1k": 0.0
       },
       {
@@ -1645,7 +1644,7 @@
       "change": "Line 1 puts the viewer in their own moment with the object, in 'you' words, then asks the question (e.g. 'Freezing morning, your windscreen's fogged up. So why does the AC clear it?'), 14 words max. The YouTube cut keeps the same opening.",
       "kind": "today",
       "started": "2026-12-01",
-      "status": "running",
+      "status": "kept",
       "videos_made": 8,
       "videos_72h": 5,
       "needed": 5,
@@ -1659,7 +1658,7 @@
         "ig_watch_s": 10.0,
         "skip_pct": 33.9
       },
-      "verdict": "keep",
+      "verdict": "waiting",
       "platforms": [
         "instagram",
         "facebook"
@@ -1707,8 +1706,7 @@
           "verdict": "revert",
           "adj_lift": 0.91
         }
-      },
-      "why": "Instagram views x2.71 vs before (untouched platforms x0.76, context only): works; Facebook views x0.91 vs before (untouched platforms x0.76, context only): doesn't work"
+      }
     },
     {
       "id": "2026-12-07-closeup-hand-frame",
@@ -1760,7 +1758,7 @@
           "test": {
             "v72": null,
             "watch_s": 4.65,
-            "watch_pct": 7.45
+            "watch_pct": 7.4
           },
           "before": {
             "v72": 216.0,
@@ -2653,7 +2651,7 @@
       "views": 413.0,
       "v24": null,
       "v72": null,
-      "watch_pct": 13.200000000000001,
+      "watch_pct": 13.15,
       "skip_pct": 29.5,
       "follows": 0,
       "likes_per_1k": 9.7,
@@ -2667,7 +2665,7 @@
       ],
       "youtube_watch_pct": null,
       "instagram_watch_pct": 22.8,
-      "facebook_watch_pct": 3.6
+      "facebook_watch_pct": 3.5
     }
   ]
 }

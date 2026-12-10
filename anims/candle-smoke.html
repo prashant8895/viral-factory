@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Candle, side view. Dark navy, one object, one orange number.
+// params.mode:
+//  "climb": lit candle; the flame melts a pool of wax, liquid wax dots climb the wick (like a sponge)
+//           and turn into gas just under the flame. Counter "WAX MELTED" 0 -> 100 %.
+//  "jump":  blown-out candle; white wax-gas trail rises from the hot wick; a match at the top lights
+//           it and the flame runs DOWN the trail like a fuse and relights the wick.
+//           Counter "TRAIL LIT" 0 -> 100 %.
+// params.label pops at the end. Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',CREAM='#efe6cf',SHADE='#cdbf9e',DARK='#2a3956';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+
+const CX=640, TOP=930, BOT=1300, CW=300;   // candle body
+const WB=TOP-8, WT=TOP-90;                  // wick base / tip
+function candle(pool){
+  const g=x.createLinearGradient(CX-CW/2,0,CX+CW/2,0);g.addColorStop(0,SHADE);g.addColorStop(.45,CREAM);g.addColorStop(1,SHADE);
+  x.fillStyle=g;x.beginPath();x.roundRect(CX-CW/2,TOP,CW,BOT-TOP,18);x.fill();
+  if(pool>0){x.fillStyle=`rgba(255,159,28,${0.35+0.5*pool})`;x.beginPath();x.ellipse(CX,TOP+6,CW/2*(0.4+0.5*pool),16,0,0,7);x.fill()}
+  x.fillStyle=DARK;x.fillRect(CX-130,BOT,260,22);           // little dish
+}
+function wick(col){x.strokeStyle=col;x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(CX,WB);x.quadraticCurveTo(CX+4,(WB+WT)/2,CX+10,WT);x.stroke()}
+function flame(px,py,s,flick){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s*(1+0.05*Math.sin(flick*9)));
+  let g=x.createRadialGradient(0,-60,10,0,-60,120);g.addColorStop(0,'rgba(255,210,63,.55)');g.addColorStop(1,'rgba(255,159,28,0)');
+  x.fillStyle=g;x.beginPath();x.arc(0,-60,120,0,7);x.fill();
+  x.fillStyle=ORA;x.beginPath();x.moveTo(0,-190);x.bezierCurveTo(55,-110,55,-10,0,0);x.bezierCurveTo(-55,-10,-55,-110,0,-190);x.fill();
+  x.fillStyle=YEL;x.beginPath();x.moveTo(0,-130);x.bezierCurveTo(28,-80,28,-15,0,-8);x.bezierCurveTo(-28,-15,-28,-80,0,-130);x.fill();
+  x.fillStyle='rgba(60,110,200,.8)';x.beginPath();x.ellipse(0,-8,22,12,0,0,7);x.fill();
+  x.restore()}
+function counter(label,val){txt(label,250,1080,50,WHITE);pop(1,250,1190,String(val)+'%',130,ORA)}
+
+function drawClimb(t,p,P){
+  const melt=ease(prog(p,0.05,0.75));
+  candle(melt);wick('#3a2a1a');flame(CX+10,WT+10,1.4,t);
+  // liquid wax dots climbing the wick, turning into gas puffs near the tip
+  if(p>0.12){for(let i=0;i<6;i++){const q=((t*0.6+i/6)%1);const y=WB-(WB-WT)*q;
+    if(q<0.8){x.fillStyle=ORA;x.beginPath();x.arc(CX+q*10,y,9,0,7);x.fill()}
+    else{x.fillStyle=`rgba(255,210,63,${(1-q)*4})`;x.beginPath();x.arc(CX+10+(i%2?14:-14)*(q-0.8)*5,y-(q-0.8)*120,12,0,7);x.fill()}}}
+  if(p>0.3&&p<0.75){x.fillStyle=YEL;x.beginPath();x.moveTo(CX-50,WT+20);x.lineTo(CX-80,WT+60);x.lineTo(CX-20,WT+60);x.closePath();x.fill()}
+  counter('WAX MELTED',Math.round(100*melt));
+  if(p>0.76)pop(back(prog(p,0.76,0.86)),300,560,(P.label||'WAX → GAS'),96,YEL);
+}
+function trailPt(u,t){ // u: 0 at wick tip, 1 at top of trail
+  const y=WT-u*(WT-470);return [CX+10+Math.sin(u*7+t*1.5)*40*u, y]}
+function drawJump(t,p,P){
+  const run=ease(prog(p,0.22,0.62)), lit=prog(p,0.62,0.72);
+  candle(0);
+  // hot wick ember until relit
+  wick(lit>0?'#3a2a1a':'#ff6a2a');
+  // white wax-gas trail (only the part not yet burnt)
+  const burnt=1-run; // trail from 0..burnt still white
+  x.lineCap='round';
+  for(let k=0;k<3;k++){x.strokeStyle=`rgba(244,241,232,${0.25+0.2*k})`;x.lineWidth=34-10*k;x.beginPath();
+    for(let i=0;i<=60;i++){const u=i/60*burnt;if(u>burnt)break;const [px,py]=trailPt(u,t);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+  // the match at the top
+  const [mx,my]=trailPt(1,t);
+  x.save();x.translate(mx+30,my+10);x.rotate(-0.5);x.fillStyle='#c8955a';x.fillRect(0,-9,240,18);x.fillStyle='#b8322a';x.beginPath();x.ellipse(0,0,22,16,0,0,7);x.fill();x.restore();
+  flame(mx+30,my+10,0.6,t);
+  // flame front running down the trail
+  if(p>0.2&&lit<1){const [fx,fy]=trailPt(burnt,t);flame(fx,fy+40,0.7,t);
+    if(run>0.05&&run<0.95){x.fillStyle=YEL;x.beginPath();x.moveTo(fx-90,fy+40);x.lineTo(fx-120,fy-10);x.lineTo(fx-60,fy-10);x.closePath();x.fill()}}
+  flame(CX+10,WT+10,1.4*back(lit),t);
+  counter('TRAIL LIT',Math.round(100*run));
+  if(p>0.76)pop(back(prog(p,0.76,0.86)),300,560,(P.label||'LIKE A FUSE'),96,YEL);
+}
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'climb'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  if(P.mode==='jump')drawJump(t,p,P);else drawClimb(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

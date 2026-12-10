@@ -1,0 +1,131 @@
+{
+  "id": "curious-2026-12-10-candle-smoke",
+  "channel": "curious",
+  "format": "v2",
+  "languages": ["en"],
+  "publish": false,
+  "date": "2026-12-10",
+  "slot": "23:30",
+  "bucket": "how it works",
+  "hook_style": "question-first",
+  "picture_style": "3d-render",
+  "seed": 12102,
+  "tests": ["2026-12-09-format-v2"],
+  "hook_text": "*SMOKE* RELIGHTS A CANDLE?",
+  "keywords": [
+    "why does a candle relight from smoke",
+    "candle smoke relight trick",
+    "what burns in a candle"
+  ],
+  "sources": [
+    "https://www.sciencebuddies.org/stem-activities/jumping-flame",
+    "https://edu.rsc.org/feature/the-chemistry-of-candles/3007566.article",
+    "https://home.howstuffworks.com/question267.htm"
+  ],
+  "scenes": [
+    {
+      "visual": "3D render of a white candle that has just been blown out, a thin wisp of white smoke rising from its wick, a lit wooden match held by fingertips touching the smoke high above the candle, and a thin line of flame racing down the smoke trail toward the wick, that racing flame glowing bright warm orange as the brightest thing in the frame, candle large in frame, plain dark blue-grey gradient background, no logos, no text",
+      "narration": "How does *smoke* set your candle back on fire?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "zoom",
+      "focus": {"x": 0.5, "y": 0.45},
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "close-up cutaway 3D render of a lit candle flame, the small zone just above the wick filled with a glowing warm orange haze of wax gas as the brightest thing in the frame, the flame shape drawn as a soft outline around it, the solid wax body of the candle below cool cream and plain, plain dark blue-grey gradient background, no logos, no text",
+      "narration": "Because your candle doesn't burn solid wax. It burns wax *gas*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "IT BURNS *GAS*",
+      "motion": "zoom",
+      "focus": {"x": 0.5, "y": 0.4},
+      "sfx": "tick",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: side view of a lit candle; a pool of wax melts on top, orange dots of liquid wax climb up the wick and turn into gas just under the flame, WAX MELTED counter 0 to 100 percent, label WAX TO GAS",
+      "narration": "The flame melts the wax, the wick soaks it up like a sponge, and the heat turns it into *gas*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "UP THE *WICK*",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/candle-smoke.html",
+      "anim_params": {"mode": "climb", "label": "WAX → GAS"}
+    },
+    {
+      "visual": "close-up 3D render of a white candle a second after being blown out, the tip of the wick still glowing like a bright warm orange ember as the brightest thing in the frame, a ribbon of white smoke curling up from it, plain dark blue-grey gradient background, no logos, no text",
+      "narration": "Now blow it out. The wick's still hot, so it keeps turning wax into gas.",
+      "delivery": "build",
+      "beat": "explain",
+      "headline": "STILL *HOT*",
+      "motion": "zoom",
+      "focus": {"x": 0.5, "y": 0.55},
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "extreme close-up 3D render of a ribbon of white candle smoke against a dark background, magnified so the smoke is clearly made of countless tiny round droplets, the droplets in the middle of the ribbon glowing warm orange as the brightest thing in the frame, plain dark blue-grey gradient background, no logos, no text",
+      "narration": "And that white smoke? It's not really smoke. It's wax gas, cooling into tiny *droplets*.",
+      "delivery": "curious",
+      "beat": "rehook",
+      "headline": "NOT REALLY *SMOKE*",
+      "motion": "drift_right",
+      "sfx": "pop",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: a blown-out candle with a white wax-gas trail rising from the hot wick; a match at the top lights the trail and the flame runs down it to the wick and relights the candle, TRAIL LIT counter 0 to 100 percent, label LIKE A FUSE",
+      "narration": "Which means it's still fuel. Touch a match to it, and the fire runs *down* the trail, like a fuse.",
+      "delivery": "build",
+      "beat": "explain",
+      "headline": "DOWN THE *TRAIL*",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/candle-smoke.html",
+      "anim_params": {"mode": "jump", "label": "LIKE A FUSE"}
+    },
+    {
+      "visual": "3D render of a white candle burning again, a fresh bright flame on its wick, the last faint wisp of white smoke drifting above it, the flame glowing warm orange as the brightest thing in the frame, candle large in frame, plain dark blue-grey gradient background, no logos, no text",
+      "narration": "It hits the wick, and it's lit again. <short pause> The smoke relights it because the smoke *is* the fuel.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "headline": "THE SMOKE *IS* FUEL",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why does a candle relight from smoke? #shorts",
+    "description": "Why does a candle relight from smoke? Because a candle doesn't burn solid wax. The flame melts the wax, the wick soaks it up, and the heat turns it into wax gas, and that gas is what burns. Blow it out and the hot wick keeps making that gas for a moment: the white 'smoke' is wax gas cooling into tiny droplets. It's still fuel, so a match held in it lights the trail, and the flame runs down it like a fuse and relights the wick. That's the candle smoke relight trick, and it shows what burns in a candle.\n\nNext video: why one pin on your plug is longer than the others.\n\nSources: Science Buddies; Royal Society of Chemistry; HowStuffWorks\nAI visuals\n#shorts #didyouknow #sciencefacts",
+    "tags": [
+      "why does a candle relight from smoke",
+      "candle smoke relight trick",
+      "what burns in a candle",
+      "candle",
+      "jumping flame",
+      "wax vapor",
+      "candle science",
+      "how it works",
+      "did you know",
+      "everyday science",
+      "science facts"
+    ]
+  },
+  "instagram": {
+    "caption": "Why does a candle relight from smoke? 🕯️\nWhat burns in a candle is wax gas, not solid wax, and the white 'smoke' after you blow it out is that same gas. Touch a match to it and the flame runs down like a fuse. That's the candle smoke relight trick.\nSend this to the friend who always blows out the birthday candles.\n\nSources: Science Buddies, Royal Society of Chemistry, HowStuffWorks\nAI visuals\n#ohthatswhy #candle #candlescience #sciencefacts #everydayscience"
+  },
+  "facebook": {
+    "description": "Why does a candle relight from smoke?\nA candle doesn't burn solid wax. The flame melts it, the wick soaks it up, and the heat turns it into wax gas, which is what burns. Blow it out and the hot wick keeps making gas for a moment: that white smoke is wax gas cooling into tiny droplets. It's still fuel, so a match held in it lights the trail and the flame runs down like a fuse to the wick. Send this to the friend who always blows out the birthday candles. AI visuals."
+  },
+  "next": {
+    "topic": "why one pin on your plug is longer than the others",
+    "title": "Why one plug pin is longer",
+    "pitch": "curious-2026-12-10#1"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "curious-2026-12-10-candle-smoke-en",
+  "channel": "curious-en",
+  "date": "2026-12-10",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "*SMOKE* RELIGHTS A CANDLE?",
+  "hook_style": "question-first",
+  "release": "job-curious-2026-12-10-candle-smoke-en",
+  "duration": 37.12,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-12-09-format-v2"
+  ],
+  "trend_audio": false,
+  "picture_style": "3d-render",
+  "voice": "clone"
+}

@@ -2,15 +2,19 @@
   "id": "curious-2026-12-10-candle-smoke",
   "channel": "curious",
   "format": "v2",
-  "languages": ["en"],
-  "publish": false,
+  "languages": [
+    "en"
+  ],
+  "publish": true,
   "date": "2026-12-10",
   "slot": "23:30",
   "bucket": "how it works",
   "hook_style": "question-first",
   "picture_style": "3d-render",
   "seed": 12102,
-  "tests": ["2026-12-09-format-v2"],
+  "tests": [
+    "2026-12-09-format-v2"
+  ],
   "hook_text": "*SMOKE* RELIGHTS A CANDLE?",
   "keywords": [
     "why does a candle relight from smoke",
@@ -29,9 +33,13 @@
       "delivery": "curious",
       "beat": "hook",
       "motion": "zoom",
-      "focus": {"x": 0.5, "y": 0.45},
+      "focus": {
+        "x": 0.53,
+        "y": 0.42
+      },
       "sfx": "boom",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-10-candle-smoke/s1.jpg"
     },
     {
       "visual": "close-up cutaway 3D render of a lit candle flame, the small zone just above the wick filled with a glowing warm orange haze of wax gas as the brightest thing in the frame, the flame shape drawn as a soft outline around it, the solid wax body of the candle below cool cream and plain, plain dark blue-grey gradient background, no logos, no text",
@@ -40,9 +48,13 @@
       "beat": "explain",
       "headline": "IT BURNS *GAS*",
       "motion": "zoom",
-      "focus": {"x": 0.5, "y": 0.4},
+      "focus": {
+        "x": 0.5,
+        "y": 0.62
+      },
       "sfx": "tick",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-10-candle-smoke/s2.jpg"
     },
     {
       "visual": "2D animation: side view of a lit candle; a pool of wax melts on top, orange dots of liquid wax climb up the wick and turn into gas just under the flame, WAX MELTED counter 0 to 100 percent, label WAX TO GAS",
@@ -54,7 +66,10 @@
       "sfx": "whoosh",
       "overlays": [],
       "anim": "anims/candle-smoke.html",
-      "anim_params": {"mode": "climb", "label": "WAX → GAS"}
+      "anim_params": {
+        "mode": "climb",
+        "label": "WAX → GAS"
+      }
     },
     {
       "visual": "close-up 3D render of a white candle a second after being blown out, the tip of the wick still glowing like a bright warm orange ember as the brightest thing in the frame, a ribbon of white smoke curling up from it, plain dark blue-grey gradient background, no logos, no text",
@@ -63,9 +78,13 @@
       "beat": "explain",
       "headline": "STILL *HOT*",
       "motion": "zoom",
-      "focus": {"x": 0.5, "y": 0.55},
+      "focus": {
+        "x": 0.5,
+        "y": 0.53
+      },
       "sfx": "riser",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-10-candle-smoke/s4.jpg"
     },
     {
       "visual": "extreme close-up 3D render of a ribbon of white candle smoke against a dark background, magnified so the smoke is clearly made of countless tiny round droplets, the droplets in the middle of the ribbon glowing warm orange as the brightest thing in the frame, plain dark blue-grey gradient background, no logos, no text",
@@ -75,7 +94,8 @@
       "headline": "NOT REALLY *SMOKE*",
       "motion": "drift_right",
       "sfx": "pop",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-10-candle-smoke/s5.jpg"
     },
     {
       "visual": "2D animation: a blown-out candle with a white wax-gas trail rising from the hot wick; a match at the top lights the trail and the flame runs down it to the wick and relights the candle, TRAIL LIT counter 0 to 100 percent, label LIKE A FUSE",
@@ -87,7 +107,10 @@
       "sfx": "whoosh",
       "overlays": [],
       "anim": "anims/candle-smoke.html",
-      "anim_params": {"mode": "jump", "label": "LIKE A FUSE"}
+      "anim_params": {
+        "mode": "jump",
+        "label": "LIKE A FUSE"
+      }
     },
     {
       "visual": "3D render of a white candle burning again, a fresh bright flame on its wick, the last faint wisp of white smoke drifting above it, the flame glowing warm orange as the brightest thing in the frame, candle large in frame, plain dark blue-grey gradient background, no logos, no text",
@@ -97,7 +120,12 @@
       "headline": "THE SMOKE *IS* FUEL",
       "motion": "pull",
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-10-candle-smoke/s7.jpg",
+      "focus": {
+        "x": 0.5,
+        "y": 0.42
+      }
     }
   ],
   "youtube": {

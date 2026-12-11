@@ -1,0 +1,21 @@
+{
+  "id": "curious-2026-12-11-plug-pin-en",
+  "channel": "curious-en",
+  "date": "2026-12-11",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "seen-but-missed",
+  "episode": null,
+  "hook_text": "ONE PIN IS *LONGER*?",
+  "hook_style": "question-first",
+  "release": "job-curious-2026-12-11-plug-pin-en",
+  "duration": 40.77,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-12-09-format-v2"
+  ],
+  "trend_audio": false,
+  "picture_style": "3d-render",
+  "voice": "clone"
+}

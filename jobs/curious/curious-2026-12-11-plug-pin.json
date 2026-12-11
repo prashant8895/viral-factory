@@ -5,7 +5,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-11",
   "slot": "23:30",
   "bucket": "seen-but-missed",
@@ -35,11 +35,12 @@
       "beat": "hook",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.45
+        "x": 0.39,
+        "y": 0.32
       },
       "sfx": "boom",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-11-plug-pin/s1.jpg"
     },
     {
       "visual": "close-up 3D cutaway render of a three-pin electric plug with the back cover see-through, three coloured wires inside going to the three pins, the wire and pin of the longest pin glowing bright warm orange as the brightest thing in the frame, the other two wires dim, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
@@ -49,11 +50,12 @@
       "headline": "THE *EARTH* PIN",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.45
+        "x": 0.55,
+        "y": 0.3
       },
       "sfx": "tick",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-11-plug-pin/s2.jpg"
     },
     {
       "visual": "2D animation: side view, a plug slides into a socket; the long EARTH pin touches its contact first (CONTACTS 0 to 1), then the power pins (CONTACTS 3), label FIRST IN, LAST OUT",
@@ -78,11 +80,12 @@
       "headline": "A *LOOSE* WIRE",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.5
+        "x": 0.58,
+        "y": 0.63
       },
       "sfx": "riser",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-11-plug-pin/s4.jpg"
     },
     {
       "visual": "3D render of a shiny metal pop-up toaster on a kitchen counter, a hand reaching towards its side with the fingertip just above the metal, the whole metal case glowing warm orange as a warning, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
@@ -92,7 +95,8 @@
       "headline": "THE CASE IS *LIVE*",
       "motion": "drift_right",
       "sfx": "thud",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-11-plug-pin/s5.jpg"
     },
     {
       "visual": "2D animation: the toaster's case turns live, then the current runs down the earth wire to the wall and the fuse on the cable blows, label FUSE BLOWS",
@@ -118,10 +122,11 @@
       "motion": "zoom",
       "focus": {
         "x": 0.5,
-        "y": 0.55
+        "y": 0.62
       },
       "sfx": "ding",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-11-plug-pin/s7.jpg"
     },
     {
       "visual": "2D animation: the plug slides in again, earth 1ST, power 2ND, label EARTH FIRST",

@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Three-pin plug, side view. Dark navy, one object, one orange number.
+// params.mode:
+//  "insert": the plug slides into the socket; the long EARTH pin touches its contact first, the
+//            shorter POWER pins a moment later. Counter "CONTACTS" 0 -> 1 -> 3.
+//  "fault":  a loose live wire touches a toaster's metal case; the case lights up, then the current
+//            runs down the earth wire to the wall instead, and the fuse on the cable blows.
+// params.label pops at the end. Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',STEEL='#c9d3e0',SIL='#9fb0c6',DARK='#2a3956',RED='#ff5a4e',GRN='#7ee081';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+
+// ---------- insert ----------
+const SF=720, EY=700, PY=900, CX=790;     // socket face x, earth pin y, power pin y, contact start x
+const EL=270, PL=200;                     // pin lengths: earth longer
+function socket(eOn,pOn){
+  x.fillStyle=DARK;x.fillRect(SF,560,300,480);                     // wall box
+  x.fillStyle='#3b4d6e';x.fillRect(SF-14,540,28,520);               // socket face plate
+  // contacts (springy clips)
+  x.lineWidth=16;x.lineCap='round';
+  x.strokeStyle=eOn?YEL:SIL;x.beginPath();x.moveTo(CX,EY-26);x.lineTo(1000,EY-26);x.moveTo(CX,EY+26);x.lineTo(1000,EY+26);x.stroke();
+  x.strokeStyle=pOn?YEL:SIL;x.beginPath();x.moveTo(CX,PY-26);x.lineTo(1000,PY-26);x.moveTo(CX,PY+26);x.lineTo(1000,PY+26);x.stroke();
+}
+function plug(F){
+  // F = x of the plug's front face
+  x.fillStyle=STEEL;x.beginPath();x.roundRect(F-300,600,300,400,40);x.fill();
+  x.fillStyle=SIL;x.fillRect(F-560,770,270,60);                     // cable
+  x.lineCap='butt';x.lineWidth=34;
+  x.strokeStyle=ORA;x.beginPath();x.moveTo(F,EY);x.lineTo(F+EL,EY);x.stroke();
+  x.strokeStyle=WHITE;x.beginPath();x.moveTo(F,PY);x.lineTo(F+PL,PY);x.stroke();
+}
+function drawInsert(t,p,P){
+  const F1=CX-EL+4, F=p<0.5?330+(F1-330)*ease(prog(p,0.06,0.34)):F1+(SF-F1)*ease(prog(p,0.5,0.68));
+  x.save();x.translate(540,800);x.scale(1.15,1.15);x.translate(-560,-800);
+  const eOn=F+EL>=CX, pOn=F+PL>=CX;
+  plug(F);socket(eOn,pOn);
+  if(F<SF-40){txt('EARTH',F+EL/2,EY-70,44,ORA);txt('POWER',F+PL/2,PY+70,44,WHITE)}
+  if(eOn){const s=back(clamp((F+EL-CX)/40));pop(s,CX+40,EY-120,'1ST',70,YEL)}
+  if(pOn){const s=back(clamp((F+PL-CX)/40));pop(s,CX+40,PY+125,'2ND',70,YEL)}
+  x.restore();
+  txt('CONTACTS',540,1150,48,WHITE);pop(1,540,1250,String(pOn?3:eOn?1:0),120,ORA);
+  if(p>0.76)pop(back(prog(p,0.76,0.86)),540,470,(P.label||'EARTH FIRST'),96,YEL);
+}
+
+// ---------- fault ----------
+const TL=150,TR=560,TT=560,TB=960;        // toaster case
+const FX=740, WX=930;                     // fuse x, wall x
+function drawFault(t,p,P){
+  const live=prog(p,0.08,0.2), flow=prog(p,0.3,0.68), blown=p>0.68;
+  const caseCol=blown?SIL:(live>0?(Math.sin(t*18)>0?RED:ORA):SIL);
+  // toaster case
+  x.lineWidth=26;x.strokeStyle=caseCol;x.fillStyle=DARK;
+  x.beginPath();x.roundRect(TL,TT,TR-TL,TB-TT,50);x.fill();x.stroke();
+  // slots
+  x.fillStyle=NAVY;x.fillRect(240,600,80,40);x.fillRect(390,600,80,40);
+  // loose live wire inside touching the case wall
+  x.strokeStyle=RED;x.lineWidth=12;x.lineCap='round';
+  x.beginPath();x.moveTo(480,900);x.quadraticCurveTo(360,820,TL+20+ (1-live)*120,760);x.stroke();
+  if(live>0&&!blown){for(let i=0;i<6;i++){const a=i*1.05+t*6;x.fillStyle=YEL;x.beginPath();x.arc(TL+20+Math.cos(a)*30,760+Math.sin(a)*30,7,0,7);x.fill()}}
+  // earth wire: from the case down and along to the wall
+  const path=[[TR,TB-60],[FX-60,TB-60],[FX-60,1080],[WX,1080],[WX,700]];
+  x.strokeStyle=blown?SIL:GRN;x.lineWidth=14;x.setLineDash([26,16]);x.beginPath();x.moveTo(...path[0]);for(const q of path.slice(1))x.lineTo(...q);x.stroke();x.setLineDash([]);
+  // power cable with the fuse
+  x.strokeStyle=SIL;x.lineWidth=18;x.beginPath();x.moveTo(TR,TT+120);x.lineTo(WX,TT+120);x.stroke();
+  x.fillStyle=blown?DARK:WHITE;x.beginPath();x.roundRect(FX-70,TT+80,140,80,20);x.fill();
+  txt('FUSE',FX,TT+40,44,WHITE);
+  if(blown){const s=back(prog(p,0.68,0.76));for(let i=0;i<10;i++){const a=i*0.63;x.fillStyle=YEL;x.beginPath();x.arc(FX+Math.cos(a)*90*s,TT+120+Math.sin(a)*90*s,9,0,7);x.fill()}}
+  // wall
+  x.fillStyle='#3b4d6e';x.fillRect(WX,520,40,620);
+  // current dots running down the earth wire
+  if(flow>0&&!blown){
+    const segs=[];let tot=0;for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);segs.push(d);tot+=d}
+    for(let k=0;k<7;k++){let s=((flow*2.2+k/7)%1)*tot;let i=0;while(i<segs.length-1&&s>segs[i]){s-=segs[i];i++}
+      const a=path[i],b=path[i+1],f=clamp(s/segs[i]);x.fillStyle=YEL;x.beginPath();x.arc(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,15,0,7);x.fill()}
+  }
+  if(live>0&&p<0.3)pop(back(prog(p,0.1,0.2)),355,470,'LIVE CASE',80,RED);
+  if(flow>0&&!blown)pop(back(prog(p,0.3,0.4)),540,1200,'DOWN THE EARTH',72,GRN);
+  if(blown)pop(back(prog(p,0.76,0.86)),540,1200,(P.label||'FUSE BLOWS'),96,YEL);
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'insert'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  if(P.mode==='fault')drawFault(t,p,P);else drawInsert(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

@@ -1,0 +1,157 @@
+{
+  "id": "curious-2026-12-11-plug-pin",
+  "channel": "curious",
+  "format": "v2",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-11",
+  "slot": "23:30",
+  "bucket": "seen-but-missed",
+  "hook_style": "question-first",
+  "picture_style": "3d-render",
+  "seed": 12112,
+  "tests": [
+    "2026-12-09-format-v2"
+  ],
+  "hook_text": "ONE PIN IS *LONGER*?",
+  "keywords": [
+    "why is the earth pin longer",
+    "three pin plug",
+    "earth pin"
+  ],
+  "sources": [
+    "https://www.electricaltechnology.org/2019/05/why-earth-pin-is-thicker-and-longer.html",
+    "https://drax.com/?p=11219",
+    "https://plugsocketmuseum.nl/Safety.html",
+    "https://www.sciencing.com/pin-plug-work-4571446/"
+  ],
+  "scenes": [
+    {
+      "visual": "extreme close-up 3D render of a white three-pin electric plug held between a thumb and fingertips, pins pointing towards the camera at a slight angle, one pin clearly longer than the other two and glowing bright warm orange as the brightest thing in the frame, the other two pins plain brushed metal, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "Why is one pin on your plug *longer* than the rest?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "close-up 3D cutaway render of a three-pin electric plug with the back cover see-through, three coloured wires inside going to the three pins, the wire and pin of the longest pin glowing bright warm orange as the brightest thing in the frame, the other two wires dim, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "Because that long one doesn't carry your power. It's the *earth* pin, a safety wire.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "THE *EARTH* PIN",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "sfx": "tick",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: side view, a plug slides into a socket; the long EARTH pin touches its contact first (CONTACTS 0 to 1), then the power pins (CONTACTS 3), label FIRST IN, LAST OUT",
+      "narration": "Push the plug in, and it touches *first*. Pull it out, and it lets go last.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "IT TOUCHES *FIRST*",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/plug-pin.html",
+      "anim_params": {
+        "mode": "insert",
+        "label": "FIRST IN, LAST OUT"
+      }
+    },
+    {
+      "visual": "3D cutaway render of a shiny metal pop-up toaster seen from the side, the outer case partly see-through, inside one loose wire has come free and its bare end touches the inside of the metal case, that touching point glowing bright warm orange with a tiny spark, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "Why does that matter? Say a loose wire inside your toaster touches the metal case.",
+      "delivery": "build",
+      "beat": "explain",
+      "headline": "A *LOOSE* WIRE",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "3D render of a shiny metal pop-up toaster on a kitchen counter, a hand reaching towards its side with the fingertip just above the metal, the whole metal case glowing warm orange as a warning, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "Without earth, that whole case is now live. Touch it, and *you're* the path to the ground.",
+      "delivery": "serious",
+      "beat": "rehook",
+      "headline": "THE CASE IS *LIVE*",
+      "motion": "drift_right",
+      "sfx": "thud",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the toaster's case turns live, then the current runs down the earth wire to the wall and the fuse on the cable blows, label FUSE BLOWS",
+      "narration": "With earth, the current takes that wire instead, like an emergency exit, and the fuse *blows*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "THE *EMERGENCY* EXIT",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": [],
+      "anim": "anims/plug-pin.html",
+      "anim_params": {
+        "mode": "fault",
+        "label": "FUSE BLOWS"
+      }
+    },
+    {
+      "visual": "extreme close-up 3D render of the face of a white wall socket with three rectangular slots, the top slot open, the two lower slots closed by small plastic shutters just behind the openings, the long pin of a plug coming into the top slot and the shutters glowing bright warm orange as they start to slide aside, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "And on lots of sockets, the holes are shut. That long pin *pushes* the shutters open.",
+      "delivery": "light",
+      "beat": "explain",
+      "headline": "IT OPENS THE *SHUTTERS*",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "sfx": "ding",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the plug slides in again, earth 1ST, power 2ND, label EARTH FIRST",
+      "narration": "So it's longer on purpose. <short pause> Your safety wire's always connected *before* the power.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "headline": "SAFETY *BEFORE* POWER",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": [],
+      "anim": "anims/plug-pin.html",
+      "anim_params": {
+        "mode": "insert",
+        "label": "EARTH FIRST"
+      }
+    }
+  ],
+  "youtube": {
+    "title": "Why is the earth pin on your plug longer? #shorts",
+    "description": "Why is the earth pin longer than the other two on a three pin plug? Because it's a safety wire, not a power wire. Being longer, it touches its contact first when you plug in and lets go last when you pull out, so your appliance is earthed before the power arrives. If a loose live wire ever touches a metal case, like a toaster's, the current runs down the earth wire instead of through you, and the fuse blows. On many sockets, the longer earth pin also pushes open the shutters covering the other two holes.\n\nNext video: why your laptop charger cable has a lump near the end.\n\nSources: Electrical Technology; Drax; Museum of Plugs and Sockets; Sciencing\nAI visuals\n#shorts #howitworks #didyouknow"
+  },
+  "instagram": {
+    "caption": "Why is the earth pin on your plug longer? 🔌\nOn a three pin plug the earth pin is a safety wire: it's longer so it connects first and disconnects last, and on many sockets it pushes the shutters open for the other two.\nSend this to the friend who never wondered why one pin sticks out.\nNext video: why your laptop charger cable has a lump near the end.\n\nSources: Electrical Technology, Drax, Museum of Plugs and Sockets, Sciencing\nAI visuals\n#ohthatswhy #electricity #plugsocket #howitworks #everydayscience"
+  },
+  "facebook": {
+    "description": "Why is the earth pin on your plug longer?\nOn a three pin plug the earth pin is a safety wire. It's longer so it connects first and lets go last, so your appliance is earthed before the power arrives. If a live wire touches a metal case, the current goes down the earth wire instead of through you, and the fuse blows. Send this to the friend who never wondered why one pin sticks out.\nNext video: why your laptop charger cable has a lump near the end.\nSources: Electrical Technology, Drax, Museum of Plugs and Sockets, Sciencing. AI visuals."
+  },
+  "next": {
+    "topic": "why your laptop charger cable has a lump near the end",
+    "title": "Why your charger cable has a lump",
+    "pitch": "curious-2026-12-11#1"
+  }
+}

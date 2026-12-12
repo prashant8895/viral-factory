@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Laptop charger cable with its ferrite lump. Dark navy, one object.
+// params.mode:
+//  "noise":  steady power dots flow along the cable; fast fizzy noise wiggles ride on it, then the
+//            wire starts beaming rings out like an antenna.
+//  "trap":   the cable runs through a cut-open ferrite ring; noise wiggles go in, shrink to nothing and
+//            the ring glows warm (heat); the steady power dots pass straight through.
+//  "payoff": the whole cable: noisy and beaming on one side of the lump, calm on the other.
+// params.label pops at the end. Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',SIL='#9fb0c6',DARK='#2a3956',RED='#ff5a4e',CYAN='#6fd3ff';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+const CY=860;                                   // cable height
+function cable(x0,x1){x.strokeStyle=SIL;x.lineWidth=40;x.lineCap='round';x.beginPath();x.moveTo(x0,CY);x.lineTo(x1,CY);x.stroke()}
+function brick(){x.fillStyle=DARK;x.beginPath();x.roundRect(-40,CY-150,190,300,30);x.fill();x.strokeStyle='#3b4d6e';x.lineWidth=8;x.stroke()}
+function powerDots(t,x0,x1){x.fillStyle=ORA;for(let k=0;k<9;k++){const px=x0+(((t*0.18+k/9)%1))*(x1-x0);x.beginPath();x.arc(px,CY,11,0,7);x.fill()}}
+// noise wiggle: fast squiggle riding the wire, amplitude a(px)
+function noise(t,x0,x1,amp){x.strokeStyle=CYAN;x.lineWidth=7;x.beginPath();
+  for(let px=x0;px<=x1;px+=6){const a=amp(px);const y=CY+a*(Math.sin(px*0.11-t*22)*0.7+Math.sin(px*0.29+t*31)*0.3);px===x0?x.moveTo(px,y):x.lineTo(px,y)}x.stroke()}
+function rings(t,x0,x1,str){if(str<=0)return;x.strokeStyle=CYAN;for(let i=0;i<4;i++){const r=((t*0.9+i/4)%1);x.globalAlpha=str*(1-r)*0.8;x.lineWidth=6;
+  const cx=(x0+x1)/2,rw=(x1-x0)/2+40+r*120,rh=60+r*300;x.beginPath();x.ellipse(cx,CY,rw,rh,0,0,7);x.stroke()}x.globalAlpha=1}
+function bead(cx,glow){const w=240,h=210;
+  x.fillStyle=glow>0?`rgb(${60+glow*195},${60+glow*99},${70-glow*40})`:'#4a5878';
+  x.beginPath();x.roundRect(cx-w/2,CY-h/2,w,h,40);x.fill();
+  x.fillStyle='#2a3448';x.beginPath();x.roundRect(cx-w/2+22,CY-h/2+22,w-44,h-44,26);x.fill();   // cut-open ring
+  if(glow>0){x.globalAlpha=glow*0.35;x.fillStyle=ORA;x.beginPath();x.arc(cx,CY,220,0,7);x.fill();x.globalAlpha=1}}
+
+function drawNoise(t,p,P){
+  brick();cable(150,1000);powerDots(t,150,1000);
+  const n=prog(p,0.12,0.3);noise(t,150,1000,()=>34*n);
+  if(n>0&&p<0.5)pop(back(prog(p,0.14,0.24)),540,1150,'NOISE',90,CYAN);
+  const r=prog(p,0.45,0.6);rings(t,150,1000,r);
+  if(r>0)pop(back(prog(p,0.5,0.6)),540,1150,'A TINY ANTENNA',80,CYAN);
+  txt('POWER',300,CY-200,48,ORA);
+  if(p>0.76)pop(back(prog(p,0.76,0.86)),540,480,(P.label||'IT LEAKS OUT'),90,YEL);
+}
+function drawTrap(t,p,P){
+  const BX=540, s=1.0;
+  cable(40,1040);
+  const g=prog(p,0.25,0.7);
+  powerDots(t,40,1040);
+  noise(t,40,BX-100,()=>36);
+  noise(t,BX-100,BX+100,px=>36*(1-(px-(BX-100))/200));       // dies inside the ring
+  bead(BX,g*0.9+Math.sin(t*5)*0.05*g);
+  txt('NOISE',230,CY-150,56,CYAN);txt('POWER',830,CY-150,56,ORA);
+  if(g>0.2)pop(back(prog(p,0.35,0.45)),BX,CY+200,'HEAT',80,ORA);
+  if(p>0.76)pop(back(prog(p,0.76,0.86)),540,480,(P.label||'NOISE BECOMES HEAT'),84,YEL);
+}
+function drawPayoff(t,p,P){
+  const BX=330;
+  brick();cable(150,1040);powerDots(t,150,1040);
+  const fix=prog(p,0.2,0.45);
+  noise(t,150,BX,()=>34);
+  noise(t,BX,1040,()=>34*(1-fix));
+  rings(t,BX,1040,(1-fix)*0.9);
+  bead(BX,fix*0.7);
+  if(fix>0.5){txt('QUIET',700,CY+170,64,WHITE)}
+  if(p>0.6)pop(back(prog(p,0.6,0.72)),540,480,(P.label||'A NOISE TRAP'),100,YEL);
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'noise'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  if(P.mode==='trap')drawTrap(t,p,P);else if(P.mode==='payoff')drawPayoff(t,p,P);else drawNoise(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

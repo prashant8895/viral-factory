@@ -1,0 +1,156 @@
+{
+  "id": "curious-2026-12-12-charger-lump",
+  "channel": "curious",
+  "format": "v2",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-12",
+  "slot": "23:30",
+  "bucket": "seen-but-missed",
+  "hook_style": "question-first",
+  "picture_style": "3d-render",
+  "seed": 12122,
+  "tests": [
+    "2026-12-09-format-v2"
+  ],
+  "hook_text": "WHAT'S THIS *LUMP*?",
+  "keywords": [
+    "laptop charger cable",
+    "ferrite bead",
+    "ferrite core"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Ferrite_bead",
+    "https://www.slashgear.com/1850508/cables-black-cylinder-use-explained-what-for",
+    "https://www.electricaltechnology.org/2014/11/ferrite-bead-tiny-cylinder-power-cords-cable.html"
+  ],
+  "scenes": [
+    {
+      "visual": "extreme close-up 3D render of a black laptop charger cable held between a thumb and fingertips, a small rounded cylinder lump moulded onto the cable a short way from the round plug end, the lump glowing bright warm orange as the brightest thing in the frame, the cable and plug plain matte black, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "What's that little lump doing on your laptop charger *cable*?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "close-up 3D cutaway render of a cylinder lump on a black laptop charger cable, the black plastic shell cut open lengthwise to show a thick grey ceramic ring inside wrapped around the cable, the ceramic ring glowing bright warm orange as the brightest thing in the frame, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "It's not a spare battery. Inside, there's a ring of *magnetic* ceramic, called a ferrite.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "A *MAGNETIC* RING",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sfx": "tick",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: charger brick and cable, steady orange power dots flow along it, fast blue noise wiggles ride on the wire, then rings beam out from it, labels NOISE, A TINY ANTENNA, IT LEAKS OUT",
+      "narration": "Here's the problem. Your laptop and charger leak fast, fizzy electrical *noise* into that wire.",
+      "delivery": "build",
+      "beat": "explain",
+      "headline": "ELECTRICAL *NOISE*",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/ferrite.html",
+      "anim_params": {
+        "mode": "noise",
+        "label": "IT LEAKS OUT"
+      }
+    },
+    {
+      "visual": "3D render of a long black laptop charger cable curving across the frame on a desk, faint glowing warm orange rings radiating outward from the cable like radio waves from an antenna, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "And a long wire is basically an *antenna*. It can beam that noise out, like a tiny radio station.",
+      "delivery": "serious",
+      "beat": "rehook",
+      "headline": "IT'S AN *ANTENNA*",
+      "motion": "drift_right",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "3D render of a small old-fashioned portable radio on a desk next to an open laptop with its charger cable, the radio's speaker grille glowing bright warm orange with jagged static lines coming out of it, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "That's what can make a radio nearby *crackle* with static.",
+      "delivery": "light",
+      "beat": "explain",
+      "headline": "RADIO *STATIC*",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.4,
+        "y": 0.5
+      },
+      "sfx": "thud",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the cable runs through a cut-open ferrite ring; blue noise wiggles enter and die out inside, the ring glows warm, orange power dots pass straight through, labels NOISE, POWER, HEAT, NOISE BECOMES HEAT",
+      "narration": "So the ferrite grabs that fast noise and turns it into a tiny bit of *heat*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "NOISE INTO *HEAT*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": [],
+      "anim": "anims/ferrite.html",
+      "anim_params": {
+        "mode": "trap",
+        "label": "NOISE BECOMES HEAT"
+      }
+    },
+    {
+      "visual": "3D cutaway render of the ferrite lump on a black charger cable, a smooth steady stream of glowing warm orange light flowing straight through the ceramic ring along the wire, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "Your steady charging power, though, slips right through. Like a *sieve*: the water passes, the grit gets caught.",
+      "delivery": "warm",
+      "beat": "explain",
+      "headline": "LIKE A *SIEVE*",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sfx": "ding",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the whole cable buzzing and beaming rings, then the ferrite lump glows and the long side goes quiet, label A NOISE TRAP",
+      "narration": "So that lump's a noise trap. <short pause> It stops your cable from acting like an *antenna*.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "headline": "A NOISE *TRAP*",
+      "motion": "push",
+      "sfx": "sparkle",
+      "overlays": [],
+      "anim": "anims/ferrite.html",
+      "anim_params": {
+        "mode": "payoff",
+        "label": "A NOISE TRAP"
+      }
+    }
+  ],
+  "youtube": {
+    "title": "What's the lump on your laptop charger cable? #shorts",
+    "description": "What is the lump on a laptop charger cable? It's a ferrite bead (also called a ferrite core or ferrite choke): a ring of magnetic ceramic around the wire. Electronics leak fast, high-frequency electrical noise into their cables, and a long cable can act like an antenna, beaming that noise out and disturbing things nearby, like a radio. The ferrite soaks up the fast noise and turns it into a tiny bit of heat, while the steady charging power passes straight through.\n\nNext video: why your car's side mirror says objects are closer than they appear.\n\nSources: Wikipedia (Ferrite bead); SlashGear; Electrical Technology\nAI visuals\n#shorts #howitworks #didyouknow"
+  },
+  "instagram": {
+    "caption": "What's the lump on your laptop charger cable? 🔌\nIt's a ferrite bead: a ferrite core around the wire that turns fast electrical noise into a tiny bit of heat, so your cable doesn't act like an antenna. The charging power passes straight through.\nSend this to the friend who thought that lump was a tiny battery.\nNext video: why your car's side mirror says objects are closer than they appear.\n\nSources: Wikipedia, SlashGear, Electrical Technology\nAI visuals\n#ohthatswhy #ferritebead #laptopcharger #howitworks #everydayscience"
+  },
+  "facebook": {
+    "description": "What's the lump on your laptop charger cable?\nIt's a ferrite bead, a ring of magnetic ceramic around the wire. Electronics leak fast electrical noise into their cables, and a long cable can beam it out like an antenna, enough to make a nearby radio crackle. The ferrite turns that noise into a tiny bit of heat, while the charging power passes straight through. Send this to the friend who thought that lump was a tiny battery.\nNext video: why your car's side mirror says objects are closer than they appear.\nSources: Wikipedia, SlashGear, Electrical Technology. AI visuals."
+  },
+  "next": {
+    "topic": "why your car's side mirror says objects are closer than they appear",
+    "title": "Why your side mirror lies to you",
+    "pitch": "curious-2026-12-12#1"
+  }
+}

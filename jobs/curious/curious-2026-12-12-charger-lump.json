@@ -5,7 +5,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-12",
   "slot": "23:30",
   "bucket": "seen-but-missed",
@@ -34,11 +34,12 @@
       "beat": "hook",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.45
+        "x": 0.59,
+        "y": 0.55
       },
       "sfx": "boom",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-12-charger-lump/s1.jpg"
     },
     {
       "visual": "close-up 3D cutaway render of a cylinder lump on a black laptop charger cable, the black plastic shell cut open lengthwise to show a thick grey ceramic ring inside wrapped around the cable, the ceramic ring glowing bright warm orange as the brightest thing in the frame, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
@@ -49,10 +50,11 @@
       "motion": "zoom",
       "focus": {
         "x": 0.5,
-        "y": 0.5
+        "y": 0.56
       },
       "sfx": "tick",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-12-charger-lump/s2.jpg"
     },
     {
       "visual": "2D animation: charger brick and cable, steady orange power dots flow along it, fast blue noise wiggles ride on the wire, then rings beam out from it, labels NOISE, A TINY ANTENNA, IT LEAKS OUT",
@@ -77,7 +79,8 @@
       "headline": "IT'S AN *ANTENNA*",
       "motion": "drift_right",
       "sfx": "riser",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-12-charger-lump/s4.jpg"
     },
     {
       "visual": "3D render of a small old-fashioned portable radio on a desk next to an open laptop with its charger cable, the radio's speaker grille glowing bright warm orange with jagged static lines coming out of it, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
@@ -87,11 +90,12 @@
       "headline": "RADIO *STATIC*",
       "motion": "zoom",
       "focus": {
-        "x": 0.4,
-        "y": 0.5
+        "x": 0.33,
+        "y": 0.64
       },
       "sfx": "thud",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-12-charger-lump/s5.jpg"
     },
     {
       "visual": "2D animation: the cable runs through a cut-open ferrite ring; blue noise wiggles enter and die out inside, the ring glows warm, orange power dots pass straight through, labels NOISE, POWER, HEAT, NOISE BECOMES HEAT",
@@ -117,10 +121,11 @@
       "motion": "zoom",
       "focus": {
         "x": 0.5,
-        "y": 0.5
+        "y": 0.45
       },
       "sfx": "ding",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-12-charger-lump/s7.jpg"
     },
     {
       "visual": "2D animation: the whole cable buzzing and beaming rings, then the ferrite lump glows and the long side goes quiet, label A NOISE TRAP",

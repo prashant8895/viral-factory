@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-13T19:25+05:30",
+  "updated": "2026-12-13T19:44+05:30",
   "videos": 38,
-  "total_views": 57933.0,
+  "total_views": 57905.0,
   "platform_views": {
-    "youtube": 21971.0,
+    "youtube": 21940.0,
     "instagram": 15156.0,
-    "facebook": 20806.0
+    "facebook": 20809.0
   },
   "median_watch_pct": 18.299999999999997,
   "median_shares_per_1k": 0.0,
   "median_ig_watch_s": 11.05,
   "median_yt_watch_s": 23.0,
   "rules": [
-    "bucket: 'seen-but-missed' beats 'how it works' (1,587 vs 1,064 median views, 1,923 vs 1,376 average, 15 vs 18 videos). Lean towards 'seen-but-missed'.",
-    "picture_style: '3d-render' beats 'illustration-bold' (1,440 vs 922 median views, 1,279 vs 902 average, 4 vs 4 videos). Lean towards '3d-render'.",
-    "voice: 'clone' leads on median views (1,290 vs 974) but not on average (1,540 vs 1,455): it lifts the weak videos, not the hits. No change yet.",
+    "bucket: 'seen-but-missed' beats 'how it works' (1,587 vs 1,064 median views, 1,922 vs 1,376 average, 15 vs 18 videos). Lean towards 'seen-but-missed'.",
+    "picture_style: '3d-render' beats 'illustration-bold' (1,426 vs 922 median views, 1,272 vs 902 average, 4 vs 4 videos). Lean towards '3d-render'.",
+    "voice: 'clone' leads on median views (1,290 vs 974) but not on average (1,539 vs 1,455): it lifts the weak videos, not the hits. No change yet.",
     "length_band: '50-70s' beats '70s+' (1,375 vs 1,064 median views, 1,756 vs 1,158 average, 19 vs 8 videos). Lean towards '50-70s'.",
     "People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.",
     "Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.",
@@ -50,7 +50,7 @@
         "trusted": true,
         "median_v24": 1349.0,
         "median_views": 1587.0,
-        "mean_views": 1923,
+        "mean_views": 1922,
         "median_ig_watch_s": 12.9,
         "median_watch_pct": 21.3,
         "median_shares_per_1k": 0.0
@@ -128,10 +128,10 @@
         "n": 4,
         "trusted": true,
         "median_v24": 1242.5,
-        "median_views": 1439.5,
-        "mean_views": 1279,
+        "median_views": 1425.5,
+        "mean_views": 1272,
         "median_ig_watch_s": 14.85,
-        "median_watch_pct": 28.625,
+        "median_watch_pct": 28.65,
         "median_shares_per_1k": 0.0
       },
       {
@@ -174,10 +174,10 @@
         "n": 4,
         "trusted": true,
         "median_v24": 1242.5,
-        "median_views": 1439.5,
-        "mean_views": 1279,
+        "median_views": 1425.5,
+        "mean_views": 1272,
         "median_ig_watch_s": 14.85,
-        "median_watch_pct": 28.625,
+        "median_watch_pct": 28.65,
         "median_shares_per_1k": 0.0
       },
       {
@@ -221,7 +221,7 @@
         "trusted": true,
         "median_v24": 1146.0,
         "median_views": 1290.0,
-        "mean_views": 1540,
+        "mean_views": 1539,
         "median_ig_watch_s": 11.2,
         "median_watch_pct": 17.6,
         "median_shares_per_1k": 0.0
@@ -255,10 +255,10 @@
         "n": 9,
         "trusted": true,
         "median_v24": 914.0,
-        "median_views": 1274.0,
-        "mean_views": 1451,
+        "median_views": 1242.0,
+        "mean_views": 1448,
         "median_ig_watch_s": 11.7,
-        "median_watch_pct": 28.1,
+        "median_watch_pct": 28.15,
         "median_shares_per_1k": 0.0
       },
       {
@@ -288,7 +288,7 @@
   "by_platform": {
     "youtube": {
       "videos": 38,
-      "total_views": 21971.0,
+      "total_views": 21940.0,
       "median_views": 446.0,
       "median_watch_s": 23.0,
       "median_watch_pct": 39.2,
@@ -339,7 +339,7 @@
             "trusted": true,
             "median_v24": 372.0,
             "median_views": 590.0,
-            "mean_views": 646,
+            "mean_views": 644,
             "median_ig_watch_s": 20.0,
             "median_watch_pct": 40.4,
             "median_shares_per_1k": 0.0
@@ -385,7 +385,7 @@
             "trusted": true,
             "median_v24": 453.0,
             "median_views": 650.0,
-            "mean_views": 623,
+            "mean_views": 621,
             "median_ig_watch_s": 18.0,
             "median_watch_pct": 44.0,
             "median_shares_per_1k": 0.0
@@ -442,7 +442,7 @@
             "trusted": true,
             "median_v24": 333.0,
             "median_views": 436.0,
-            "mean_views": 587,
+            "mean_views": 586,
             "median_ig_watch_s": 23.0,
             "median_watch_pct": 39.2,
             "median_shares_per_1k": 0.0
@@ -484,9 +484,9 @@
           {
             "signal": "likes_per_1k",
             "label": "likes per 1k views",
-            "rho": 0.12,
+            "rho": 0.13,
             "n": 37,
-            "strength": 0.12
+            "strength": 0.13
           },
           {
             "signal": "yt_ret_10",
@@ -994,7 +994,7 @@
     },
     "facebook": {
       "videos": 38,
-      "total_views": 20806.0,
+      "total_views": 20809.0,
       "median_views": 226.0,
       "median_watch_s": 5.3,
       "median_watch_pct": 9.1,
@@ -1052,7 +1052,7 @@
             "trusted": true,
             "median_v24": 225.0,
             "median_views": 228.0,
-            "mean_views": 633,
+            "mean_views": 634,
             "median_ig_watch_s": 6.2,
             "median_watch_pct": 14.4,
             "median_shares_per_1k": 0.0
@@ -2884,13 +2884,13 @@
       "hook_style": "question-first",
       "duration": 40.77,
       "late_min": -2,
-      "views": 1274.0,
+      "views": 1242.0,
       "v24": 914.0,
-      "v72": 1274.0,
+      "v72": 1242.0,
       "watch_pct": 29.150000000000002,
       "skip_pct": 32.0,
       "follows": 0,
-      "likes_per_1k": 22.0,
+      "likes_per_1k": 22.5,
       "shares_per_1k": 0.0,
       "ig_watch_s": 16.2,
       "yt_watch_s": null,
@@ -2909,10 +2909,10 @@
       "hook_style": "question-first",
       "duration": 40.66,
       "late_min": -2,
-      "views": 1605.0,
-      "v24": 1605.0,
+      "views": 1609.0,
+      "v24": 1609.0,
       "v72": null,
-      "watch_pct": 28.1,
+      "watch_pct": 28.15,
       "skip_pct": 32.3,
       "follows": 0,
       "likes_per_1k": 8.1,
@@ -2924,7 +2924,7 @@
       ],
       "youtube_watch_pct": null,
       "instagram_watch_pct": 36.9,
-      "facebook_watch_pct": 19.3
+      "facebook_watch_pct": 19.4
     }
   ]
 }

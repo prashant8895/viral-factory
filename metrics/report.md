@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 13 Dec 2026, 19:25 IST. English page, 38 videos, 57,933 views in total (YouTube 21,971, Instagram 15,156, Facebook 20,806). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
+Updated 13 Dec 2026, 19:44 IST. English page, 38 videos, 57,905 views in total (YouTube 21,940, Instagram 15,156, Facebook 20,809). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,9 +10,9 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 38 | 21,971 | 446 | 315 / 437 | 23 s | 39% |
+| YouTube | 38 | 21,940 | 446 | 315 / 437 | 23 s | 39% |
 | Instagram | 38 | 15,156 | 144 | 132 / 358 | 11 s | 18% |
-| Facebook | 38 | 20,806 | 226 | 211 / 216 | 5.3 s | 9.1% |
+| Facebook | 38 | 20,809 | 226 | 211 / 216 | 5.3 s | 9.1% |
 
 ### YouTube
 
@@ -24,7 +24,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 #### Why it works on YouTube
 
-- What moves with views here (rank correlation, + = more of it, more views): engaged views % +0.56; % of views from the Shorts feed +0.42; seconds watched +0.26; % of the video watched +0.18; likes per 1k views +0.12
+- What moves with views here (rank correlation, + = more of it, more views): engaged views % +0.56; % of views from the Shorts feed +0.42; seconds watched +0.26; % of the video watched +0.18; likes per 1k views +0.13
 - Hit: HOW DO SHOP TAGS WORK? (1,312). Why: likes per 1k views 21.5 vs 15.5 typical; comments per 1k 4.5 vs 1.5 typical; % of views from search 8.6 vs 3.05 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?'); about a car part or a household object people own
 - Hit: WHY THIS MESH? (1,289). Why: % of the video watched 54.2 vs 39.2 typical; likes per 1k views 30 vs 15.5 typical; % still watching at the end 12 vs 8.3 typical. Content: line 1 is a direct Why/How/What question; title is a plain searchable question ('Why do airplane windows have holes?'); about a car part or a household object people own; under 50 s
 - Hit: PLANE WINDOW HOLE? (1,249). Why: likes per 1k views 21 vs 15.5 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
@@ -91,9 +91,9 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 ## What to do next
 
-- bucket: 'seen-but-missed' beats 'how it works' (1,587 vs 1,064 median views, 1,923 vs 1,376 average, 15 vs 18 videos). Lean towards 'seen-but-missed'.
-- picture_style: '3d-render' beats 'illustration-bold' (1,440 vs 922 median views, 1,279 vs 902 average, 4 vs 4 videos). Lean towards '3d-render'.
-- voice: 'clone' leads on median views (1,290 vs 974) but not on average (1,540 vs 1,455): it lifts the weak videos, not the hits. No change yet.
+- bucket: 'seen-but-missed' beats 'how it works' (1,587 vs 1,064 median views, 1,922 vs 1,376 average, 15 vs 18 videos). Lean towards 'seen-but-missed'.
+- picture_style: '3d-render' beats 'illustration-bold' (1,426 vs 922 median views, 1,272 vs 902 average, 4 vs 4 videos). Lean towards '3d-render'.
+- voice: 'clone' leads on median views (1,290 vs 974) but not on average (1,539 vs 1,455): it lifts the weak videos, not the hits. No change yet.
 - length_band: '50-70s' beats '70s+' (1,375 vs 1,064 median views, 1,756 vs 1,158 average, 19 vs 8 videos). Lean towards '50-70s'.
 - People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.
 - Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.
@@ -126,8 +126,8 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-12 | WHAT'S THIS LUMP? | seen-but-missed | question-first | 41s | -2m | 1,605 | – | 1,605 | – / 37% / 19% | 15 s / – | 32% | 0 | 0 | 13 | 1,253 | 339 |
-| 2026-12-11 | ONE PIN IS LONGER? | seen-but-missed | question-first | 41s | -2m | 914 | 1,274 | 1,274 | – / 40% / 19% | 16 s / – | 32% | 0 | 0 | 817 | 154 | 303 |
+| 2026-12-12 | WHAT'S THIS LUMP? | seen-but-missed | question-first | 41s | -2m | 1,609 | – | 1,609 | – / 37% / 19% | 15 s / – | 32% | 0 | 0 | 14 | 1,253 | 342 |
+| 2026-12-11 | ONE PIN IS LONGER? | seen-but-missed | question-first | 41s | -2m | 914 | 1,242 | 1,242 | – / 40% / 19% | 16 s / – | 32% | 0 | 0 | 785 | 154 | 303 |
 | 2026-12-10 | SMOKE RELIGHTS A CANDLE? | how it works | question-first | 37s | -2m | 599 | 627 | 627 | 109% / 22% / 14% | 8.3 s / 41 s | 47% | 0 | 0 | 315 | 118 | 194 |
 | 2026-12-09 | THE CAN LID GOES IN? | how it works | question-first | 35s | -2m | 1,571 | 1,612 | 1,611 | 49% / 42% / 8.4% | 15 s / 17 s | 34% | 0 | 0 | 59 | 1,319 | 233 |
 | 2026-12-08 | ONE DEAD BULB, REST STILL ON? | how it works | curiosity | 65s | -2m | 583 | 611 | 612 | 36% / 23% / 3.6% | 15 s / 23 s | 29% | 0 | 0 | 372 | 122 | 118 |
@@ -195,7 +195,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| seen-but-missed | 15 | 1,349 | 1,587 | 1,923 | 21% | 13 s | 0 |
+| seen-but-missed | 15 | 1,349 | 1,587 | 1,922 | 21% | 13 s | 0 |
 | myth busted (too few) | 1 | 1,322 | 1,375 | 1,375 | 12% | 8.3 s | 0 |
 | how it works | 18 | 755 | 1,064 | 1,376 | 15% | 11 s | 0 |
 | why does it happen (too few) | 2 | 753 | 930 | 930 | 13% | 4.1 s | 0 |
@@ -207,7 +207,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
 | none (too few) | 1 | 2,206 | 3,427 | 3,427 | 42% | 18 s | 2.6 |
-| question-first | 4 | 1,242 | 1,440 | 1,279 | 29% | 15 s | 0 |
+| question-first | 4 | 1,242 | 1,426 | 1,272 | 29% | 15 s | 0 |
 | curiosity | 27 | 1,146 | 1,290 | 1,579 | 17% | 11 s | 0 |
 | question | 4 | 1,078 | 1,284 | 1,336 | 23% | 9.5 s | 0 |
 | myth (too few) | 2 | 450 | 708 | 708 | 17% | 7 s | 0 |
@@ -216,7 +216,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| 3d-render | 4 | 1,242 | 1,440 | 1,279 | 29% | 15 s | 0 |
+| 3d-render | 4 | 1,242 | 1,426 | 1,272 | 29% | 15 s | 0 |
 | illustration | 23 | 1,263 | 1,375 | 1,697 | 18% | 11 s | 0 |
 | photo | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 | illustration-bold | 4 | 653 | 922 | 902 | 11% | 8.8 s | 0 |
@@ -225,7 +225,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| clone | 31 | 1,146 | 1,290 | 1,540 | 18% | 11 s | 0 |
+| clone | 31 | 1,146 | 1,290 | 1,539 | 18% | 11 s | 0 |
 | kokoro | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 
 ## By length band
@@ -233,6 +233,6 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
 | 50-70s | 19 | 1,263 | 1,375 | 1,756 | 18% | 11 s | 0 |
-| 40-50s | 9 | 914 | 1,274 | 1,451 | 28% | 12 s | 0 |
+| 40-50s | 9 | 914 | 1,242 | 1,448 | 28% | 12 s | 0 |
 | <40s (too few) | 2 | 1,085 | 1,119 | 1,119 | 32% | 12 s | 0 |
 | 70s+ | 8 | 671 | 1,064 | 1,158 | 13% | 11 s | 0 |

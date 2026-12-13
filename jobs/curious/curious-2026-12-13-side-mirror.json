@@ -5,7 +5,7 @@
   "languages": [
     "en"
   ],
-  "publish": false,
+  "publish": true,
   "date": "2026-12-13",
   "slot": "23:30",
   "bucket": "seen-but-missed",
@@ -34,11 +34,12 @@
       "beat": "hook",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.5
+        "x": 0.48,
+        "y": 0.47
       },
       "sfx": "boom",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-13-side-mirror/s1.jpg"
     },
     {
       "visual": "3D cutaway render of a car side-view mirror sliced in half from the side, showing the mirror glass is curved outward like the back of a spoon, the curved glass edge glowing bright warm orange, a shiny spoon lying beside it for comparison, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
@@ -48,11 +49,12 @@
       "headline": "IT *BULGES*",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.5
+        "x": 0.6,
+        "y": 0.56
       },
       "sfx": "tick",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-13-side-mirror/s2.jpg"
     },
     {
       "visual": "2D animation: top-down road, your car and its side mirror, the view cone behind starts thin (flat mirror) and fans wide (bulging mirror), cars inside light up, CARS IN VIEW counts 1 to 3, label WAY MORE ROAD",
@@ -77,11 +79,12 @@
       "headline": "THE *BLIND SPOT*",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.5
+        "x": 0.72,
+        "y": 0.47
       },
       "sfx": "pop",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-13-side-mirror/s4.jpg"
     },
     {
       "visual": "close-up 3D render of a curved car side-view mirror reflecting a wide stretch of road, the cars in the reflection tiny and squeezed, the tiny reflected car glowing bright warm orange, mirror housing plain matte dark grey, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
@@ -91,11 +94,12 @@
       "headline": "EVERYTHING *SHRINKS*",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
-        "y": 0.5
+        "x": 0.48,
+        "y": 0.55
       },
       "sfx": "riser",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-13-side-mirror/s5.jpg"
     },
     {
       "visual": "2D animation: the car in the mirror shrinks; on the road below the real car stays close while where it LOOKS to be slides further back, label SMALL = FAR",
@@ -120,11 +124,12 @@
       "headline": "*CLOSER* THAN IT LOOKS",
       "motion": "zoom",
       "focus": {
-        "x": 0.5,
+        "x": 0.82,
         "y": 0.5
       },
       "sfx": "sparkle",
-      "overlays": []
+      "overlays": [],
+      "image": "jobs/curious/pics/curious-2026-12-13-side-mirror/s7.jpg"
     }
   ],
   "youtube": {

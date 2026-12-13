@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#16233a}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Car side mirror: flat vs bulging. Dark navy, one idea per mode.
+// params.mode:
+//  "fan":    top-down view. Your car, its side mirror, the view cone behind. The cone starts thin
+//            (flat mirror) and fans wide (bulging mirror); cars that fall inside light up and the
+//            CARS IN VIEW number counts 1 -> 3.
+//  "shrink": the mirror's reflection of the car behind shrinks; on the road below the real car stays
+//            put while where it LOOKS to be slides further back.
+// params.label pops at the end. Keeps the top fifth (0-384) and the caption band (1344-1632) empty.
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920;
+const NAVY='#16233a',YEL='#ffd23f',ORA='#ff9f1c',WHITE='#f4f1e8',SIL='#9fb0c6',DARK='#2a3956',CYAN='#6fd3ff',ROAD='#1f2d47';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>{t=clamp(t);return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+const back=t=>{t=clamp(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+function txt(s,px,py,size,col){x.font=`700 ${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.14;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(s,px,py);x.fillStyle=col;x.fillText(s,px,py)}
+function pop(s,px,py,str,size,col){if(s<=0)return;x.save();x.translate(px,py);x.scale(s,s);txt(str,0,0,size,col);x.restore()}
+// top-down car, centre cx,cy, pointing up
+function topCar(cx,cy,col,sc=1){x.save();x.translate(cx,cy);x.scale(sc,sc);
+  x.fillStyle=col;x.beginPath();x.roundRect(-75,-135,150,270,46);x.fill();
+  x.fillStyle='rgba(10,18,32,.75)';x.beginPath();x.roundRect(-58,-80,116,58,16);x.fill();
+  x.beginPath();x.roundRect(-58,60,116,40,14);x.fill();x.restore()}
+// side-view car, front facing left
+function sideCar(cx,cy,col,sc=1,alpha=1){x.save();x.globalAlpha=alpha;x.translate(cx,cy);x.scale(sc,sc);
+  x.fillStyle=col;x.beginPath();x.roundRect(-150,-50,300,80,24);x.fill();
+  x.beginPath();x.roundRect(-85,-105,170,70,30);x.fill();
+  x.fillStyle='rgba(10,18,32,.7)';x.beginPath();x.roundRect(-68,-92,62,44,10);x.fill();x.beginPath();x.roundRect(6,-92,62,44,10);x.fill();
+  x.fillStyle='#0d1524';x.beginPath();x.arc(-90,32,34,0,7);x.arc(90,32,34,0,7);x.fill();x.restore()}
+
+function drawFan(t,p,P){
+  // road lanes
+  x.fillStyle=ROAD;x.fillRect(200,384,740,960);
+  x.strokeStyle='rgba(244,241,232,.5)';x.lineWidth=10;x.setLineDash([60,50]);
+  x.beginPath();x.moveTo(540,384);x.lineTo(540,1344);x.stroke();x.setLineDash([]);
+  const MX=525,MY=670;                         // right side mirror
+  const f=ease(prog(p,0.25,0.6));
+  const cen=(12+10*f)*Math.PI/180, half=(7+15*f)*Math.PI/180;
+  // cone (down = +y), clipped above caption band
+  x.save();x.beginPath();x.rect(0,384,W,960);x.clip();
+  const L=1100;x.fillStyle='rgba(111,211,255,.18)';x.strokeStyle=CYAN;x.lineWidth=6;
+  x.beginPath();x.moveTo(MX,MY);x.lineTo(MX+L*Math.sin(cen-half),MY+L*Math.cos(cen-half));
+  x.lineTo(MX+L*Math.sin(cen+half),MY+L*Math.cos(cen+half));x.closePath();x.fill();x.stroke();x.restore();
+  topCar(420,670,SIL);
+  x.fillStyle=ORA;x.beginPath();x.ellipse(MX+12,MY-20,18,30,0,0,7);x.fill();
+  const cars=[[650,1200],[660,880],[860,1250]];
+  let n=0;
+  for(const [cx,cy] of cars){const a=Math.atan2(cx-MX,cy-MY);const inside=Math.abs(a-cen)<=half;if(inside)n++;
+    topCar(cx,cy,inside?ORA:'#3b4d6e',0.8)}
+  txt('CARS IN VIEW: '+n,540,1810,84,n>1?YEL:WHITE);
+  txt(f<0.5?'FLAT MIRROR':'BULGING MIRROR',540,1700,60,CYAN);
+  if(p>0.78)pop(back(prog(p,0.78,0.88)),540,450,(P.label||'WAY MORE ROAD'),88,YEL);
+}
+function drawShrink(t,p,P){
+  const s=ease(prog(p,0.15,0.55));
+  // the mirror
+  x.fillStyle=DARK;x.beginPath();x.ellipse(540,780,330,220,0,0,7);x.fill();
+  x.strokeStyle=SIL;x.lineWidth=18;x.stroke();
+  x.save();x.beginPath();x.ellipse(540,780,312,202,0,0,7);x.clip();
+  x.fillStyle='#24375a';x.fillRect(200,560,700,450);
+  sideCar(540,820,ORA,1.1-0.65*s);x.restore();
+  // the road: real vs looks
+  x.fillStyle=ROAD;x.fillRect(60,1080,960,150);
+    const realX=330, lookX=330+480*s;
+  sideCar(lookX,1150,CYAN,0.45,0.35+0.4*s);
+  sideCar(realX,1150,ORA,0.45);
+  txt('REAL',realX,1290,52,ORA);
+  if(s>0.15)txt('LOOKS',lookX,1290,52,CYAN);
+  
+  if(p>0.74)pop(back(prog(p,0.74,0.84)),540,450,(P.label||'SMALL = FAR'),96,YEL);
+}
+
+window.draw=function(t,dur,P){
+  P=Object.assign({mode:'fan'},P||{});
+  const p=t/Math.max(dur,0.1);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+  x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+  if(P.mode==='shrink')drawShrink(t,p,P);else drawFan(t,p,P);
+};
+window.draw(0,6,{});
+</script></body></html>

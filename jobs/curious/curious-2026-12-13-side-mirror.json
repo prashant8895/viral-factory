@@ -1,0 +1,145 @@
+{
+  "id": "curious-2026-12-13-side-mirror",
+  "channel": "curious",
+  "format": "v2",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-13",
+  "slot": "23:30",
+  "bucket": "seen-but-missed",
+  "hook_style": "question-first",
+  "picture_style": "3d-render",
+  "seed": 12132,
+  "tests": [
+    "2026-12-09-format-v2"
+  ],
+  "hook_text": "YOUR MIRROR *LIES*?",
+  "keywords": [
+    "side mirror",
+    "objects in mirror are closer than they appear",
+    "convex mirror"
+  ],
+  "sources": [
+    "https://science.howstuffworks.com/innovation/science-questions/why-objects-in-mirror-closer-than-they-appear2.htm",
+    "https://www.scienceabc.com/pure-sciences/why-objects-in-the-mirror-are-closer-than-they-appear",
+    "https://www.mentalfloss.com/transportation/cars-trucks/reason-why-objects-cars-side-view-mirror-are-closer-they-appear"
+  ],
+  "scenes": [
+    {
+      "visual": "close-up 3D render of a car's side-view mirror on the passenger door, seen from slightly behind, the mirror glass glowing bright warm orange as the brightest thing in the frame, a small car visible far away in the reflection, the door and mirror housing plain matte dark grey, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "Why is your car's side mirror built to *lie* to you?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sfx": "boom",
+      "overlays": []
+    },
+    {
+      "visual": "3D cutaway render of a car side-view mirror sliced in half from the side, showing the mirror glass is curved outward like the back of a spoon, the curved glass edge glowing bright warm orange, a shiny spoon lying beside it for comparison, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "Because it isn't flat. It bulges outwards, like the back of a *spoon*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "IT *BULGES*",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sfx": "tick",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: top-down road, your car and its side mirror, the view cone behind starts thin (flat mirror) and fans wide (bulging mirror), cars inside light up, CARS IN VIEW counts 1 to 3, label WAY MORE ROAD",
+      "narration": "A flat mirror shows a thin slice of road. A bulging one fans out and shows way *more*.",
+      "delivery": "build",
+      "beat": "explain",
+      "headline": "WAY *MORE* ROAD",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/side-mirror.html",
+      "anim_params": {
+        "mode": "fan",
+        "label": "WAY MORE ROAD"
+      }
+    },
+    {
+      "visual": "3D render seen from above and behind of a car driving on a road with a second car right beside it, just behind its side mirror, the second car glowing bright warm orange as the brightest thing in the frame, plain dark blue-grey road and background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "So it catches the car hiding in your *blind spot*, right beside you.",
+      "delivery": "light",
+      "beat": "explain",
+      "headline": "THE *BLIND SPOT*",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sfx": "pop",
+      "overlays": []
+    },
+    {
+      "visual": "close-up 3D render of a curved car side-view mirror reflecting a wide stretch of road, the cars in the reflection tiny and squeezed, the tiny reflected car glowing bright warm orange, mirror housing plain matte dark grey, plain dark blue-grey gradient background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "But there's a catch. To squeeze all that road in, everything in it gets *smaller*.",
+      "delivery": "serious",
+      "beat": "rehook",
+      "headline": "EVERYTHING *SHRINKS*",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the car in the mirror shrinks; on the road below the real car stays close while where it LOOKS to be slides further back, label SMALL = FAR",
+      "narration": "And your brain reads small as far away. So that car looks further back than it really *is*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "SMALL = *FAR*",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/side-mirror.html",
+      "anim_params": {
+        "mode": "shrink",
+        "label": "SMALL = FAR"
+      }
+    },
+    {
+      "visual": "3D render from the driver's seat looking at the passenger-side mirror, a car in the reflection appearing small, while through the side window the same car is visibly right up close behind, that real car glowing bright warm orange, plain dark blue-grey background, stylised clean 3D look, no logos, no brand names, no text",
+      "narration": "Your mirror swaps true distance for a wider view. <short pause> That's why it warns you: objects are *closer* than they appear.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "headline": "*CLOSER* THAN IT LOOKS",
+      "motion": "zoom",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sfx": "sparkle",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Why is your car's side mirror built to lie? #shorts",
+    "description": "Why does your car's side mirror say \"objects in mirror are closer than they appear\"? Because it's a convex mirror: it bulges outwards like the back of a spoon, so it fits a much wider view of the road into a small mirror and shrinks your car's blind spot. The catch is that everything in it looks smaller, and your brain reads smaller as farther away. So a car in that mirror is closer than it looks.\n\nNext video: why there's a tiny speed bump hidden inside your tyre.\n\nSources: HowStuffWorks; ScienceABC; Mental Floss\nAI visuals\n#shorts #howitworks #didyouknow"
+  },
+  "instagram": {
+    "caption": "Why is your car's side mirror built to lie to you? 🚗\nIt's a convex mirror: the bulge squeezes in way more road and shrinks your blind spot, but everything looks smaller, and your brain reads small as far. That's why it says objects in mirror are closer than they appear.\nSend this to the friend who changes lanes a little too close.\nNext video: why there's a tiny speed bump hidden inside your tyre.\n\nSources: HowStuffWorks, ScienceABC, Mental Floss\nAI visuals\n#ohthatswhy #sidemirror #drivingtips #howitworks #everydayscience"
+  },
+  "facebook": {
+    "description": "Why is your car's side mirror built to lie to you?\nIt's a convex mirror: it bulges outwards like the back of a spoon, so it shows much more of the road and shrinks your blind spot. The catch is that everything in it looks smaller, and your brain reads small as far away. That's why it says objects in mirror are closer than they appear. Send this to the friend who changes lanes a little too close.\nNext video: why there's a tiny speed bump hidden inside your tyre.\nSources: HowStuffWorks, ScienceABC, Mental Floss. AI visuals."
+  },
+  "next": {
+    "topic": "why there's a tiny speed bump (tread wear bar) hidden inside your tyre",
+    "title": "The countdown hidden in your tyre",
+    "pitch": "curious-2026-12-13#1"
+  }
+}

@@ -1,32 +1,6 @@
 [
   {
-    "checked": "2026-12-13T06:41+05:30",
-    "channel": "curious-en",
-    "id": "curious-2026-11-13-fuel-arrow-en",
-    "bucket": "seen-but-missed",
-    "hook": "WHY'S THIS *ARROW* HERE?",
-    "hook_style": "curiosity",
-    "slot": "19:00",
-    "platform": "youtube",
-    "hours_live": 715.6,
-    "views": 249,
-    "likes": 5,
-    "comments": 3,
-    "privacy": "public",
-    "yt_avg_view_pct": 43.1,
-    "yt_avg_view_sec": 25,
-    "shares": 0,
-    "subs_gained": 0,
-    "yt_src_shorts_pct": 94.4,
-    "yt_src_search_pct": 2.4,
-    "yt_src_other_pct": 3.2,
-    "yt_ret_10": 81.6,
-    "yt_ret_50": 36.0,
-    "yt_ret_end": 13.6,
-    "yt_engaged_views": 125
-  },
-  {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-13-fuel-arrow-en",
     "bucket": "seen-but-missed",
@@ -34,7 +8,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 715.5,
+    "hours_live": 720.0,
     "likes": 0,
     "comments": 0,
     "views": 133,
@@ -48,7 +22,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-13-fuel-arrow-en",
     "bucket": "seen-but-missed",
@@ -56,7 +30,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 715.5,
+    "hours_live": 720.0,
     "blue_reels_play_count": 404,
     "post_video_avg_time_watched": 4390,
     "shares": 0,
@@ -69,7 +43,7 @@
     "views": 404
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-14-wrinkly-fingers-en",
     "bucket": "myth busted",
@@ -77,7 +51,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "youtube",
-    "hours_live": 683.7,
+    "hours_live": 688.2,
     "views": 1025,
     "likes": 9,
     "comments": 6,
@@ -95,7 +69,7 @@
     "yt_engaged_views": 629
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-14-wrinkly-fingers-en",
     "bucket": "myth busted",
@@ -103,7 +77,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 683.7,
+    "hours_live": 688.2,
     "likes": 2,
     "comments": 0,
     "views": 114,
@@ -117,7 +91,7 @@
     "total_interactions": 3
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-14-wrinkly-fingers-en",
     "bucket": "myth busted",
@@ -125,7 +99,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 683.6,
+    "hours_live": 688.1,
     "blue_reels_play_count": 236,
     "post_video_avg_time_watched": 3833,
     "shares": 0,
@@ -138,7 +112,7 @@
     "views": 236
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-15-shop-tag-en",
     "bucket": "how it works",
@@ -146,13 +120,13 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 659.7,
+    "hours_live": 664.2,
     "likes": 0,
     "comments": 0,
     "error": "instagram ig_reels_avg_watch_time: Unsupported get request. Object with ID '18144591316612679' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please r"
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-15-shop-tag-v2-en",
     "bucket": "how it works",
@@ -160,7 +134,7 @@
     "hook_style": "curiosity",
     "slot": "20:16",
     "platform": "youtube",
-    "hours_live": 658.4,
+    "hours_live": 662.9,
     "views": 1347,
     "likes": 29,
     "comments": 6,
@@ -178,7 +152,7 @@
     "yt_engaged_views": 774
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-15-shop-tag-v2-en",
     "bucket": "how it works",
@@ -186,7 +160,7 @@
     "hook_style": "curiosity",
     "slot": "20:16",
     "platform": "instagram",
-    "hours_live": 658.4,
+    "hours_live": 662.9,
     "likes": 3,
     "comments": 0,
     "views": 238,
@@ -200,7 +174,7 @@
     "total_interactions": 3
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-15-shop-tag-v2-en",
     "bucket": "how it works",
@@ -208,7 +182,7 @@
     "hook_style": "curiosity",
     "slot": "20:16",
     "platform": "facebook",
-    "hours_live": 658.4,
+    "hours_live": 662.9,
     "blue_reels_play_count": 227,
     "post_video_avg_time_watched": 3180,
     "shares": 0,
@@ -221,7 +195,7 @@
     "views": 227
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-16-tap-to-pay-en",
     "bucket": "how it works",
@@ -229,7 +203,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "youtube",
-    "hours_live": 635.7,
+    "hours_live": 640.2,
     "views": 357,
     "likes": 6,
     "comments": 6,
@@ -247,7 +221,7 @@
     "yt_engaged_views": 216
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-16-tap-to-pay-en",
     "bucket": "how it works",
@@ -255,7 +229,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 635.7,
+    "hours_live": 640.2,
     "likes": 2,
     "comments": 0,
     "views": 120,
@@ -269,7 +243,7 @@
     "total_interactions": 8
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-16-tap-to-pay-en",
     "bucket": "how it works",
@@ -277,7 +251,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 635.7,
+    "hours_live": 640.2,
     "blue_reels_play_count": 132,
     "post_video_avg_time_watched": 5031,
     "shares": 0,
@@ -290,7 +264,7 @@
     "views": 132
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-17-two-flush-buttons-en",
     "bucket": "how it works",
@@ -298,7 +272,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "youtube",
-    "hours_live": 611.7,
+    "hours_live": 616.2,
     "views": 1204,
     "likes": 19,
     "comments": 5,
@@ -316,7 +290,7 @@
     "yt_engaged_views": 716
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-17-two-flush-buttons-en",
     "bucket": "how it works",
@@ -324,7 +298,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 611.7,
+    "hours_live": 616.2,
     "likes": 0,
     "comments": 0,
     "views": 171,
@@ -338,7 +312,7 @@
     "total_interactions": 2
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-17-two-flush-buttons-en",
     "bucket": "how it works",
@@ -346,7 +320,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 611.7,
+    "hours_live": 616.2,
     "blue_reels_play_count": 977,
     "post_video_avg_time_watched": 8254,
     "shares": 0,
@@ -359,7 +333,7 @@
     "views": 977
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-18-petrol-nozzle-en",
     "bucket": "how it works",
@@ -367,7 +341,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "youtube",
-    "hours_live": 587.7,
+    "hours_live": 592.2,
     "views": 515,
     "likes": 16,
     "comments": 2,
@@ -385,7 +359,7 @@
     "yt_engaged_views": 332
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-18-petrol-nozzle-en",
     "bucket": "how it works",
@@ -393,7 +367,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 587.7,
+    "hours_live": 592.2,
     "likes": 0,
     "comments": 0,
     "views": 158,
@@ -407,7 +381,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-18-petrol-nozzle-en",
     "bucket": "how it works",
@@ -415,7 +389,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 587.7,
+    "hours_live": 592.2,
     "blue_reels_play_count": 211,
     "post_video_avg_time_watched": 1941,
     "shares": 0,
@@ -428,7 +402,7 @@
     "views": 211
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-19-cooker-whistle-en",
     "bucket": "how it works",
@@ -436,7 +410,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "youtube",
-    "hours_live": 563.7,
+    "hours_live": 568.2,
     "views": 180,
     "likes": 5,
     "comments": 3,
@@ -454,7 +428,7 @@
     "yt_engaged_views": 51
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-19-cooker-whistle-en",
     "bucket": "how it works",
@@ -462,7 +436,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 563.7,
+    "hours_live": 568.2,
     "likes": 0,
     "comments": 0,
     "views": 108,
@@ -476,7 +450,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-19-cooker-whistle-en",
     "bucket": "how it works",
@@ -484,7 +458,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 563.7,
+    "hours_live": 568.2,
     "blue_reels_play_count": 3,
     "post_video_avg_time_watched": 1345,
     "shares": 0,
@@ -494,7 +468,7 @@
     "views": 3
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-20-key-lock-en",
     "bucket": "how it works",
@@ -502,7 +476,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "youtube",
-    "hours_live": 539.8,
+    "hours_live": 544.3,
     "views": 357,
     "likes": 3,
     "comments": 3,
@@ -520,7 +494,7 @@
     "yt_engaged_views": 147
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-20-key-lock-en",
     "bucket": "how it works",
@@ -528,7 +502,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 539.7,
+    "hours_live": 544.2,
     "likes": 0,
     "comments": 0,
     "views": 45,
@@ -542,7 +516,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-20-key-lock-en",
     "bucket": "how it works",
@@ -550,7 +524,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 539.7,
+    "hours_live": 544.2,
     "blue_reels_play_count": 1072,
     "post_video_avg_time_watched": 7656,
     "shares": 0,
@@ -563,7 +537,7 @@
     "views": 1072
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-21-iron-click-en",
     "bucket": "how it works",
@@ -571,8 +545,8 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "youtube",
-    "hours_live": 515.7,
-    "views": 905,
+    "hours_live": 520.2,
+    "views": 906,
     "likes": 7,
     "comments": 3,
     "privacy": "public",
@@ -589,7 +563,7 @@
     "yt_engaged_views": 585
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-21-iron-click-en",
     "bucket": "how it works",
@@ -597,7 +571,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 515.7,
+    "hours_live": 520.2,
     "likes": 0,
     "comments": 0,
     "views": 129,
@@ -611,7 +585,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-21-iron-click-en",
     "bucket": "how it works",
@@ -619,7 +593,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 515.7,
+    "hours_live": 520.2,
     "blue_reels_play_count": 210,
     "post_video_avg_time_watched": 3297,
     "shares": 0,
@@ -632,7 +606,7 @@
     "views": 210
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-22-lift-door-en",
     "bucket": "how it works",
@@ -640,7 +614,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "youtube",
-    "hours_live": 491.7,
+    "hours_live": 496.2,
     "views": 253,
     "likes": 2,
     "comments": 2,
@@ -658,7 +632,7 @@
     "yt_engaged_views": 48
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-22-lift-door-en",
     "bucket": "how it works",
@@ -666,7 +640,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "instagram",
-    "hours_live": 491.7,
+    "hours_live": 496.2,
     "likes": 2,
     "comments": 0,
     "views": 170,
@@ -680,7 +654,7 @@
     "total_interactions": 2
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-22-lift-door-en",
     "bucket": "how it works",
@@ -688,7 +662,7 @@
     "hook_style": "curiosity",
     "slot": "19:00",
     "platform": "facebook",
-    "hours_live": 491.7,
+    "hours_live": 496.2,
     "blue_reels_play_count": 177,
     "post_video_avg_time_watched": 5358,
     "shares": 0,
@@ -701,7 +675,7 @@
     "views": 177
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-23-fog-lights-en",
     "bucket": "how it works",
@@ -709,7 +683,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 463.2,
+    "hours_live": 467.7,
     "views": 43,
     "likes": 0,
     "comments": 2,
@@ -727,7 +701,7 @@
     "yt_engaged_views": 20
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-23-fog-lights-en",
     "bucket": "how it works",
@@ -735,7 +709,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 463.2,
+    "hours_live": 467.7,
     "likes": 2,
     "comments": 0,
     "views": 169,
@@ -749,7 +723,7 @@
     "total_interactions": 2
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-23-fog-lights-en",
     "bucket": "how it works",
@@ -757,7 +731,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 463.2,
+    "hours_live": 467.7,
     "blue_reels_play_count": 5155,
     "post_video_avg_time_watched": 12004,
     "shares": 0,
@@ -770,7 +744,7 @@
     "views": 5155
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-24-mirror-tab-en",
     "bucket": "seen-but-missed",
@@ -778,7 +752,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 439.2,
+    "hours_live": 443.7,
     "views": 590,
     "likes": 1,
     "comments": 0,
@@ -796,7 +770,7 @@
     "yt_engaged_views": 327
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-24-mirror-tab-en",
     "bucket": "seen-but-missed",
@@ -804,7 +778,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 439.2,
+    "hours_live": 443.7,
     "likes": 1,
     "comments": 0,
     "views": 120,
@@ -818,7 +792,7 @@
     "total_interactions": 1
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-24-mirror-tab-en",
     "bucket": "seen-but-missed",
@@ -826,7 +800,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 439.2,
+    "hours_live": 443.7,
     "blue_reels_play_count": 296,
     "post_video_avg_time_watched": 5348,
     "shares": 0,
@@ -839,7 +813,7 @@
     "views": 296
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-25-toothpaste-square-en",
     "bucket": "seen-but-missed",
@@ -847,7 +821,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 415.2,
+    "hours_live": 419.7,
     "views": 933,
     "likes": 5,
     "comments": 4,
@@ -865,7 +839,7 @@
     "yt_engaged_views": 547
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-25-toothpaste-square-en",
     "bucket": "seen-but-missed",
@@ -873,7 +847,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 415.2,
+    "hours_live": 419.7,
     "likes": 1,
     "comments": 0,
     "views": 119,
@@ -887,7 +861,7 @@
     "total_interactions": 1
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-25-toothpaste-square-en",
     "bucket": "seen-but-missed",
@@ -895,7 +869,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 415.2,
+    "hours_live": 419.7,
     "blue_reels_play_count": 6143,
     "post_video_avg_time_watched": 12531,
     "shares": 0,
@@ -908,7 +882,7 @@
     "views": 6143
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-26-qr-squares-en",
     "bucket": "how it works",
@@ -916,7 +890,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 391.2,
+    "hours_live": 395.7,
     "views": 104,
     "likes": 1,
     "comments": 3,
@@ -934,7 +908,7 @@
     "yt_engaged_views": 49
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-26-qr-squares-en",
     "bucket": "how it works",
@@ -942,7 +916,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 391.2,
+    "hours_live": 395.7,
     "likes": 1,
     "comments": 0,
     "views": 112,
@@ -956,7 +930,7 @@
     "total_interactions": 1
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-26-qr-squares-en",
     "bucket": "how it works",
@@ -964,7 +938,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 391.2,
+    "hours_live": 395.7,
     "blue_reels_play_count": 214,
     "post_video_avg_time_watched": 3000,
     "shares": 0,
@@ -977,7 +951,7 @@
     "views": 214
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-27-receipt-black-en",
     "bucket": "how it works",
@@ -985,7 +959,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 367.2,
+    "hours_live": 371.7,
     "views": 1007,
     "likes": 7,
     "comments": 0,
@@ -1003,7 +977,7 @@
     "yt_engaged_views": 547
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-27-receipt-black-en",
     "bucket": "how it works",
@@ -1011,7 +985,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 367.2,
+    "hours_live": 371.7,
     "likes": 4,
     "comments": 0,
     "views": 1126,
@@ -1025,7 +999,7 @@
     "total_interactions": 5
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-27-receipt-black-en",
     "bucket": "how it works",
@@ -1033,7 +1007,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 367.2,
+    "hours_live": 371.7,
     "blue_reels_play_count": 258,
     "post_video_avg_time_watched": 6469,
     "shares": 0,
@@ -1046,7 +1020,7 @@
     "views": 258
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-28-bottle-feet-en",
     "bucket": "seen-but-missed",
@@ -1054,7 +1028,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 343.2,
+    "hours_live": 347.7,
     "views": 738,
     "likes": 13,
     "comments": 0,
@@ -1072,7 +1046,7 @@
     "yt_engaged_views": 265
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-28-bottle-feet-en",
     "bucket": "seen-but-missed",
@@ -1080,7 +1054,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 343.2,
+    "hours_live": 347.7,
     "likes": 0,
     "comments": 0,
     "views": 132,
@@ -1094,7 +1068,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-28-bottle-feet-en",
     "bucket": "seen-but-missed",
@@ -1102,7 +1076,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 343.2,
+    "hours_live": 347.7,
     "blue_reels_play_count": 212,
     "post_video_avg_time_watched": 4119,
     "shares": 0,
@@ -1115,7 +1089,7 @@
     "views": 212
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-30-bridge-teeth-en",
     "bucket": "seen-but-missed",
@@ -1123,7 +1097,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 295.2,
+    "hours_live": 299.7,
     "views": 230,
     "likes": 1,
     "comments": 0,
@@ -1141,7 +1115,7 @@
     "yt_engaged_views": 138
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-30-bridge-teeth-en",
     "bucket": "seen-but-missed",
@@ -1149,7 +1123,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 295.2,
+    "hours_live": 299.7,
     "likes": 10,
     "comments": 0,
     "views": 952,
@@ -1163,7 +1137,7 @@
     "total_interactions": 11
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-11-30-bridge-teeth-en",
     "bucket": "seen-but-missed",
@@ -1171,7 +1145,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 295.2,
+    "hours_live": 299.7,
     "blue_reels_play_count": 215,
     "post_video_avg_time_watched": 1873,
     "shares": 0,
@@ -1184,7 +1158,7 @@
     "views": 215
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-01-ac-fog-en",
     "bucket": "how it works",
@@ -1192,7 +1166,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 271.4,
+    "hours_live": 275.9,
     "views": 837,
     "likes": 13,
     "comments": 0,
@@ -1201,16 +1175,14 @@
     "yt_avg_view_sec": 17,
     "shares": 0,
     "subs_gained": 1,
-    "yt_src_shorts_pct": 92.5,
-    "yt_src_search_pct": 5.3,
-    "yt_src_other_pct": 2.2,
+    "yt_why_error": "traffic source: HTTP 500: {\n  \"error\": {\n    \"code\": 500,\n    \"message\": \"Internal error encountered.\",\n    \"errors\": [\n      {\n        \"message\": \"In",
     "yt_ret_10": 104.7,
     "yt_ret_50": 27.6,
     "yt_ret_end": 9.2,
     "yt_engaged_views": 359
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-01-ac-fog-en",
     "bucket": "how it works",
@@ -1218,7 +1190,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 271.4,
+    "hours_live": 275.9,
     "likes": 0,
     "comments": 0,
     "views": 121,
@@ -1232,7 +1204,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-01-ac-fog-en",
     "bucket": "how it works",
@@ -1240,7 +1212,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 271.4,
+    "hours_live": 275.9,
     "blue_reels_play_count": 332,
     "post_video_avg_time_watched": 4889,
     "shares": 0,
@@ -1253,7 +1225,7 @@
     "views": 332
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-02-foil-shiny-en",
     "bucket": "seen-but-missed",
@@ -1261,7 +1233,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 247.2,
+    "hours_live": 251.7,
     "views": 137,
     "likes": 2,
     "comments": 0,
@@ -1279,7 +1251,7 @@
     "yt_engaged_views": 27
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-02-foil-shiny-en",
     "bucket": "seen-but-missed",
@@ -1287,7 +1259,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 247.2,
+    "hours_live": 251.7,
     "likes": 11,
     "comments": 0,
     "views": 1213,
@@ -1301,7 +1273,7 @@
     "total_interactions": 11
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-02-foil-shiny-en",
     "bucket": "seen-but-missed",
@@ -1309,7 +1281,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 247.2,
+    "hours_live": 251.7,
     "blue_reels_play_count": 237,
     "post_video_avg_time_watched": 10472,
     "shares": 0,
@@ -1322,7 +1294,7 @@
     "views": 237
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-03-tape-hook-en",
     "bucket": "how it works",
@@ -1330,7 +1302,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 223.2,
+    "hours_live": 227.7,
     "views": 1221,
     "likes": 22,
     "comments": 2,
@@ -1348,7 +1320,7 @@
     "yt_engaged_views": 598
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-03-tape-hook-en",
     "bucket": "how it works",
@@ -1356,7 +1328,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 223.2,
+    "hours_live": 227.7,
     "likes": 4,
     "comments": 0,
     "views": 359,
@@ -1370,7 +1342,7 @@
     "total_interactions": 6
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-03-tape-hook-en",
     "bucket": "how it works",
@@ -1378,7 +1350,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 223.2,
+    "hours_live": 227.7,
     "blue_reels_play_count": 249,
     "post_video_avg_time_watched": 7808,
     "shares": 0,
@@ -1391,7 +1363,7 @@
     "views": 249
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-04-keypad-flip-en",
     "bucket": "seen-but-missed",
@@ -1399,7 +1371,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 199.2,
+    "hours_live": 203.7,
     "views": 370,
     "likes": 6,
     "comments": 0,
@@ -1417,7 +1389,7 @@
     "yt_engaged_views": 135
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-04-keypad-flip-en",
     "bucket": "seen-but-missed",
@@ -1425,7 +1397,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 199.2,
+    "hours_live": 203.7,
     "likes": 0,
     "comments": 0,
     "views": 124,
@@ -1439,7 +1411,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-04-keypad-flip-en",
     "bucket": "seen-but-missed",
@@ -1447,7 +1419,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 199.2,
+    "hours_live": 203.7,
     "blue_reels_play_count": 1,
     "post_video_avg_time_watched": 1541,
     "shares": 0,
@@ -1457,7 +1429,7 @@
     "views": 1
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-05-bumpy-tiles-en",
     "bucket": "seen-but-missed",
@@ -1465,7 +1437,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 175.2,
+    "hours_live": 179.7,
     "views": 449,
     "likes": 6,
     "comments": 0,
@@ -1483,7 +1455,7 @@
     "yt_engaged_views": 234
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-05-bumpy-tiles-en",
     "bucket": "seen-but-missed",
@@ -1491,7 +1463,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 175.2,
+    "hours_live": 179.7,
     "likes": 9,
     "comments": 0,
     "views": 1151,
@@ -1505,7 +1477,7 @@
     "total_interactions": 10
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-05-bumpy-tiles-en",
     "bucket": "seen-but-missed",
@@ -1513,7 +1485,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 175.2,
+    "hours_live": 179.7,
     "blue_reels_play_count": 217,
     "post_video_avg_time_watched": 9744,
     "shares": 0,
@@ -1526,7 +1498,7 @@
     "views": 217
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-06-sink-bend-en",
     "bucket": "how it works",
@@ -1534,7 +1506,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 151.2,
+    "hours_live": 155.7,
     "views": 436,
     "likes": 5,
     "comments": 2,
@@ -1552,7 +1524,7 @@
     "yt_engaged_views": 98
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-06-sink-bend-en",
     "bucket": "how it works",
@@ -1560,7 +1532,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 151.2,
+    "hours_live": 155.7,
     "likes": 0,
     "comments": 0,
     "views": 118,
@@ -1574,7 +1546,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-06-sink-bend-en",
     "bucket": "how it works",
@@ -1582,7 +1554,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 151.2,
+    "hours_live": 155.7,
     "blue_reels_play_count": 195,
     "post_video_avg_time_watched": 7960,
     "shares": 0,
@@ -1595,7 +1567,7 @@
     "views": 195
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-07-fridge-hole-en",
     "bucket": "how it works",
@@ -1603,7 +1575,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 127.2,
+    "hours_live": 131.7,
     "views": 229,
     "likes": 0,
     "comments": 2,
@@ -1621,7 +1593,7 @@
     "yt_engaged_views": 51
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-07-fridge-hole-en",
     "bucket": "how it works",
@@ -1629,7 +1601,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 127.2,
+    "hours_live": 131.7,
     "likes": 1,
     "comments": 0,
     "views": 132,
@@ -1643,7 +1615,7 @@
     "total_interactions": 1
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-07-fridge-hole-en",
     "bucket": "how it works",
@@ -1651,7 +1623,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 127.2,
+    "hours_live": 131.7,
     "blue_reels_play_count": 225,
     "post_video_avg_time_watched": 7183,
     "shares": 0,
@@ -1664,7 +1636,7 @@
     "views": 225
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-08-fairy-lights-en",
     "bucket": "how it works",
@@ -1672,8 +1644,8 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 103.2,
-    "views": 371,
+    "hours_live": 107.7,
+    "views": 372,
     "likes": 4,
     "comments": 2,
     "privacy": "public",
@@ -1690,7 +1662,7 @@
     "yt_engaged_views": 86
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-08-fairy-lights-en",
     "bucket": "how it works",
@@ -1698,7 +1670,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 103.2,
+    "hours_live": 107.7,
     "likes": 0,
     "comments": 0,
     "views": 122,
@@ -1712,7 +1684,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-08-fairy-lights-en",
     "bucket": "how it works",
@@ -1720,7 +1692,7 @@
     "hook_style": "curiosity",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 103.2,
+    "hours_live": 107.7,
     "blue_reels_play_count": 118,
     "post_video_avg_time_watched": 2344,
     "shares": 0,
@@ -1733,7 +1705,7 @@
     "views": 118
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-09-can-tab-en",
     "bucket": "how it works",
@@ -1741,7 +1713,7 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 79.2,
+    "hours_live": 83.7,
     "views": 59,
     "likes": 2,
     "comments": 0,
@@ -1750,16 +1722,16 @@
     "yt_avg_view_sec": 17,
     "shares": 0,
     "subs_gained": 0,
-    "yt_src_shorts_pct": 95.7,
+    "yt_src_shorts_pct": 95.6,
     "yt_src_search_pct": 0.0,
-    "yt_src_other_pct": 4.3,
+    "yt_src_other_pct": 4.4,
     "yt_ret_10": 106.2,
     "yt_ret_50": 43.8,
     "yt_ret_end": 18.8,
     "yt_engaged_views": 16
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-09-can-tab-en",
     "bucket": "how it works",
@@ -1767,7 +1739,7 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 79.2,
+    "hours_live": 83.7,
     "likes": 4,
     "comments": 0,
     "views": 1319,
@@ -1781,7 +1753,7 @@
     "total_interactions": 4
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-09-can-tab-en",
     "bucket": "how it works",
@@ -1789,7 +1761,7 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 79.2,
+    "hours_live": 83.7,
     "blue_reels_play_count": 233,
     "post_video_avg_time_watched": 2934,
     "shares": 0,
@@ -1802,7 +1774,7 @@
     "views": 233
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-10-candle-smoke-en",
     "bucket": "how it works",
@@ -1810,7 +1782,7 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 55.2,
+    "hours_live": 59.7,
     "views": 315,
     "likes": 4,
     "comments": 0,
@@ -1828,7 +1800,7 @@
     "yt_engaged_views": 42
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-10-candle-smoke-en",
     "bucket": "how it works",
@@ -1836,7 +1808,7 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 55.2,
+    "hours_live": 59.7,
     "likes": 0,
     "comments": 0,
     "views": 118,
@@ -1850,7 +1822,7 @@
     "total_interactions": 0
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-10-candle-smoke-en",
     "bucket": "how it works",
@@ -1858,7 +1830,7 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 55.2,
+    "hours_live": 59.7,
     "blue_reels_play_count": 194,
     "post_video_avg_time_watched": 5184,
     "shares": 0,
@@ -1871,7 +1843,7 @@
     "views": 194
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-11-plug-pin-en",
     "bucket": "seen-but-missed",
@@ -1879,14 +1851,14 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 31.2,
-    "views": 650,
-    "likes": 24,
+    "hours_live": 35.7,
+    "views": 685,
+    "likes": 26,
     "comments": 0,
     "privacy": "public"
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-11-plug-pin-en",
     "bucket": "seen-but-missed",
@@ -1894,7 +1866,7 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 31.2,
+    "hours_live": 35.7,
     "likes": 2,
     "comments": 0,
     "views": 154,
@@ -1908,7 +1880,7 @@
     "total_interactions": 2
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-11-plug-pin-en",
     "bucket": "seen-but-missed",
@@ -1916,20 +1888,20 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 31.2,
-    "blue_reels_play_count": 302,
+    "hours_live": 35.7,
+    "blue_reels_play_count": 303,
     "post_video_avg_time_watched": 7594,
     "shares": 0,
     "likes": 0,
-    "fb_ret_10": 80.7,
-    "fb_ret_50": 19.4,
+    "fb_ret_10": 80.8,
+    "fb_ret_50": 19.2,
     "fb_ret_end": 5.8,
     "replays": 23,
     "follows": 0,
-    "views": 302
+    "views": 303
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-12-charger-lump-en",
     "bucket": "seen-but-missed",
@@ -1937,14 +1909,14 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "youtube",
-    "hours_live": 7.2,
-    "views": 4,
+    "hours_live": 11.7,
+    "views": 6,
     "likes": 0,
     "comments": 0,
     "privacy": "public"
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-12-charger-lump-en",
     "bucket": "seen-but-missed",
@@ -1952,21 +1924,21 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "instagram",
-    "hours_live": 7.2,
+    "hours_live": 11.7,
     "likes": 10,
     "comments": 0,
-    "views": 1239,
-    "reach": 1073,
+    "views": 1246,
+    "reach": 1079,
     "shares": 0,
     "saved": 2,
-    "ig_reels_avg_watch_time": 15042,
-    "reels_skip_rate": 32.1,
-    "ig_reels_video_view_total_time": 16170935,
+    "ig_reels_avg_watch_time": 15003,
+    "reels_skip_rate": 32.3,
+    "ig_reels_video_view_total_time": 16234191,
     "reposts": 0,
     "total_interactions": 12
   },
   {
-    "checked": "2026-12-13T06:41+05:30",
+    "checked": "2026-12-13T11:11+05:30",
     "channel": "curious-en",
     "id": "curious-2026-12-12-charger-lump-en",
     "bucket": "seen-but-missed",
@@ -1974,16 +1946,16 @@
     "hook_style": "question-first",
     "slot": "23:30",
     "platform": "facebook",
-    "hours_live": 7.2,
-    "blue_reels_play_count": 272,
-    "post_video_avg_time_watched": 8036,
+    "hours_live": 11.7,
+    "blue_reels_play_count": 298,
+    "post_video_avg_time_watched": 7869,
     "shares": 0,
     "likes": 1,
-    "fb_ret_10": 83.6,
-    "fb_ret_50": 22.7,
-    "fb_ret_end": 8.6,
-    "replays": 26,
+    "fb_ret_10": 83.8,
+    "fb_ret_50": 22.8,
+    "fb_ret_end": 9.6,
+    "replays": 27,
     "follows": 0,
-    "views": 272
+    "views": 298
   }
 ]

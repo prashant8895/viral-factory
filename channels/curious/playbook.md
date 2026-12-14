@@ -4,7 +4,7 @@ This file is the rulebook Claude follows every morning for the Curious page.
 Claude may edit the "Learnings" section at the bottom as the numbers come in.
 Everything else changes only when Prashant agrees.
 
-## 0. FORMAT v2 (2026-12-09): read this first, it overrides everything below where they clash
+## 0. ~~FORMAT v2 (2026-12-09)~~ ROLLED BACK 2026-12-14 (test 2026-12-09-format-v2: YouTube 24 h views 42% of before, harm stop). Kept below for the record only; follow sections 1-7 (pre-v2 rules) again.
 
 Prashant, 2026-12-09: "Not hook enough, not engaging. It starts with set-up and the question comes
 later. Start directly with an engaging question. The voice elongates words; it should be natural.
@@ -511,6 +511,7 @@ Claude makes the top-scored pitch so the day is not missed.
 
 ## 8. Learnings
 
+- 2026-12-14: Format v2 ROLLED BACK (test 2026-12-09-format-v2, harm stop: YouTube 24 h views 42% of the previous 7). Back to the pre-v2 job format: no "format": "v2", quiz card, illustration pictures (channel.json style restored), voice pace speed-up off. Section 0 is history only.
 - 2026-12-09: Rethink after 33 videos with no breakout (Prashant). Format v2, see section 0 for the data and the changes. Sections 4 (script rules: quiz, share line, hook-and-hold beats, YouTube cut) and 5's cut rows are superseded where they clash with section 0.
 
 Claude updates this every Sunday from the metrics. Format: date, what we

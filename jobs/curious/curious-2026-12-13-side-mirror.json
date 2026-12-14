@@ -5,7 +5,7 @@
   "languages": [
     "en"
   ],
-  "publish": true,
+  "publish": false,
   "date": "2026-12-13",
   "slot": "23:30",
   "bucket": "seen-but-missed",
@@ -146,5 +146,6 @@
     "topic": "why there's a tiny speed bump (tread wear bar) hidden inside your tyre",
     "title": "The countdown hidden in your tyre",
     "pitch": "curious-2026-12-13#1"
-  }
+  },
+  "note": "Never posted (render failed 2026-12-13: Gemini voice HTTP 402, credits depleted). Remade in the pre-v2 format as curious-2026-12-14-side-mirror."
 }

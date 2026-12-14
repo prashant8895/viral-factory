@@ -1,0 +1,189 @@
+{
+  "id": "curious-2026-12-14-side-mirror",
+  "channel": "curious",
+  "languages": [
+    "en"
+  ],
+  "publish": false,
+  "date": "2026-12-14",
+  "slot": "23:30",
+  "bucket": "seen-but-missed",
+  "hook_style": "curiosity",
+  "picture_style": "illustration",
+  "seed": 12142,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "hook_text": "WHY DOES YOUR MIRROR *WARN* YOU?",
+  "keywords": [
+    "objects in mirror are closer than they appear",
+    "side mirror convex",
+    "why is the side mirror curved"
+  ],
+  "sources": [
+    "https://science.howstuffworks.com/innovation/science-questions/why-objects-in-mirror-closer-than-they-appear2.htm",
+    "https://www.mentalfloss.com/transportation/cars-trucks/reason-why-objects-cars-side-view-mirror-are-closer-they-appear",
+    "https://en.wikipedia.org/wiki/Objects_in_mirror_are_closer_than_they_appear"
+  ],
+  "scenes": [
+    {
+      "visual": "extreme close-up illustration of a car's passenger-side wing mirror seen from slightly behind, the mirror glass glowing warm bright orange as the brightest thing in the frame, one small car visible far away in the reflection, the mirror housing and car door in muted cool greys, no other objects, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Ever wondered why your side mirror *warns* you it's lying?",
+      "delivery": "curious",
+      "beat": "hook",
+      "motion": "push",
+      "sfx": "boom",
+      "overlays": [
+        {
+          "type": "ring",
+          "x": 0.5,
+          "y": 0.5,
+          "r": 0.16,
+          "on": "warns"
+        }
+      ]
+    },
+    {
+      "visual": "clean side-on cutaway illustration of a car wing mirror sliced in half, showing that the mirror glass curves outward like the back of a spoon, the curved glass edge glowing warm bright orange as the brightest thing in the frame, a plain silver spoon lying next to it with its rounded back facing the viewer for comparison, everything else in muted cool greys, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "Because it isn't flat. It bulges out, like the back of a *spoon*.",
+      "delivery": "explain",
+      "beat": "loop",
+      "headline": "IT *BULGES*",
+      "motion": "drift_right",
+      "sfx": "tick",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: top-down road, your car and its side mirror, the view cone behind starts thin (flat mirror) and fans wide (bulging mirror), cars inside light up, CARS IN VIEW counts 1 to 3, label WAY MORE ROAD",
+      "narration": "A flat mirror shows a thin slice of road. This one fans out to show way *more*.",
+      "delivery": "build",
+      "beat": "explain",
+      "headline": "STEP 1/3: WAY *MORE* ROAD",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/side-mirror.html",
+      "anim_params": {
+        "mode": "fan",
+        "label": "WAY MORE ROAD"
+      }
+    },
+    {
+      "visual": "illustration seen from above and slightly behind of a car driving on a simple road with a second car level with its back door, just beside and behind it in the blind spot, that second car glowing warm bright orange as the brightest thing in the frame, the first car and the road in muted cool greys and blues, plain soft cool navy-blue surroundings, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "So you spot the car hiding in your *blind spot*. Handy. But there's a price.",
+      "delivery": "light",
+      "beat": "explain",
+      "headline": "STEP 2/3: THE *BLIND SPOT*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    },
+    {
+      "visual": "close-up illustration of a curved car wing mirror reflecting a wide stretch of road, the cars inside the reflection tiny and squeezed together, the nearest tiny reflected car glowing warm bright orange as the brightest thing in the frame, the mirror housing in muted cool greys, no other objects, plain soft cool navy-blue background, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "To squeeze all that road in, the mirror shrinks *everything* in it.",
+      "delivery": "serious",
+      "beat": "rehook",
+      "headline": "EVERYTHING *SHRINKS*",
+      "motion": "push",
+      "sfx": "riser",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: the car in the mirror shrinks; on the road below the real car stays close while where it LOOKS to be slides further back, label SMALL = FAR",
+      "narration": "And your brain reads small as far away. So that car looks further back than it *is*.",
+      "delivery": "explain",
+      "beat": "explain",
+      "headline": "STEP 3/3: SMALL = *FAR*",
+      "motion": "push",
+      "sfx": "whoosh",
+      "overlays": [],
+      "anim": "anims/side-mirror.html",
+      "anim_params": {
+        "mode": "shrink",
+        "label": "SMALL = FAR"
+      }
+    },
+    {
+      "visual": "illustration from the driver's seat looking out at the passenger-side wing mirror, a car in the reflection looking small, while through the side window the same car is clearly right up close behind, that real car glowing warm bright orange as the brightest thing in the frame, the dashboard and door in muted cool greys, plain soft cool navy-blue sky, the subject big in the middle of the frame between 30 and 65 percent of the height, nothing important in the top fifth or the lower third, no text, no logos, no brand names",
+      "narration": "It trades true distance for a wider view. <short pause> That's why it *warns* you. Send this to the friend who changes lanes a little too close.",
+      "yt_narration": "A wider view, for honest distance. <short pause> That's why it *warns* you. Send this to the friend who changes lanes too close.",
+      "delivery": "reveal",
+      "beat": "payoff",
+      "share": true,
+      "headline": "*CLOSER* THAN IT LOOKS",
+      "motion": "pull",
+      "sfx": "sparkle",
+      "overlays": []
+    },
+    {
+      "visual": "2D animation: today's quiz (myth or fact monday, Great Wall from the Moon)",
+      "quiz": true,
+      "anim": "anims/quiz.html",
+      "narration": "Myth or fact: you can see the Great Wall of China from the Moon? Comment your guess.",
+      "delivery": "curious",
+      "headline": "MYTH OR FACT *MONDAY*",
+      "motion": "push",
+      "sfx": "pop",
+      "overlays": []
+    }
+  ],
+  "youtube": {
+    "title": "Objects in mirror are closer than they appear: why? #shorts",
+    "description": "Why does your side mirror say \"objects in mirror are closer than they appear\"? Because it's a convex mirror: it bulges outwards like the back of a spoon, so it fits a much wider view of the road into a small mirror and shows the car in your blind spot. The catch: everything in it looks smaller, and your brain reads smaller as further away. So a car in that mirror is closer than it looks. (In the US the driver's mirror is flat and only the passenger side is curved; in Europe both can be.)\n\nToday's quiz (Myth or Fact Monday): you can see the Great Wall of China from the Moon. A) Fact B) Myth. Comment your guess 👇\nNext video: The countdown hidden in your tyre\n\nSources: HowStuffWorks, Mental Floss, Wikipedia\nAI visuals\n#shorts #didyouknow #sidemirror",
+    "tags": [
+      "objects in mirror are closer than they appear",
+      "side mirror convex",
+      "why is the side mirror curved",
+      "side mirror",
+      "convex mirror",
+      "blind spot",
+      "car mirror",
+      "driving",
+      "how it works",
+      "did you know",
+      "science facts",
+      "everyday science",
+      "the more you know"
+    ]
+  },
+  "instagram": {
+    "caption": "Objects in mirror are closer than they appear: so why is your side mirror built that way? 🚗\nIt's a convex mirror: side mirror glass is curved outwards, so it squeezes in way more road and shows your blind spot, but everything looks smaller, and your brain reads small as far.\nSend this to the friend who changes lanes a little too close.\n\nSources: HowStuffWorks, Mental Floss\nAI visuals\n#ohthatswhy #sidemirror #driving #howitworks #everydayscience\n\nToday's quiz (Myth or Fact Monday): you can see the Great Wall of China from the Moon. A) Fact B) Myth. Comment your guess 👇\nNext video: The countdown hidden in your tyre"
+  },
+  "facebook": {
+    "description": "Objects in mirror are closer than they appear. Why does your side mirror warn you like that?\nIt's a convex mirror: it bulges outwards like the back of a spoon, so it shows much more of the road and catches the car in your blind spot. The catch is that everything in it looks smaller, and your brain reads small as far away. So that car is closer than it looks. Send this to the friend who changes lanes a little too close. AI visuals.\n\nToday's quiz (Myth or Fact Monday): you can see the Great Wall of China from the Moon. A) Fact B) Myth. Comment your guess 👇\nNext video: The countdown hidden in your tyre"
+  },
+  "quiz": {
+    "theme": "MYTH OR FACT MONDAY",
+    "kind": "general knowledge",
+    "next_topic": "why there's a tiny speed bump (tread wear bar) hidden inside your tyre",
+    "next_title": "The countdown hidden in your tyre",
+    "question": "Myth or fact: you can see the Great Wall of China from the Moon?",
+    "options": {
+      "A": "Fact",
+      "B": "Myth"
+    },
+    "answer": "B",
+    "keywords": {
+      "A": [
+        "fact",
+        "true",
+        "yes"
+      ],
+      "B": [
+        "myth",
+        "false",
+        "no"
+      ]
+    },
+    "sources": [
+      "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/"
+    ]
+  },
+  "next": {
+    "topic": "why there's a tiny speed bump (tread wear bar) hidden inside your tyre",
+    "title": "The countdown hidden in your tyre",
+    "pitch": "curious-2026-12-14#1"
+  }
+}

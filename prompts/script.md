@@ -1,4 +1,9 @@
-# 9:00 AM and 12:00 noon IST: write the script and send it to the factory (FORMAT v2)
+# 9:00 AM and 12:00 noon IST: write the script and send it to the factory
+
+> 2026-12-14: FORMAT v2 ROLLED BACK (test `2026-12-09-format-v2`, harm stop: YouTube 24 h views 42% of
+> before). Follow `prompts/script-v1.md` again (quiz card, share line, illustration pictures, no
+> "format": "v2"); reference job `jobs/curious/curious-2026-12-14-side-mirror.json`. Leave
+> `2026-12-09-format-v2` out of job `tests`. The v2 text below is kept for the record only.
 
 > 2026-12-09 (Prashant): "Not satisfied with the quality. Not hook enough, not engaging; it starts
 > with what/why that comes later; start directly with an engaging question; the voice shouldn't

@@ -219,7 +219,7 @@
       "ended": "2026-12-14",
       "result": "YouTube 24 h views 42% of before: harm stop",
       "rolled_back": [],
-      "needs_undo": true,
+      "needs_undo": false,
       "told": true
     }
   ]

@@ -177,7 +177,8 @@
       "switch": null,
       "rollback": "Go back to opening on the object or the question itself (playbook section 4, line 1 rule).",
       "ended": "2026-12-09",
-      "result": "Instagram views x2.71 vs before (untouched platforms x0.76, context only): works; Facebook views x0.91 vs before (untouched platforms x0.76, context only): doesn't work"
+      "result": "Instagram views x2.71 vs before (untouched platforms x0.76, context only): works; Facebook views x0.91 vs before (untouched platforms x0.76, context only): doesn't work",
+      "told": true
     },
     {
       "id": "2026-12-07-closeup-hand-frame",

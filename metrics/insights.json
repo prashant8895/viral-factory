@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-16T12:39+05:30",
+  "updated": "2026-12-16T17:29+05:30",
   "videos": 38,
-  "total_views": 58168.0,
+  "total_views": 58171.0,
   "platform_views": {
-    "youtube": 22073.0,
-    "instagram": 15162.0,
-    "facebook": 20933.0
+    "youtube": 22074.0,
+    "instagram": 15163.0,
+    "facebook": 20934.0
   },
   "median_watch_pct": 18.299999999999997,
   "median_shares_per_1k": 0.0,
@@ -127,7 +127,7 @@
         "n": 4,
         "trusted": true,
         "median_v24": 1242.5,
-        "median_views": 1486.0,
+        "median_views": 1486.5,
         "mean_views": 1330,
         "median_ig_watch_s": 14.85,
         "median_watch_pct": 38.3,
@@ -173,7 +173,7 @@
         "n": 4,
         "trusted": true,
         "median_v24": 1242.5,
-        "median_views": 1486.0,
+        "median_views": 1486.5,
         "mean_views": 1330,
         "median_ig_watch_s": 14.85,
         "median_watch_pct": 38.3,
@@ -265,10 +265,10 @@
         "n": 2,
         "trusted": false,
         "median_v24": 1085.0,
-        "median_views": 1120.0,
+        "median_views": 1120.5,
         "mean_views": 1120,
         "median_ig_watch_s": 11.5,
-        "median_watch_pct": 32.15,
+        "median_watch_pct": 32.2,
         "median_shares_per_1k": 0.0
       },
       {
@@ -287,7 +287,7 @@
   "by_platform": {
     "youtube": {
       "videos": 38,
-      "total_views": 22073.0,
+      "total_views": 22074.0,
       "median_views": 441.5,
       "median_watch_s": 23.0,
       "median_watch_pct": 39.400000000000006,
@@ -657,7 +657,7 @@
     },
     "instagram": {
       "videos": 38,
-      "total_views": 15162.0,
+      "total_views": 15163.0,
       "median_views": 149.0,
       "median_watch_s": 11.05,
       "median_watch_pct": 17.9,
@@ -777,7 +777,7 @@
             "trusted": true,
             "median_v24": 124.0,
             "median_views": 124.0,
-            "mean_views": 520,
+            "mean_views": 521,
             "median_ig_watch_s": 11.2,
             "median_watch_pct": 22.5,
             "median_shares_per_1k": 0.0
@@ -991,7 +991,7 @@
     },
     "facebook": {
       "videos": 38,
-      "total_views": 20933.0,
+      "total_views": 20934.0,
       "median_views": 226.0,
       "median_watch_s": 5.3,
       "median_watch_pct": 9.1,
@@ -1757,7 +1757,7 @@
           "test": {
             "v72": 235.0,
             "watch_s": 7.8,
-            "watch_pct": 12.3
+            "watch_pct": 12.2
           },
           "before": {
             "v72": 258.0,
@@ -1831,7 +1831,7 @@
           "before": {
             "v72": 216.0,
             "watch_s": 7.8,
-            "watch_pct": 12.3
+            "watch_pct": 12.2
           },
           "videos_72h": 2,
           "videos_24h": 2,
@@ -1939,7 +1939,7 @@
           "before": {
             "v72": 211.0,
             "watch_s": 7.8,
-            "watch_pct": 12.3
+            "watch_pct": 12.2
           },
           "videos_72h": 4,
           "videos_24h": 4,
@@ -2421,7 +2421,7 @@
       "hook_style": "curiosity",
       "duration": 62.45,
       "late_min": -2,
-      "views": 5369.0,
+      "views": 5370.0,
       "v24": 5312.0,
       "v72": 5349.0,
       "watch_pct": 28.8,
@@ -2666,7 +2666,7 @@
       "hook_style": "curiosity",
       "duration": 63.71,
       "late_min": -2,
-      "views": 1830.0,
+      "views": 1831.0,
       "v24": 1697.0,
       "v72": 1829.0,
       "watch_pct": 24.7,
@@ -2684,7 +2684,7 @@
       ],
       "youtube_watch_pct": 50.9,
       "instagram_watch_pct": 24.7,
-      "facebook_watch_pct": 12.3
+      "facebook_watch_pct": 12.2
     },
     {
       "id": "curious-2026-12-04-keypad-flip-en",
@@ -2830,10 +2830,10 @@
       "hook_style": "question-first",
       "duration": 35.09,
       "late_min": -2,
-      "views": 1611.0,
+      "views": 1612.0,
       "v24": 1571.0,
       "v72": 1612.0,
-      "watch_pct": 41.8,
+      "watch_pct": 41.9,
       "skip_pct": 33.6,
       "follows": 0,
       "likes_per_1k": 4.3,
@@ -2844,7 +2844,7 @@
         "2026-12-09-format-v2"
       ],
       "youtube_watch_pct": 49.7,
-      "instagram_watch_pct": 41.8,
+      "instagram_watch_pct": 41.9,
       "facebook_watch_pct": 8.4
     },
     {

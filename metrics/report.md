@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 16 Dec 2026, 12:39 IST. English page, 38 videos, 58,168 views in total (YouTube 22,073, Instagram 15,162, Facebook 20,933). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
+Updated 16 Dec 2026, 17:29 IST. English page, 38 videos, 58,171 views in total (YouTube 22,074, Instagram 15,163, Facebook 20,934). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,9 +10,9 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 38 | 22,073 | 442 | 315 / 437 | 23 s | 39% |
-| Instagram | 38 | 15,162 | 149 | 154 / 132 | 11 s | 18% |
-| Facebook | 38 | 20,933 | 226 | 233 / 216 | 5.3 s | 9.1% |
+| YouTube | 38 | 22,074 | 442 | 315 / 437 | 23 s | 39% |
+| Instagram | 38 | 15,163 | 149 | 154 / 132 | 11 s | 18% |
+| Facebook | 38 | 20,934 | 226 | 233 / 216 | 5.3 s | 9.1% |
 
 ### YouTube
 
@@ -127,13 +127,13 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 | 2026-12-12 | WHAT'S THIS LUMP? | seen-but-missed | question-first | 41s | -2m | 1,609 | 1,717 | 1,717 | 61% / 37% / 22% | 15 s / 25 s | 32% | 0 | 0 | 21 | 1,259 | 437 |
 | 2026-12-11 | ONE PIN IS LONGER? | seen-but-missed | question-first | 41s | -2m | 914 | 1,357 | 1,361 | 47% / 40% / 18% | 16 s / 19 s | 32% | 0 | 0 | 901 | 154 | 306 |
 | 2026-12-10 | SMOKE RELIGHTS A CANDLE? | how it works | question-first | 37s | -2m | 599 | 627 | 629 | 101% / 22% / 14% | 8.3 s / 38 s | 47% | 0 | 0 | 315 | 118 | 196 |
-| 2026-12-09 | THE CAN LID GOES IN? | how it works | question-first | 35s | -2m | 1,571 | 1,612 | 1,611 | 50% / 42% / 8.4% | 15 s / 17 s | 34% | 0 | 0 | 59 | 1,319 | 233 |
+| 2026-12-09 | THE CAN LID GOES IN? | how it works | question-first | 35s | -2m | 1,571 | 1,612 | 1,612 | 50% / 42% / 8.4% | 15 s / 17 s | 34% | 0 | 0 | 59 | 1,320 | 233 |
 | 2026-12-08 | ONE DEAD BULB, REST STILL ON? | how it works | curiosity | 65s | -2m | 583 | 611 | 612 | 35% / 23% / 3.6% | 15 s / 22 s | 29% | 0 | 0 | 372 | 122 | 118 |
 | 2026-12-07 | WHAT'S THIS FRIDGE HOLE? | how it works | curiosity | 62s | -2m | 498 | 572 | 611 | 28% / 14% / 11% | 8.8 s / 17 s | 43% | 0 | 0 | 229 | 132 | 250 |
 | 2026-12-06 | WHY IS THIS PIPE BENT? | how it works | curiosity | 65s | -2m | 748 | 750 | 749 | 36% / 13% / 12% | 8.6 s / 23 s | 50% | 0 | 0 | 436 | 118 | 195 |
 | 2026-12-05 | WHY ARE THESE TILES BUMPY? | seen-but-missed | curiosity | 65s | -2m | 1,781 | 1,813 | 1,817 | 45% / 21% / 15% | 14 s / 18 s | 32% | 0 | 0 | 449 | 1,151 | 217 |
 | 2026-12-04 | WHY ARE KEYPADS FLIPPED? | seen-but-missed | curiosity | 65s | -2m | 497 | 496 | 495 | 32% / 17% / 2.4% | 11 s / 12 s | 38% | 0 | 0 | 370 | 124 | 1 |
-| 2026-12-03 | WHY IS THE TAPE TIP LOOSE? | how it works | curiosity | 64s | -2m | 1,697 | 1,829 | 1,830 | 51% / 25% / 12% | 16 s / 32 s | 31% | 0 | 1 | 1,222 | 359 | 249 |
+| 2026-12-03 | WHY IS THE TAPE TIP LOOSE? | how it works | curiosity | 64s | -2m | 1,697 | 1,829 | 1,831 | 51% / 25% / 12% | 16 s / 32 s | 31% | 0 | 1 | 1,222 | 359 | 250 |
 | 2026-12-02 | WHY IS FOIL SHINY ON ONE SIDE? | seen-but-missed | curiosity | 65s | -2m | 1,504 | 1,583 | 1,587 | 40% / 26% / 16% | 16 s / 17 s | 32% | 0 | 0 | 137 | 1,213 | 237 |
 | 2026-12-01 | WHY DOES AC CLEAR FOG? | how it works | curiosity | 61s | -12m | 1,263 | 1,283 | 1,290 | 39% / 18% / 8% | 11 s / 17 s | 40% | 0 | 0 | 837 | 121 | 332 |
 | 2026-11-30 | WHY DO BRIDGES HAVE TEETH? | seen-but-missed | curiosity | 64s | -2m | 1,146 | 1,397 | 1,397 | 31% / 20% / 2.9% | 13 s / 14 s | 28% | 0 | 0 | 230 | 952 | 215 |
@@ -142,7 +142,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 | 2026-11-26 | WHY THREE QR SQUARES? | how it works | curiosity | 60s | -2m | 423 | 430 | 430 | 59% / 15% / 5% | 9.1 s / 35 s | 50% | 0 | 0 | 104 | 112 | 214 |
 | 2026-11-25 | WHAT'S THIS TOOTHPASTE SQUARE? | seen-but-missed | curiosity | 61s | -2m | 6,585 | 7,156 | 7,196 | 34% / 12% / 20% | 7.5 s / 20 s | 45% | 0 | 0 | 934 | 119 | 6,143 |
 | 2026-11-24 | WHAT'S THIS MIRROR TAB? | seen-but-missed | curiosity | 58s | -2m | 772 | 1,004 | 1,006 | 30% / 16% / 9.2% | 9.6 s / 17 s | 38% | 0 | 0 | 590 | 120 | 296 |
-| 2026-11-23 | WHY ARE FOG LIGHTS SO LOW? | how it works | curiosity | 62s | -2m | 5,312 | 5,349 | 5,369 | 29% / 34% / 19% | 21 s / 18 s | 29% | 0.2 | 5 | 45 | 169 | 5,155 |
+| 2026-11-23 | WHY ARE FOG LIGHTS SO LOW? | how it works | curiosity | 62s | -2m | 5,312 | 5,349 | 5,370 | 29% / 34% / 19% | 21 s / 18 s | 29% | 0.2 | 5 | 46 | 169 | 5,155 |
 | 2026-11-22 | WHY LIFT DOORS SPOT YOUR HAND | how it works | curiosity | 77s | -2m | 544 | 590 | 600 | 32% / 11% / 7% | 8.4 s / 24 s | 36% | 0 | 0 | 253 | 170 | 177 |
 | 2026-11-21 | WHY YOUR IRON CLICKS | how it works | curiosity | 88s | -2m | 762 | 1,209 | 1,246 | 40% / 8.5% / 3.7% | 7.5 s / 35 s | 30% | 0 | 0 | 907 | 129 | 210 |
 | 2026-11-20 | WHY ONLY YOUR KEY WORKS | how it works | curiosity | 85s | -5m | 1,321 | 1,462 | 1,474 | 26% / 11% / 9% | 9.1 s / 22 s | 50% | 0 | 2 | 357 | 45 | 1,072 |

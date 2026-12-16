@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-16T06:44+05:30",
+  "updated": "2026-12-16T12:39+05:30",
   "videos": 38,
-  "total_views": 58164.0,
+  "total_views": 58168.0,
   "platform_views": {
-    "youtube": 22072.0,
+    "youtube": 22073.0,
     "instagram": 15162.0,
-    "facebook": 20930.0
+    "facebook": 20933.0
   },
   "median_watch_pct": 18.299999999999997,
   "median_shares_per_1k": 0.0,
   "median_ig_watch_s": 11.05,
   "median_yt_watch_s": 23.0,
   "rules": [
-    "bucket: 'seen-but-missed' beats 'how it works' (1,587 vs 1,065 median views, 1,937 vs 1,377 average, 15 vs 18 videos). Lean towards 'seen-but-missed'.",
+    "bucket: 'seen-but-missed' beats 'how it works' (1,587 vs 1,065 median views, 1,937 vs 1,378 average, 15 vs 18 videos). Lean towards 'seen-but-missed'.",
     "picture_style: '3d-render' beats 'illustration-bold' (1,486 vs 923 median views, 1,330 vs 903 average, 4 vs 4 videos). Lean towards '3d-render'.",
     "voice: 'clone' leads on median views (1,361 vs 974) but not on average (1,548 vs 1,455): it lifts the weak videos, not the hits. No change yet.",
-    "length_band: '50-70s' beats '70s+' (1,375 vs 1,065 median views, 1,757 vs 1,159 average, 19 vs 8 videos). Lean towards '50-70s'.",
+    "length_band: '50-70s' beats '70s+' (1,375 vs 1,065 median views, 1,758 vs 1,159 average, 19 vs 8 videos). Lean towards '50-70s'.",
     "People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.",
     "Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.",
     "Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.",
@@ -71,7 +71,7 @@
         "trusted": true,
         "median_v24": 755.0,
         "median_views": 1065.0,
-        "mean_views": 1377,
+        "mean_views": 1378,
         "median_ig_watch_s": 10.65,
         "median_watch_pct": 15.100000000000001,
         "median_shares_per_1k": 0.0
@@ -244,7 +244,7 @@
         "trusted": true,
         "median_v24": 1263.0,
         "median_views": 1375.0,
-        "mean_views": 1757,
+        "mean_views": 1758,
         "median_ig_watch_s": 11.2,
         "median_watch_pct": 18.4,
         "median_shares_per_1k": 0.0
@@ -287,7 +287,7 @@
   "by_platform": {
     "youtube": {
       "videos": 38,
-      "total_views": 22072.0,
+      "total_views": 22073.0,
       "median_views": 441.5,
       "median_watch_s": 23.0,
       "median_watch_pct": 39.400000000000006,
@@ -991,7 +991,7 @@
     },
     "facebook": {
       "videos": 38,
-      "total_views": 20930.0,
+      "total_views": 20933.0,
       "median_views": 226.0,
       "median_watch_s": 5.3,
       "median_watch_pct": 9.1,
@@ -1151,9 +1151,9 @@
           {
             "signal": "fb_ret_10",
             "label": "% still watching at 10%",
-            "rho": 0.38,
+            "rho": 0.37,
             "n": 36,
-            "strength": 0.38
+            "strength": 0.37
           },
           {
             "signal": "replays_per_1k",
@@ -2421,7 +2421,7 @@
       "hook_style": "curiosity",
       "duration": 62.45,
       "late_min": -2,
-      "views": 5368.0,
+      "views": 5369.0,
       "v24": 5312.0,
       "v72": 5349.0,
       "watch_pct": 28.8,
@@ -2776,7 +2776,7 @@
       "hook_style": "curiosity",
       "duration": 61.7,
       "late_min": -2,
-      "views": 608.0,
+      "views": 611.0,
       "v24": 498.0,
       "v72": 572.0,
       "watch_pct": 14.2,

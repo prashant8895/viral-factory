@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-17T06:43+05:30",
+  "updated": "2026-12-17T12:12+05:30",
   "videos": 38,
-  "total_views": 58176.0,
+  "total_views": 58177.0,
   "platform_views": {
     "youtube": 22077.0,
-    "instagram": 15163.0,
+    "instagram": 15164.0,
     "facebook": 20936.0
   },
   "median_watch_pct": 18.299999999999997,
@@ -13,7 +13,7 @@
   "median_yt_watch_s": 23.0,
   "rules": [
     "bucket: 'seen-but-missed' beats 'how it works' (1,587 vs 1,066 median views, 1,937 vs 1,378 average, 15 vs 18 videos). Lean towards 'seen-but-missed'.",
-    "picture_style: '3d-render' beats 'illustration-bold' (1,486 vs 924 median views, 1,330 vs 903 average, 4 vs 4 videos). Lean towards '3d-render'.",
+    "picture_style: '3d-render' beats 'illustration-bold' (1,487 vs 924 median views, 1,330 vs 903 average, 4 vs 4 videos). Lean towards '3d-render'.",
     "voice: 'clone' leads on median views (1,361 vs 974) but not on average (1,548 vs 1,455): it lifts the weak videos, not the hits. No change yet.",
     "length_band: '50-70s' beats '70s+' (1,375 vs 1,066 median views, 1,758 vs 1,159 average, 19 vs 8 videos). Lean towards '50-70s'.",
     "People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.",
@@ -127,7 +127,7 @@
         "n": 4,
         "trusted": true,
         "median_v24": 1242.5,
-        "median_views": 1486.5,
+        "median_views": 1487.0,
         "mean_views": 1330,
         "median_ig_watch_s": 14.85,
         "median_watch_pct": 38.3,
@@ -173,7 +173,7 @@
         "n": 4,
         "trusted": true,
         "median_v24": 1242.5,
-        "median_views": 1486.5,
+        "median_views": 1487.0,
         "mean_views": 1330,
         "median_ig_watch_s": 14.85,
         "median_watch_pct": 38.3,
@@ -265,10 +265,10 @@
         "n": 2,
         "trusted": false,
         "median_v24": 1085.0,
-        "median_views": 1120.5,
-        "mean_views": 1120,
+        "median_views": 1121.0,
+        "mean_views": 1121,
         "median_ig_watch_s": 11.5,
-        "median_watch_pct": 32.2,
+        "median_watch_pct": 32.15,
         "median_shares_per_1k": 0.0
       },
       {
@@ -657,7 +657,7 @@
     },
     "instagram": {
       "videos": 38,
-      "total_views": 15163.0,
+      "total_views": 15164.0,
       "median_views": 149.0,
       "median_watch_s": 11.05,
       "median_watch_pct": 17.9,
@@ -2830,10 +2830,10 @@
       "hook_style": "question-first",
       "duration": 35.09,
       "late_min": -2,
-      "views": 1612.0,
+      "views": 1613.0,
       "v24": 1571.0,
       "v72": 1612.0,
-      "watch_pct": 41.9,
+      "watch_pct": 41.8,
       "skip_pct": 33.6,
       "follows": 0,
       "likes_per_1k": 4.3,
@@ -2844,7 +2844,7 @@
         "2026-12-09-format-v2"
       ],
       "youtube_watch_pct": 48.9,
-      "instagram_watch_pct": 41.9,
+      "instagram_watch_pct": 41.8,
       "facebook_watch_pct": 8.4
     },
     {

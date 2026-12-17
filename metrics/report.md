@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 17 Dec 2026, 06:43 IST. English page, 38 videos, 58,176 views in total (YouTube 22,077, Instagram 15,163, Facebook 20,936). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
+Updated 17 Dec 2026, 12:12 IST. English page, 38 videos, 58,177 views in total (YouTube 22,077, Instagram 15,164, Facebook 20,936). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -11,7 +11,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
 | YouTube | 38 | 22,077 | 442 | 315 / 437 | 23 s | 39% |
-| Instagram | 38 | 15,163 | 149 | 154 / 132 | 11 s | 18% |
+| Instagram | 38 | 15,164 | 149 | 154 / 132 | 11 s | 18% |
 | Facebook | 38 | 20,936 | 226 | 233 / 216 | 5.3 s | 9.1% |
 
 ### YouTube
@@ -91,7 +91,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 ## What to do next
 
 - bucket: 'seen-but-missed' beats 'how it works' (1,587 vs 1,066 median views, 1,937 vs 1,378 average, 15 vs 18 videos). Lean towards 'seen-but-missed'.
-- picture_style: '3d-render' beats 'illustration-bold' (1,486 vs 924 median views, 1,330 vs 903 average, 4 vs 4 videos). Lean towards '3d-render'.
+- picture_style: '3d-render' beats 'illustration-bold' (1,487 vs 924 median views, 1,330 vs 903 average, 4 vs 4 videos). Lean towards '3d-render'.
 - voice: 'clone' leads on median views (1,361 vs 974) but not on average (1,548 vs 1,455): it lifts the weak videos, not the hits. No change yet.
 - length_band: '50-70s' beats '70s+' (1,375 vs 1,066 median views, 1,758 vs 1,159 average, 19 vs 8 videos). Lean towards '50-70s'.
 - People watch a median 11 s on Instagram and 23 s on YouTube whatever the video's length. The first real answer must land inside those first 11 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.
@@ -127,7 +127,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 | 2026-12-12 | WHAT'S THIS LUMP? | seen-but-missed | question-first | 41s | -2m | 1,609 | 1,717 | 1,718 | 57% / 37% / 22% | 15 s / 23 s | 32% | 0 | 0 | 22 | 1,259 | 437 |
 | 2026-12-11 | ONE PIN IS LONGER? | seen-but-missed | question-first | 41s | -2m | 914 | 1,357 | 1,361 | 47% / 40% / 18% | 16 s / 19 s | 32% | 0 | 0 | 901 | 154 | 306 |
 | 2026-12-10 | SMOKE RELIGHTS A CANDLE? | how it works | question-first | 37s | -2m | 599 | 627 | 629 | 100% / 22% / 14% | 8.3 s / 38 s | 47% | 0 | 0 | 315 | 118 | 196 |
-| 2026-12-09 | THE CAN LID GOES IN? | how it works | question-first | 35s | -2m | 1,571 | 1,612 | 1,612 | 49% / 42% / 8.4% | 15 s / 17 s | 34% | 0 | 0 | 59 | 1,320 | 233 |
+| 2026-12-09 | THE CAN LID GOES IN? | how it works | question-first | 35s | -2m | 1,571 | 1,612 | 1,613 | 49% / 42% / 8.4% | 15 s / 17 s | 34% | 0 | 0 | 59 | 1,321 | 233 |
 | 2026-12-08 | ONE DEAD BULB, REST STILL ON? | how it works | curiosity | 65s | -2m | 583 | 611 | 612 | 35% / 23% / 3.6% | 15 s / 22 s | 29% | 0 | 0 | 372 | 122 | 118 |
 | 2026-12-07 | WHAT'S THIS FRIDGE HOLE? | how it works | curiosity | 62s | -2m | 498 | 572 | 611 | 28% / 14% / 11% | 8.8 s / 17 s | 43% | 0 | 0 | 229 | 132 | 250 |
 | 2026-12-06 | WHY IS THIS PIPE BENT? | how it works | curiosity | 65s | -2m | 748 | 750 | 749 | 36% / 13% / 12% | 8.6 s / 23 s | 50% | 0 | 0 | 436 | 118 | 195 |
@@ -204,7 +204,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
 | none (too few) | 1 | 2,206 | 3,427 | 3,427 | 42% | 18 s | 2.6 |
-| question-first | 4 | 1,242 | 1,486 | 1,330 | 38% | 15 s | 0 |
+| question-first | 4 | 1,242 | 1,487 | 1,330 | 38% | 15 s | 0 |
 | curiosity | 27 | 1,146 | 1,290 | 1,580 | 17% | 11 s | 0 |
 | question | 4 | 1,078 | 1,284 | 1,336 | 23% | 9.5 s | 0 |
 | myth (too few) | 2 | 450 | 708 | 708 | 17% | 7 s | 0 |
@@ -213,7 +213,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| 3d-render | 4 | 1,242 | 1,486 | 1,330 | 38% | 15 s | 0 |
+| 3d-render | 4 | 1,242 | 1,487 | 1,330 | 38% | 15 s | 0 |
 | illustration | 23 | 1,263 | 1,375 | 1,698 | 18% | 11 s | 0 |
 | photo | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 | illustration-bold | 4 | 653 | 924 | 903 | 11% | 8.8 s | 0 |
@@ -231,5 +231,5 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 |---|---|---|---|---|---|---|---|
 | 50-70s | 19 | 1,263 | 1,375 | 1,758 | 18% | 11 s | 0 |
 | 40-50s | 9 | 914 | 1,361 | 1,474 | 29% | 12 s | 0 |
-| <40s (too few) | 2 | 1,085 | 1,120 | 1,120 | 32% | 12 s | 0 |
+| <40s (too few) | 2 | 1,085 | 1,121 | 1,121 | 32% | 12 s | 0 |
 | 70s+ | 8 | 671 | 1,066 | 1,159 | 13% | 11 s | 0 |

@@ -1,0 +1,36 @@
+{
+ "scenes": [
+  {
+   "narration": "Your side mirror is lying to you. On purpose.",
+   "delivery": "curious"
+  },
+  {
+   "narration": "Look closely. The glass isn't flat. It bulges out, like the back of a *spoon*.",
+   "delivery": "explain"
+  },
+  {
+   "narration": "A flat mirror shows a thin slice of road. A bulging one fans out and shows way *more*.",
+   "delivery": "build"
+  },
+  {
+   "narration": "So the car hiding in your *blind spot* finally shows up. That's the whole point.",
+   "delivery": "light"
+  },
+  {
+   "narration": "But there's a catch. To squeeze all that road in, the mirror shrinks *everything*.",
+   "delivery": "serious"
+  },
+  {
+   "narration": "And your brain reads small as far away. So that car looks further back than it *is*.",
+   "delivery": "explain"
+  },
+  {
+   "narration": "It trades true distance for a wider view. That's why it *warns* you.",
+   "delivery": "reveal"
+  },
+  {
+   "narration": "Did that click? Like it, send it to the friend who changes lanes too close, and subscribe for a new *why* every day.",
+   "delivery": "warm"
+  }
+ ]
+}

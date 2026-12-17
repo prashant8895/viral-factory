@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 17 Dec 2026, 03:49 IST. English page, 38 videos, 58,174 views in total (YouTube 22,075, Instagram 15,163, Facebook 20,936). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
+Updated 17 Dec 2026, 06:43 IST. English page, 38 videos, 58,176 views in total (YouTube 22,077, Instagram 15,163, Facebook 20,936). Median watch 18% (11 s on Instagram, 23 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,7 +10,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 38 | 22,075 | 442 | 315 / 437 | 23 s | 39% |
+| YouTube | 38 | 22,077 | 442 | 315 / 437 | 23 s | 39% |
 | Instagram | 38 | 15,163 | 149 | 154 / 132 | 11 s | 18% |
 | Facebook | 38 | 20,936 | 226 | 233 / 216 | 5.3 s | 9.1% |
 
@@ -30,7 +30,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - Hit: PLANE WINDOW HOLE? (1,249). Why: likes per 1k views 21 vs 15.65 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
 - Hit: WHY ARE TYRES BLACK? (1,230). Why: seconds watched 45 vs 23 typical; % of the video watched 105.4 vs 39.4 typical; likes per 1k views 21.1 vs 15.65 typical; % still watching at 10% 157.2 vs 98.6 typical; % still watching at the end 65 vs 9.6 typical. Content: line 1 is a direct Why/How/What question; title carries a twist in CAPS ('NOT a shoe cleaner', 'They started WHITE'); about a car part or a household object people own; under 50 s
 - Hit: WHY IS THE TAPE TIP LOOSE? (1,222). Why: seconds watched 32 vs 23 typical; % of the video watched 50.9 vs 39.4 typical; comments per 1k 1.6 vs 0.75 typical; % still watching at the end 19.2 vs 9.6 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?')
-- Hit: WHY TWO FLUSH BUTTONS? (1,192). Why: seconds watched 33 vs 23 typical; comments per 1k 4.2 vs 0.75 typical; % of views from search 6 vs 3.1 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
+- Hit: WHY TWO FLUSH BUTTONS? (1,192). Why: seconds watched 33 vs 23 typical; comments per 1k 4.1 vs 0.75 typical; % of views from search 6 vs 3.1 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
 - Hit: IT'S NOT A SHOE CLEANER! (1,059). Why: % of the video watched 54.2 vs 39.4 typical; comments per 1k 2.8 vs 0.75 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); line 1 is a bold claim or myth-bust ('X is NOT...', '...wrong your whole life'); title carries a twist in CAPS ('NOT a shoe cleaner', 'They started WHITE'); busts a common belief (the video says what people wrongly think); under 50 s
 - Hit: WHY WRINKLY FINGERS? (1,054). Why: comments per 1k 5.9 vs 0.75 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?'); about a car part or a household object people own
 - Hit: WHY DOES MY RECEIPT GO BLACK? (1,004). Why: no signal stands out. Content: title is a plain searchable question ('Why do airplane windows have holes?'); under 50 s
@@ -124,7 +124,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-12 | WHAT'S THIS LUMP? | seen-but-missed | question-first | 41s | -2m | 1,609 | 1,717 | 1,717 | 57% / 37% / 22% | 15 s / 23 s | 32% | 0 | 0 | 21 | 1,259 | 437 |
+| 2026-12-12 | WHAT'S THIS LUMP? | seen-but-missed | question-first | 41s | -2m | 1,609 | 1,717 | 1,718 | 57% / 37% / 22% | 15 s / 23 s | 32% | 0 | 0 | 22 | 1,259 | 437 |
 | 2026-12-11 | ONE PIN IS LONGER? | seen-but-missed | question-first | 41s | -2m | 914 | 1,357 | 1,361 | 47% / 40% / 18% | 16 s / 19 s | 32% | 0 | 0 | 901 | 154 | 306 |
 | 2026-12-10 | SMOKE RELIGHTS A CANDLE? | how it works | question-first | 37s | -2m | 599 | 627 | 629 | 100% / 22% / 14% | 8.3 s / 38 s | 47% | 0 | 0 | 315 | 118 | 196 |
 | 2026-12-09 | THE CAN LID GOES IN? | how it works | question-first | 35s | -2m | 1,571 | 1,612 | 1,612 | 49% / 42% / 8.4% | 15 s / 17 s | 34% | 0 | 0 | 59 | 1,320 | 233 |
@@ -148,7 +148,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 | 2026-11-20 | WHY ONLY YOUR KEY WORKS | how it works | curiosity | 85s | -5m | 1,321 | 1,462 | 1,474 | 26% / 11% / 9% | 9.1 s / 22 s | 50% | 0 | 2 | 357 | 45 | 1,072 |
 | 2026-11-19 | WHY IT'S HOTTER THAN BOILING | how it works | curiosity | 88s | -2m | 207 | 286 | 291 | 34% / 13% / 1.5% | 11 s / 30 s | 44% | 0 | 0 | 180 | 108 | 3 |
 | 2026-11-18 | HOW DOES IT KNOW? | how it works | curiosity | 86s | -2m | 531 | 875 | 884 | 47% / 13% / 2.3% | 11 s / 40 s | 49% | 0 | 0 | 515 | 158 | 211 |
-| 2026-11-17 | WHY TWO FLUSH BUTTONS? | how it works | curiosity | 85s | -2m | 2,197 | 2,334 | 2,352 | 39% / 26% / 9.7% | 22 s / 33 s | 37% | 0 | 3 | 1,204 | 171 | 977 |
+| 2026-11-17 | WHY TWO FLUSH BUTTONS? | how it works | curiosity | 85s | -2m | 2,197 | 2,334 | 2,353 | 39% / 26% / 9.7% | 22 s / 33 s | 37% | 0 | 3 | 1,205 | 171 | 977 |
 | 2026-11-16 | NO BATTERY. HOW DOES IT PAY? | how it works | curiosity | 85s | -2m | 580 | 605 | 609 | 29% / 15% / 5.9% | 13 s / 25 s | 37% | 8.2 | 1 | 357 | 120 | 132 |
 | 2026-11-15 | HOW DO SHOP TAGS WORK? | how it works | curiosity | 81s | 0m | 1,645 | 1,773 | 1,816 | 35% / 13% / 3.9% | 10 s / 28 s | 49% | 1.1 | 0 | 1,351 | 238 | 227 |
 | 2026-11-14 | WHY WRINKLY FINGERS? | myth busted | curiosity | 68s | -2m | 1,322 | 1,404 | 1,375 | 36% / 12% / 5.6% | 8.3 s / 24 s | 59% | 0 | 0 | 1,025 | 114 | 236 |

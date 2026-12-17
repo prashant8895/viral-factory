@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-17T03:49+05:30",
+  "updated": "2026-12-17T06:43+05:30",
   "videos": 38,
-  "total_views": 58174.0,
+  "total_views": 58176.0,
   "platform_views": {
-    "youtube": 22075.0,
+    "youtube": 22077.0,
     "instagram": 15163.0,
     "facebook": 20936.0
   },
@@ -287,7 +287,7 @@
   "by_platform": {
     "youtube": {
       "videos": 38,
-      "total_views": 22075.0,
+      "total_views": 22077.0,
       "median_views": 441.5,
       "median_watch_s": 23.0,
       "median_watch_pct": 39.400000000000006,
@@ -600,7 +600,7 @@
             "views": 1192.0,
             "signals": [
               "seconds watched 33 vs 23 typical",
-              "comments per 1k 4.2 vs 0.75 typical",
+              "comments per 1k 4.1 vs 0.75 typical",
               "% of views from search 6 vs 3.1 typical"
             ],
             "features": [
@@ -2271,7 +2271,7 @@
       "hook_style": "curiosity",
       "duration": 85.35,
       "late_min": -2,
-      "views": 2352.0,
+      "views": 2353.0,
       "v24": 2197.0,
       "v72": 2334.0,
       "watch_pct": 26.1,
@@ -2905,7 +2905,7 @@
       "hook_style": "question-first",
       "duration": 40.66,
       "late_min": -2,
-      "views": 1717.0,
+      "views": 1718.0,
       "v24": 1609.0,
       "v72": 1717.0,
       "watch_pct": 36.9,

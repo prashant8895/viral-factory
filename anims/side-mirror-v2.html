@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Car side mirror, whole video in motion graphics. params.shot:
+//  "hook"   driver's-eye close-up of the mirror, a car approaching in the glass, push in to the etched warning
+//  "bulge"  cross-section: the glass bends from flat to bulging, sight lines from your eye fan out wider
+//  "fan"    top-down road: the mirror's view cone opens from narrow to wide, CARS YOU CAN SEE 1 -> 3
+//  "blind"  a car slides into the blind spot; the narrow view misses it, the wide one catches it
+//  "shrink" inside the glass: more road squeezed in, everything in it shrinks (size bar)
+//  "brain"  real car vs where it LOOKS to be: the ghost slides further back
+//  "payoff" back on the mirror, the warning glows: CLOSER THAN THEY APPEAR
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,counter,drawArrow,carTop,shade}=K;
+
+// ---------- the mirror (close-up) ----------
+const MX=560, MY=860, MW=760, MH=500;
+function carFront(px,py,s,col){
+  x.save();x.translate(px,py);x.scale(s,s);
+  const g=x.createLinearGradient(0,-90,0,90);g.addColorStop(0,shade(col,0.15));g.addColorStop(1,shade(col,-0.45));
+  x.fillStyle=g;x.beginPath();x.roundRect(-150,-20,300,110,30);x.fill();             // body
+  x.beginPath();x.moveTo(-105,-20);x.lineTo(-75,-95);x.lineTo(75,-95);x.lineTo(105,-20);x.closePath();x.fill(); // cabin
+  x.fillStyle='rgba(15,25,45,0.9)';x.beginPath();x.moveTo(-90,-26);x.lineTo(-66,-84);x.lineTo(66,-84);x.lineTo(90,-26);x.closePath();x.fill();
+  glow('#fff2b0',30,()=>{x.fillStyle='#fff6d0';x.beginPath();x.ellipse(-105,20,30,16,0,0,7);x.ellipse(105,20,30,16,0,0,7);x.fill()});
+  x.fillStyle='#0d1426';x.beginPath();x.roundRect(-60,40,120,26,8);x.fill();
+  x.fillStyle='#0b0f1c';x.fillRect(-140,86,50,30);x.fillRect(90,86,50,30);
+  x.restore();
+}
+function reflection(t,scale,carZ,warm){
+  // road behind you, seen in the glass. scale<1 = wider view squeezed in (everything smaller)
+  x.save();x.translate(MX,MY+40);x.scale(scale,scale);
+  const sky=x.createLinearGradient(0,-400,0,0);sky.addColorStop(0,'#2b4a86');sky.addColorStop(1,'#f0a76a');
+  x.fillStyle=sky;x.fillRect(-900,-500,1800,500);
+  x.fillStyle='#1c2440';x.beginPath();x.moveTo(-900,0);x.lineTo(-500,-70);x.lineTo(-200,-20);x.lineTo(150,-90);x.lineTo(500,-30);x.lineTo(900,-80);x.lineTo(900,0);x.fill(); // hills
+  x.fillStyle='#2a2f3d';x.beginPath();x.moveTo(-30,-10);x.lineTo(30,-10);x.lineTo(700,500);x.lineTo(-700,500);x.closePath();x.fill(); // road
+  x.strokeStyle='rgba(255,255,255,0.75)';x.lineWidth=8;
+  for(let i=0;i<7;i++){const k=((i/7)+t*0.45)%1, y0=-10+Math.pow(k,2)*510, y1=y0+12+30*k*k; x.beginPath();x.moveTo(0,y0);x.lineTo(0,y1);x.stroke()}
+  x.strokeStyle='rgba(255,255,255,0.35)';x.lineWidth=6;x.beginPath();x.moveTo(-20,-10);x.lineTo(-640,500);x.moveTo(20,-10);x.lineTo(640,500);x.stroke();
+  carFront(120*carZ, 10+110*carZ, 0.3+0.9*carZ, '#d8dde8');
+  x.restore();
+}
+function mirror(t,o){
+  // o: {scale, carZ, etch(0..1), glint}
+  // arm + door edge
+  shadow(()=>{x.fillStyle='#232c47';x.beginPath();x.moveTo(MX-MW/2-80,MY+120);x.lineTo(MX-MW/2+20,MY+40);x.lineTo(MX-MW/2+40,MY+200);x.lineTo(MX-MW/2-60,MY+300);x.fill()});
+  // housing
+  const hg=x.createLinearGradient(0,MY-MH/2-60,0,MY+MH/2+60);hg.addColorStop(0,'#46557e');hg.addColorStop(0.5,'#28324f');hg.addColorStop(1,'#141a2e');
+  shadow(()=>{x.fillStyle=hg;x.beginPath();x.roundRect(MX-MW/2-40,MY-MH/2-40,MW+80,MH+80,[120,160,200,90]);x.fill()},60,40);
+  x.strokeStyle='rgba(255,255,255,0.18)';x.lineWidth=4;x.beginPath();x.roundRect(MX-MW/2-36,MY-MH/2-36,MW+72,MH+72,[118,156,196,88]);x.stroke();
+  // glass
+  x.save();x.beginPath();x.roundRect(MX-MW/2,MY-MH/2,MW,MH,[90,130,170,60]);x.clip();
+  reflection(t,o.scale,o.carZ);
+  // convex sheen
+  const sh=x.createRadialGradient(MX-160,MY-160,20,MX,MY,MW*0.7);sh.addColorStop(0,'rgba(255,255,255,0.28)');sh.addColorStop(0.4,'rgba(255,255,255,0.04)');sh.addColorStop(1,'rgba(0,0,0,0.35)');
+  x.fillStyle=sh;x.fillRect(MX-MW/2,MY-MH/2,MW,MH);
+  // moving glint
+  const gx=MX-MW/2+((t*260)%(MW+400))-200;x.save();x.globalCompositeOperation='lighter';
+  const gl=x.createLinearGradient(gx-60,0,gx+60,0);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(0.5,'rgba(255,255,255,0.16)');gl.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=gl;x.translate(gx,MY);x.rotate(0.35);x.fillRect(-60,-500,120,1000);x.restore();
+  // etched warning
+  const e=o.etch||0;
+  if(e<0){x.restore();return}
+  x.font='34px Anton, Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';
+  const txt='OBJECTS IN MIRROR ARE CLOSER THAN THEY APPEAR';
+  if(e>0){glow(C.key,30*e,()=>{x.fillStyle=`rgba(255,${Math.round(lerp(240,170,e))},${Math.round(lerp(240,80,e))},${0.55+0.45*e})`;x.fillText(txt,MX,MY+MH/2-48)})}
+  else{x.fillStyle='rgba(240,240,250,0.55)';x.fillText(txt,MX,MY+MH/2-48)}
+  x.restore();
+}
+
+// ---------- road from above ----------
+const LANES=[360,600,840], ME={x:430,y:610};
+function road(t){
+  x.fillStyle='#161c30';x.fillRect(200,-400,800,2800);
+  const g=x.createLinearGradient(200,0,1000,0);g.addColorStop(0,'rgba(255,255,255,0.03)');g.addColorStop(0.5,'rgba(255,255,255,0.07)');g.addColorStop(1,'rgba(255,255,255,0.03)');
+  x.fillStyle=g;x.fillRect(200,-400,800,2800);
+  x.fillStyle='#e9eef8';x.fillRect(214,-400,8,2800);x.fillRect(978,-400,8,2800);
+  x.fillStyle='rgba(233,238,248,0.7)';
+  for(const lx of [480,720]) for(let y=-400+((t*520)%160);y<2400;y+=160) x.fillRect(lx-5,y,10,80);
+}
+function inCone(c,a0,a1){const ang=Math.atan2(c.x-ME.x,c.y-ME.y)*180/Math.PI;return ang>=a0&&ang<=a1}
+function cone(a0,a1,col,alpha,len=1250){
+  const p=a=>[ME.x+Math.sin(a*Math.PI/180)*len, ME.y+Math.cos(a*Math.PI/180)*len];
+  const [x0,y0]=p(a0),[x1,y1]=p(a1);
+  const g=x.createRadialGradient(ME.x,ME.y,10,ME.x,ME.y,len);g.addColorStop(0,col.replace('A',alpha));g.addColorStop(1,col.replace('A',0));
+  x.fillStyle=g;x.beginPath();x.moveTo(ME.x,ME.y);x.lineTo(x0,y0);x.lineTo(x1,y1);x.closePath();x.fill();
+  x.strokeStyle=col.replace('A',alpha*2.2);x.lineWidth=4;x.beginPath();x.moveTo(x0,y0);x.lineTo(ME.x,ME.y);x.lineTo(x1,y1);x.stroke();
+}
+function myCar(){carTop(LANES[0],ME.y+40,0.95,'#5d7bd6');glow(C.key,30,()=>{x.fillStyle=C.key;x.beginPath();x.ellipse(ME.x+6,ME.y,16,24,0,0,7);x.fill()})}
+
+const SHOTS={
+hook(t,d){
+  const k=prog(t,0,d);
+  frame(t,[{t:0,x:560,y:880,z:1.18},{t:d,x:560,y:960,z:1.42}],()=>mirror(t,{scale:1,carZ:0.15+0.6*ease(k),etch:0.25+0.3*k}),()=>{});
+},
+payoff(t,d){
+  const e=ease(prog(t,0.15*d,0.55*d));
+  frame(t,[{t:0,x:560,y:900,z:1.15},{t:d*0.45,x:560,y:1000,z:1.3},{t:d*0.62,x:560,y:760,z:0.85},{t:d,x:560,y:750,z:0.88}],()=>mirror(t,{scale:0.8,carZ:0.35,etch:e}),
+    ()=>{label('CLOSER THAN',540,470,92,C.ink,t,0.62*d);label('THEY APPEAR',540,580,110,C.key,t,0.62*d+0.15)});
+},
+bulge(t,d){
+  const b=ease(prog(t,0.12*d,0.55*d));
+  const EYE={x:230,y:860}, mx=840, my=860, h=330, B=b*150;
+  const f=y=>mx-B*(1-Math.pow((y-my)/h,2)), fp=y=>B*2*(y-my)/(h*h);
+  frame(t,[{t:0,x:560,y:900,z:1.08},{t:d,x:540,y:880,z:0.98}],()=>{
+    // rays
+    const ys=[-0.85,-0.55,-0.25,0.05,0.35,0.65,0.9].map(v=>my+v*h);
+    for(const y of ys){const P={x:f(y),y};let dx=P.x-EYE.x,dy=P.y-EYE.y,L=Math.hypot(dx,dy);dx/=L;dy/=L;
+      let nx=-1,ny=fp(y);const nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;const dot=dx*nx+dy*ny,rx=dx-2*dot*nx,ry=dy-2*dot*ny;
+      x.strokeStyle='rgba(95,211,255,0.45)';x.lineWidth=4;x.beginPath();x.moveTo(EYE.x,EYE.y);x.lineTo(P.x,P.y);x.stroke();
+      glow(C.key,18,()=>{x.strokeStyle=C.key;x.lineWidth=6;x.beginPath();x.moveTo(P.x,P.y);x.lineTo(P.x+rx*900,P.y+ry*900);x.stroke()});
+    }
+    // glass (cross-section)
+    glow(C.cool,30,()=>{x.strokeStyle='#d6e6ff';x.lineWidth=22;x.lineCap='round';x.beginPath();for(let y=my-h;y<=my+h;y+=6){const X=f(y);y===my-h?x.moveTo(X,y):x.lineTo(X,y)}x.stroke()});
+    x.fillStyle='#2b3657';x.beginPath();for(let y=my-h;y<=my+h;y+=6)x.lineTo(f(y)+14,y);x.lineTo(mx+90,my+h);x.lineTo(mx+90,my-h);x.closePath();x.fill();
+    // eye
+    x.fillStyle='#f4f6ff';x.beginPath();x.ellipse(EYE.x,EYE.y,62,38,0,0,7);x.fill();
+    x.fillStyle='#2f6bd8';x.beginPath();x.arc(EYE.x+14,EYE.y,26,0,7);x.fill();x.fillStyle='#050812';x.beginPath();x.arc(EYE.x+16,EYE.y,12,0,7);x.fill();
+    // spoon
+    const s=back(prog(t,0.55*d,0.75*d));
+    if(s>0){x.save();x.translate(930,470);x.rotate(-0.5);x.scale(s*0.7,s*0.7);
+      const sg=x.createRadialGradient(-20,-20,5,0,0,90);sg.addColorStop(0,'#ffffff');sg.addColorStop(0.35,'#c6d0e6');sg.addColorStop(1,'#5f6e92');
+      x.fillStyle=sg;x.beginPath();x.ellipse(0,0,62,90,0,0,7);x.fill();x.fillStyle='#8f9cbc';x.beginPath();x.roundRect(-12,80,24,220,12);x.fill();x.restore()}
+  },()=>{label(b<0.5?'FLAT':'BULGES OUT',540,1250,80,b<0.5?C.cool:C.key,t,b<0.5?0.2:0.5*d,null)});
+},
+fan(t,d){
+  const k=ease(prog(t,0.25*d,0.7*d)), a0=lerp(8,2,k), a1=lerp(20,56,k);
+  const cars=[{x:LANES[1],y:880},{x:LANES[1],y:1200},{x:LANES[2],y:1060}];
+  frame(t,[{t:0,x:600,y:900,z:1.12},{t:d,x:600,y:960,z:0.96}],()=>{
+    road(t);cone(a0,a1,'rgba(255,155,47,A)',0.22);
+    for(const c of cars){const on=inCone(c,a0,a1);carTop(c.x,c.y,0.82,on?'#ffa94a':'#4a5674',0,on)}
+    myCar();
+  },()=>{const n=cars.filter(c=>inCone(c,a0,a1)).length;counter('CARS YOU CAN SEE',n,'',540,450,t,0.1,C.key)});
+},
+blind(t,d){
+  const slide=ease(prog(t,0,0.4*d)), open=ease(prog(t,0.5*d,0.8*d));
+  const A={x:LANES[1],y:lerp(1250,760,slide)};
+  const a0=lerp(6,2,open), a1=lerp(20,58,open), seen=inCone(A,a0,a1);
+  frame(t,[{t:0,x:580,y:900,z:1.0},{t:d,x:560,y:760,z:1.25}],()=>{
+    road(t);
+    if(!seen){glow(C.bad,40,()=>{x.fillStyle='rgba(255,84,112,0.16)';x.beginPath();x.roundRect(490,640,230,300,30);x.fill()})}
+    cone(a0,a1,open>0.5?'rgba(67,227,154,A)':'rgba(255,155,47,A)',0.22);
+    const caught=seen&&open>0.5;carTop(A.x,A.y,0.85,seen?(caught?'#43e39a':'#ffa94a'):'#4a5674',0,caught);myCar();
+    if(caught)pulseRing(A.x,A.y,150,t,C.good);
+  },()=>{if(!seen||open>0.5)label(seen?'SPOTTED':'BLIND SPOT',540,450,100,seen?C.good:C.bad,t,seen?0.8*d:0.3*d)});
+},
+shrink(t,d){
+  const k=ease(prog(t,0.15*d,0.75*d)), sc=lerp(1.25,0.6,k);
+  frame(t,[{t:0,x:560,y:860,z:1.12},{t:d,x:560,y:880,z:1.04}],()=>mirror(t,{scale:sc,carZ:0.55,etch:-1}),
+    ()=>{const w=lerp(620,300,k);x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(230,510,620,34,17);x.fill();
+      glow(C.key,24,()=>{x.fillStyle=C.key;x.beginPath();x.roundRect(230,510,w,34,17);x.fill()});
+      label('SIZE IN MIRROR',540,455,48,C.ink,t,0)});
+},
+brain(t,d){
+  const k=ease(prog(t,0.2*d,0.7*d));
+  const real={x:LANES[1],y:820}, ghostY=lerp(820,1180,k), me=ME.y;
+  frame(t,[{t:0,x:600,y:900,z:1.0},{t:d,x:620,y:930,z:0.97}],()=>{
+    road(t);myCar();
+    x.save();x.globalAlpha=0.25+0.25*k;carTop(real.x,ghostY,0.82,'#5fd3ff');x.restore();
+    x.save();x.setLineDash([18,14]);x.strokeStyle=C.cool;x.lineWidth=6;x.globalAlpha=0.4+0.5*k;
+    x.beginPath();x.roundRect(real.x-56,ghostY-102,112,204,38);x.stroke();x.restore();
+    carTop(real.x,real.y,0.82,'#ffa94a',0,true);
+    // distance brackets: real (orange) vs where it looks (blue)
+    const br=(bx,y0,y1,col)=>{x.strokeStyle=col;x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(bx-18,y0);x.lineTo(bx,y0);x.lineTo(bx,y1);x.lineTo(bx-18,y1);x.stroke()};
+    glow(C.key,16,()=>br(760,me,real.y,C.key));
+    if(k>0.05)glow(C.cool,16,()=>br(930,me,ghostY,C.cool));
+    label('REAL',760,me-70,66,C.key,t,0.1);
+    label('LOOKS',930,me-70,66,C.cool,t,0.3*d);
+  },()=>{});
+
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+</script></body></html>

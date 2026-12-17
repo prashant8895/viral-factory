@@ -1,5 +1,28 @@
 # 9:00 AM and 12:00 noon IST — write the script and send it to the factory
 
+> 2026-12-17 (Prashant): ANIMATION ONLY, NO GEMINI PICTURES. "I really don't like the cartoonish
+> pictures, they neither look good nor are engaging. Use your animation but make that part better."
+> This overrides the MIX RULE (5), 5d's picture lines and all of 5b:
+> - EVERY content scene (scene 1 included) is a code-drawn motion-graphics animation. Never run the
+>   "Picture candidates" workflow, never set `"image"`, never spend money on pictures.
+> - Build ONE page per topic, `anims/<topic>-v2.html`, on the shared kit `anims/kit.js`, with a
+>   `params.shot` per scene. Reference (copy its structure and quality): `anims/side-mirror-v2.html`
+>   and job `jobs/curious/curious-2026-12-17-side-mirror.json` (`picture_style: "motion-graphics"`).
+> - Quality bar (never flat diagrams on a plain fill): `K.frame` background with depth and drifting
+>   dust; a camera that is always moving (eased keyframes: push in on the part the line is about,
+>   pull out for the reveal); objects with shading, shadows and highlights; the key part glows warm
+>   orange (`K.glow`); something new every ~2 s (label pop, arrow drawing on, counter ticking,
+>   pulse ring, a part moving); one moving number or bar where it explains a step. Scene 1 shows the
+>   real object the question is about, big, from the first frame (e.g. the mirror with its warning).
+> - Keep the top fifth (0-384) and the caption band (1344-1632) free of key art and labels; don't
+>   repeat the scene's `headline` inside the animation (drop one of them).
+> - Check EVERY shot with Playwright (4 frames each, contact sheet), look at it, fix anything that
+>   overlaps, leaves the frame or reads small, then `render.check_job`. Set `overlays: []` on
+>   animation scenes. Captions say "Animation made in code" instead of "AI visuals".
+> - Quiz and shoutout scenes keep `anims/quiz.html` / `anims/shoutout.html`.
+> - If today's job file already exists as a draft (made by hand with Prashant), use it as is: do
+>   the slate steps, then set `publish: true` and push.
+
 > 2026-11-23 (owner): GLOBAL AUDIENCE + REACH TESTS. Write for viewers anywhere (US, UK, Europe,
 > India, Australia): objects, settings, examples, units and the quiz must make sense worldwide. No
 > rupees, IST, Indian brands, Indian number plates or Hindi signs unless the topic itself needs

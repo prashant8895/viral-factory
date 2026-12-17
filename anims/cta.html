@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// End card: LIKE (heart pops + bursts) -> SHARE (paper plane flies to a friend) -> SUBSCRIBE (button
+// gets tapped, turns to SUBSCRIBED, bell rings). The three beats land in the order the closing line says
+// them, at 14%, 38% and 62% of the scene. params: {next_title}. Top fifth and the caption band stay empty.
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,label,rnd}=K;
+const ROWS=[600,860,1120], CX=540; let burstAt=-9;
+
+function card(y,t,at){
+  const k=Math.max(0.38,out(prog(t,at-0.15,at+0.2)));   // ghost cards are on screen from frame 0
+  x.save();x.globalAlpha=k;x.translate((1-k)*-160,0);
+  shadow(()=>{x.fillStyle='rgba(255,255,255,0.07)';x.beginPath();x.roundRect(110,y-100,860,200,50);x.fill()},40,16);
+  x.strokeStyle='rgba(255,255,255,0.16)';x.lineWidth=3;x.beginPath();x.roundRect(110,y-100,860,200,50);x.stroke();
+  x.restore();return t>=at-0.15;
+}
+function heart(px,py,r,col){x.fillStyle=col;x.beginPath();x.moveTo(px,py+r*1.15);
+  x.bezierCurveTo(px-r*2.1,py-r*.1,px-r*.95,py-r*1.65,px,py-r*.45);x.bezierCurveTo(px+r*.95,py-r*1.65,px+r*2.1,py-r*.1,px,py+r*1.15);x.fill()}
+function burst(px,py,t,at,n,col,spread){
+  const k=prog(t,at,at+0.9); if(k<=0||k>=1) return;
+  const r=rnd(11);
+  for(let i=0;i<n;i++){const a=r()*6.28,v=(0.4+r()*0.6)*spread,s=0.4+r()*0.8;
+    x.globalAlpha=1-k;x.fillStyle=col;const hx=px+Math.cos(a)*v*out(k),hy=py+Math.sin(a)*v*out(k)+k*k*60;
+    x.beginPath();x.arc(hx,hy,(1-k)*10*s+2,0,7);x.fill()}
+  x.globalAlpha=1;
+}
+function plane(px,py,s,rot){x.save();x.translate(px,py);x.rotate(rot);x.scale(s,s);
+  x.fillStyle='#eaf3ff';x.beginPath();x.moveTo(60,0);x.lineTo(-50,-38);x.lineTo(-24,0);x.lineTo(-50,38);x.closePath();x.fill();
+  x.fillStyle='#9ec4ff';x.beginPath();x.moveTo(60,0);x.lineTo(-24,0);x.lineTo(-18,22);x.closePath();x.fill();x.restore()}
+function bell(px,py,sw,s){x.save();x.translate(px,py-30*s);x.rotate(sw);x.translate(0,30*s);x.scale(s,s);
+  glow(C.key2,20,()=>{x.fillStyle=C.key2;x.beginPath();x.moveTo(-34,22);x.bezierCurveTo(-34,-40,34,-40,34,22);x.lineTo(44,34);x.lineTo(-44,34);x.closePath();x.fill();
+  x.beginPath();x.arc(0,42,10,0,7);x.fill()});x.restore()}
+
+
+function ambient(t,d){
+  const r=rnd(5);
+  for(let i=0;i<22;i++){
+    const sp=70+r()*120, ph=r()*10, px=120+r()*840, base=(ph*173+i*91)%1;
+    const py=1500-((t*sp+i*140)%1300), a=0.22+0.25*Math.sin(t*2+i);
+    x.save();x.globalAlpha=Math.max(0,a);x.translate(px+Math.sin(t*1.4+i)*30,py);
+    if(i%3===0){x.scale(0.5,0.5);heart(0,0,26,'#ff6b88')}
+    else{x.fillStyle=i%3===1?'#ffe08a':'#9ec4ff';x.rotate(t+i);x.beginPath();for(let k=0;k<5;k++){const a2=k*1.2566-1.57;x.lineTo(Math.cos(a2)*16,Math.sin(a2)*16);x.lineTo(Math.cos(a2+0.628)*7,Math.sin(a2+0.628)*7)}x.closePath();x.fill()}
+    x.restore();
+  }
+  // light sweep across the cards
+  const sx=((t*0.45)%1.6-0.3)*W;x.save();x.globalCompositeOperation='lighter';
+  const g=x.createLinearGradient(sx-140,0,sx+140,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(0.5,'rgba(255,255,255,0.10)');g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g;x.translate(sx,950);x.rotate(0.3);x.fillRect(-140,-700,280,1400);x.restore();
+}
+
+window.draw=(t,d,P)=>{
+  P=Object.assign({next_title:''},P||{});
+  const p=t/Math.max(d,0.1);
+  const A1=0.08*d, A2=0.30*d, A3=0.52*d;
+  frame(t,[{t:0,x:540,y:960,z:0.97},{t:0.5*d,x:540,y:930,z:1.04},{t:d,x:540,y:900,z:1.1}],()=>{},()=>{
+    ambient(t,d);
+    label("LIKE IT? LOVE IT?",CX,460,66,C.dim,t,-0.4);
+    // ---- LIKE
+    if(card(ROWS[0],t,A1)){
+      const s=back(prog(t,A1,A1+0.4)), beat=1+0.09*Math.sin(Math.max(0,t-A1)*8)*prog(t,A1+0.4,A1+0.5);
+      if(t>A1+0.6&&Math.floor((t-A1)*1.5)!==Math.floor((t-A1-0.034)*1.5))burstAt=t;
+      x.save();x.translate(250,ROWS[0]);x.scale(s*beat,s*beat);glow('#ff4d6d',40,()=>heart(0,0,52,'#ff4d6d'));x.restore();
+      label('LIKE',640,ROWS[0],110,C.ink,t,A1+0.1);burst(250,ROWS[0],t,A1+0.2,22,'#ff8fa3',210);
+      for(let i=1;i<6;i++)burst(250,ROWS[0],t,A1+0.2+i*1.3,12,'#ff8fa3',150);
+    }
+    // ---- SHARE
+    if(card(ROWS[1],t,A2)){
+      const k=prog(Math.max(0,t-A2)%2.6,0,1.1)*(t>=A2?1:0), e=ease(k);
+      const px=lerp(180,900,e), py=ROWS[1]-Math.sin(e*Math.PI)*70, rot=-0.35+0.7*e*(1-0.0);
+      x.strokeStyle='rgba(158,196,255,0.5)';x.setLineDash([12,14]);x.lineWidth=5;x.beginPath();
+      for(let i=0;i<=40;i++){const u=i/40*e,X=lerp(180,900,u),Y=ROWS[1]-Math.sin(u*Math.PI)*70;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.setLineDash([]);
+      glow(C.cool,26,()=>plane(px,py,0.9,rot*0.6));
+      label('SHARE',640,ROWS[1],110,C.ink,t,A2+0.1);
+      label('SENT',860,ROWS[1]+62,36,C.good,t,A2+1.15);
+    }
+    // ---- SUBSCRIBE
+    if(card(ROWS[2],t,A3)){
+      const press=prog(t,A3+0.55,A3+0.75), done=t>A3+0.7;
+      const s=back(prog(t,A3,A3+0.4))*(1-0.06*Math.sin(press*Math.PI));
+      x.save();x.translate(420,ROWS[2]);x.scale(s,s);
+      shadow(()=>{x.fillStyle=done?'#5b6580':'#ff2d3d';x.beginPath();x.roundRect(-250,-62,500,124,62);x.fill()},30,12);
+      x.font='64px Anton, Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';
+      x.fillText(done?'SUBSCRIBED':'SUBSCRIBE',0,4);x.restore();
+      if(press>0&&press<1){x.strokeStyle='rgba(255,255,255,0.7)';x.lineWidth=6;x.globalAlpha=1-press;x.beginPath();x.arc(560,ROWS[2]+10,30+press*80,0,7);x.stroke();x.globalAlpha=1}
+      if(done){const tt=(t-A3-0.7), sw=Math.sin(tt*16)*0.5*Math.exp(-(tt%1.6)*1.9);for(let i=0;i<2;i++){const k=((tt*0.8+i*0.5)%1);x.strokeStyle='rgba(255,224,138,'+(1-k)*0.6+')';x.lineWidth=5;x.beginPath();x.arc(830,ROWS[2]+10,40+k*90,0,7);x.stroke()}bell(830,ROWS[2]+10,sw,1.5)}
+      // cursor tap
+      if(t>A3+0.25&&t<A3+1.1){const c=out(prog(t,A3+0.25,A3+0.55)),dp=1-0.1*Math.sin(press*Math.PI);
+        x.save();x.translate(lerp(760,570,c),lerp(ROWS[2]+160,ROWS[2]+20,c));x.scale(dp,dp);
+        x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=5;x.beginPath();x.moveTo(0,0);x.lineTo(0,70);x.lineTo(18,54);x.lineTo(30,82);x.lineTo(44,76);x.lineTo(32,48);x.lineTo(54,46);x.closePath();x.fill();x.stroke();x.restore()}
+    }
+    // ---- tomorrow
+    if(P.next_title){const k=prog(t,0.8*d,0.8*d+0.5);if(k>0){x.globalAlpha=k;
+      label('NEXT: '+P.next_title.toUpperCase(),CX,1290,38,C.key2,t,0.8*d);x.globalAlpha=1}}
+  });
+};
+</script></body></html>

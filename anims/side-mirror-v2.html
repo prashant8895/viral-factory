@@ -90,12 +90,14 @@ function myCar(){carTop(LANES[0],ME.y+40,0.95,'#5d7bd6');glow(C.key,30,()=>{x.fi
 const SHOTS={
 hook(t,d){
   const k=prog(t,0,d);
-  frame(t,[{t:0,x:560,y:880,z:1.18},{t:d,x:560,y:960,z:1.42}],()=>mirror(t,{scale:1,carZ:0.15+0.6*ease(k),etch:0.25+0.3*k}),()=>{});
+  frame(t,[{t:0,x:560,y:905,z:1.4},{t:d,x:560,y:975,z:1.72}],()=>mirror(t,{scale:1,carZ:0.15+0.6*ease(k),etch:0.25+0.3*k}),()=>{});
 },
 payoff(t,d){
-  const e=ease(prog(t,0.15*d,0.55*d));
-  frame(t,[{t:0,x:560,y:900,z:1.15},{t:d*0.45,x:560,y:1000,z:1.3},{t:d*0.62,x:560,y:760,z:0.85},{t:d,x:560,y:750,z:0.88}],()=>mirror(t,{scale:0.8,carZ:0.35,etch:e}),
-    ()=>{label('CLOSER THAN',540,470,92,C.ink,t,0.62*d);label('THEY APPEAR',540,580,110,C.key,t,0.62*d+0.15)});
+  const e=ease(prog(t,0.1*d,0.45*d)), loom=0.35+0.4*ease(prog(t,0.2*d,0.9*d));
+  frame(t,[{t:0,x:560,y:900,z:1.15},{t:d*0.4,x:560,y:1010,z:1.32},{t:d*0.55,x:560,y:760,z:0.9},{t:d,x:560,y:740,z:1.0}],
+    ()=>{mirror(t,{scale:0.8,carZ:loom,etch:e});
+      if(t>0.5*d)pulseRing(MX,MY+MH/2-48,260,t,C.key)},
+    ()=>{label('CLOSER THAN',540,470,92,C.ink,t,0.55*d);label('THEY APPEAR',540,580,110,C.key,t,0.55*d+0.15)});
 },
 bulge(t,d){
   const b=ease(prog(t,0.12*d,0.55*d));
@@ -144,27 +146,33 @@ blind(t,d){
   },()=>{if(!seen||open>0.5)label(seen?'SPOTTED':'BLIND SPOT',540,450,100,seen?C.good:C.bad,t,seen?0.8*d:0.3*d)});
 },
 shrink(t,d){
-  const k=ease(prog(t,0.15*d,0.75*d)), sc=lerp(1.25,0.6,k);
-  frame(t,[{t:0,x:560,y:860,z:1.12},{t:d,x:560,y:880,z:1.04}],()=>mirror(t,{scale:sc,carZ:0.55,etch:-1}),
+  const k=ease(prog(t,0.1*d,0.8*d)), sc=lerp(1.25,0.6,k);
+  frame(t,[{t:0,x:560,y:860,z:1.08},{t:0.5*d,x:560,y:900,z:1.24},{t:d,x:560,y:880,z:1.1}],
+    ()=>{mirror(t,{scale:sc,carZ:0.35+0.45*Math.sin(Math.min(1,t/d)*Math.PI*0.5)*0.6+0.12*Math.sin(t*2.2),etch:-1});
+      // dashed outline: how big that car WOULD look in a flat mirror, shrinking onto what you actually see
+      const big=lerp(1.0,0.0,ease(prog(t,0.2*d,0.75*d)));
+      if(big>0.02){x.save();x.setLineDash([16,12]);x.strokeStyle='rgba(255,155,47,'+(0.25+0.6*big)+')';x.lineWidth=6;
+        const w=lerp(150,330,big),h=lerp(70,150,big);x.beginPath();x.roundRect(MX+60-w/2,MY+140-h/2,w,h,22);x.stroke();x.restore()}},
     ()=>{const w=lerp(620,300,k);x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(230,510,620,34,17);x.fill();
       glow(C.key,24,()=>{x.fillStyle=C.key;x.beginPath();x.roundRect(230,510,w,34,17);x.fill()});
-      label('SIZE IN MIRROR',540,455,48,C.ink,t,0)});
+      label('SIZE IN MIRROR',540,455,48,C.ink,t,0);
+      counter('',Math.round(w/620*100),'%',540,1270,t,0.2*d,C.key)});
 },
 brain(t,d){
   const k=ease(prog(t,0.2*d,0.7*d));
   const real={x:LANES[1],y:820}, ghostY=lerp(820,1180,k), me=ME.y;
-  frame(t,[{t:0,x:600,y:900,z:1.0},{t:d,x:620,y:930,z:0.97}],()=>{
+  frame(t,[{t:0,x:640,y:760,z:1.3},{t:0.6*d,x:660,y:900,z:1.28},{t:d,x:640,y:960,z:1.15}],()=>{
     road(t);myCar();
     x.save();x.globalAlpha=0.25+0.25*k;carTop(real.x,ghostY,0.82,'#5fd3ff');x.restore();
     x.save();x.setLineDash([18,14]);x.strokeStyle=C.cool;x.lineWidth=6;x.globalAlpha=0.4+0.5*k;
     x.beginPath();x.roundRect(real.x-56,ghostY-102,112,204,38);x.stroke();x.restore();
     carTop(real.x,real.y,0.82,'#ffa94a',0,true);
     // distance brackets: real (orange) vs where it looks (blue)
-    const br=(bx,y0,y1,col)=>{x.strokeStyle=col;x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(bx-18,y0);x.lineTo(bx,y0);x.lineTo(bx,y1);x.lineTo(bx-18,y1);x.stroke()};
+    const br=(bx,y0,y1,col)=>{x.strokeStyle=col;x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(bx-18,y0);x.lineTo(bx,y0);x.lineTo(bx,y1);x.lineTo(bx-18,y1);x.stroke()};
     glow(C.key,16,()=>br(760,me,real.y,C.key));
     if(k>0.05)glow(C.cool,16,()=>br(930,me,ghostY,C.cool));
-    label('REAL',760,me-70,66,C.key,t,0.1);
-    label('LOOKS',930,me-70,66,C.cool,t,0.3*d);
+    label('REAL',760,(me+real.y)/2,62,C.key,t,0.1);
+    label('LOOKS',935,(me+ghostY)/2,62,C.cool,t,0.3*d);
   },()=>{});
 
 },

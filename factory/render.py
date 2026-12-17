@@ -14,7 +14,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import anim, channels, quiz, sfx, tts, video, visuals
+from . import anim, channels, music as music_mod, quiz, sfx, tts, video, visuals
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -42,7 +42,9 @@ def check_job(job: dict) -> None:
         raise ValueError(f"Spoken text is {words} words; playbook says Curious 110–135 from 2026-11-23 (drama 60–110)")
     check_search_text(job)
     check_engagement(job)
-    if job.get("format") == "v2":
+    if job.get("format") == "v3":
+        check_v3_opener(job)
+    elif job.get("format") == "v2":
         check_v2_opener(job)
     elif job.get("hook_style") in ("ever-wondered", "curiosity"):  # Curious house hook since 2026-11-12
         first = tts.caption_text(tts.scene_lines(job["scenes"][0])[0]["text"]).replace("*", "").strip()
@@ -65,6 +67,8 @@ def _engagement(job: dict) -> dict:
 def _max_seconds(job: dict, ch: dict) -> float:
     """Whole-video cap (voice + quiz hold). 89.5 s = Facebook Reels limit; engagement.max_seconds
     (from its 'since' date) is the playbook cap. Format v2 (2026-12-09) has its own cap."""
+    if job.get("format") == "v3":
+        return min(89.5, float((ch.get("v3") or {}).get("max_seconds", 62)))
     if job.get("format") == "v2":
         return min(89.5, float((ch.get("v2") or {}).get("max_seconds", 55)))
     eng = ch.get("engagement") or {}
@@ -130,10 +134,136 @@ def check_v2(job: dict) -> None:
     if not 70 <= words <= 140:
         raise ValueError(f"v2: {words} spoken words; aim for 85-125 (35-50 s at a natural pace)")
 
+WEAK_OPENERS = ("hey", "hi", "hello", "welcome", "today", "so", "okay", "ok", "well", "um", "in this video",
+                "let's", "lets", "did you know", "have you ever wondered", "have you ever noticed",
+                "here's a fact", "here is a fact", "fun fact", "quick question")
+
+
+def _first_line(job: dict) -> str:
+    return tts.caption_text(tts.scene_lines(job["scenes"][0])[0]["text"]).replace("*", "").strip()
+
+
+def check_v3_opener(job: dict) -> None:
+    """Format v3 hook (Prashant 2026-12-17: "start with a GOOD hook statement all the time").
+    The hook is what the viewer hears in the first ~3 s. It must (1) start on the claim itself, not
+    a greeting or a stock phrase, (2) be about the viewer's own thing ("you"/"your"), (3) be short
+    enough to say in 3 s, (4) leave a gap only the video closes (a contradiction, an impossible-
+    sounding claim, a question, a dare) and (5) not start like the last 3 videos."""
+    first = _first_line(job)
+    low = first.lower()
+    words = re.findall(r"[A-Za-z0-9']+", low)
+    if len(words) > 14:
+        raise ValueError(f"v3: the hook is {len(words)} words; 14 or fewer so it lands in ~3 s: {first!r}")
+    if len(words) < 4:
+        raise ValueError(f"v3: the hook is too thin ({len(words)} words); give it a claim or a question: {first!r}")
+    for weak in WEAK_OPENERS:
+        if low.startswith(weak + " ") or low.startswith(weak + ","):
+            raise ValueError(f'v3: the hook starts with a stock opener ("{weak} ..."): start on the claim itself: {first!r}')
+    if not re.search(r"\b(you|your|you're|you've|yours|we|our)\b", low):
+        raise ValueError(f'v3: the hook must be about the viewer\'s own thing ("you"/"your"): {first!r}')
+    if "?" not in first and not re.search(r"\b(lying|wrong|secret|hidden|never|every|always|actually|on purpose|"
+                                          r"mistake|trick|lie|fooled|only|bet|can't|cannot|impossible|dangerous)\b", low):
+        raise ValueError("v3: the hook must open a gap: a question, or a claim with tension (lying / wrong / hidden / "
+                         f"on purpose / you can't ...): {first!r}")
+    hook_words = len(re.findall(r"[A-Za-z0-9']+", re.sub(r"\*", "", job.get("hook_text", ""))))
+    if not 2 <= hook_words <= 6:
+        raise ValueError(f"v3: hook_text (on screen from frame 1) should be 2-6 words, got {hook_words}")
+    opener = " ".join(words[:3])
+    for prev in _recent_openers(job):
+        if prev == opener:
+            raise ValueError(f'v3: the hook starts like one of the last 3 videos ("{opener} ..."): vary it')
+
+
+def _scene_words(s: dict) -> int:
+    return sum(len(tts.caption_text(l["text"]).split()) for l in tts.scene_lines(s))
+
+
+def _recent_v3(job: dict, n: int = 3) -> list[dict]:
+    base = re.sub(r"-(en|hi)$", "", job.get("id", ""))
+    out = []
+    for f in sorted((ROOT / "jobs" / "curious").glob("curious-20*.json"), reverse=True):
+        if f.stem == base or len(out) >= n:
+            continue
+        try:
+            j = json.loads(f.read_text())
+        except Exception:
+            continue
+        if j.get("format") == "v3" and str(j.get("date") or "") < str(job.get("date") or "9999"):
+            out.append(j)
+    return out
+
+
+def check_v3(job: dict) -> None:
+    """Format v3 (2026-12-17): hook-first, animation-only (code-drawn motion graphics), a friendly
+    like/share/subscribe close on an animated end card, sound that differs every day."""
+    sc = job["scenes"]
+    if any(s.get("quiz") or s.get("shoutout") for s in sc):
+        raise ValueError("v3: no quiz or shoutout scenes; the video ends on the payoff and the like/share/subscribe card")
+    if not 7 <= len(sc) <= 11:
+        raise ValueError(f"v3: {len(sc)} scenes; use 7-11 (a new framing every ~3-4 s)")
+    beats = [s.get("beat") for s in sc]
+    if beats[0] != "hook":
+        raise ValueError('v3: scene 1 needs "beat": "hook"')
+    if beats[-1] != "cta":
+        raise ValueError('v3: the last scene is the like/share/subscribe end card ("beat": "cta")')
+    if "payoff" not in beats[:-1] or beats.index("payoff") < len(sc) // 2:
+        raise ValueError('v3: a "payoff" scene in the second half, before the end card')
+    if "rehook" not in beats[1:-2]:
+        raise ValueError('v3: put a "beat": "rehook" in the middle (a twist that leads into the next step)')
+    # animation only; Gemini pictures are a last resort: at most one scene, with a stated reason
+    pics = [i for i, s in enumerate(sc) if not s.get("anim")]
+    if len(pics) > 1:
+        raise ValueError(f"v3: {len(pics)} picture scenes; animation only (at most 1 Gemini picture, as a last resort)")
+    for i in pics:
+        if i == 0 or not sc[i].get("gemini_reason"):
+            raise ValueError(f'v3: scene {i + 1} is a picture; only a later scene may be, and it needs "gemini_reason" '
+                             "(why code can't draw it). Prashant dislikes the picture look: prefer animation.")
+    for i in range(1, len(sc)):
+        a, b = sc[i - 1], sc[i]
+        if a.get("anim") and a.get("anim") == b.get("anim") and a.get("anim_params") == b.get("anim_params"):
+            raise ValueError(f"v3: scenes {i} and {i + 1} are the same animation shot; give each scene its own shot")
+    for i, s in enumerate(sc):
+        n = _scene_words(s)
+        cap = 26 if s.get("beat") == "cta" else 22
+        if n > cap:
+            raise ValueError(f"v3: scene {i + 1} has {n} words; max {cap}, split it")
+    words = sum(_scene_words(s) for s in sc)
+    if not 90 <= words <= 150:
+        raise ValueError(f"v3: {words} spoken words; aim for 95-140 (40-55 s at a natural pace)")
+    # the close: friendly like + share + subscribe, said out loud, different words every day
+    cta = " ".join(tts.caption_text(l["text"]) for l in tts.scene_lines(sc[-1])).lower()
+    for need, pat in (("like", r"\blike\b"), ("share/send", r"\b(share|send)\b"), ("subscribe", r"\bsubscribe\b")):
+        if not re.search(pat, cta):
+            raise ValueError(f'v3: the closing line must ask people to {need} (friendly, one sentence or two): {cta!r}')
+    if re.search(r"\b(please|beg|i beg|plz|must|have to|or else|you need to)\b", cta):
+        raise ValueError("v3: keep the ask friendly, never pushy (no please/beg/must/have to)")
+    key = " ".join(re.findall(r"[a-z']+", cta)[:5])
+    for prev in _recent_v3(job):
+        p = " ".join(tts.caption_text(l["text"]) for l in tts.scene_lines(prev["scenes"][-1])).lower()
+        if key == " ".join(re.findall(r"[a-z']+", p)[:5]):
+            raise ValueError("v3: the closing line starts like one of the last 3 videos' closing lines; word it differently today")
+    if not re.search(r"\bsubscribe\b", (job.get("youtube") or {}).get("description", "").lower()):
+        raise ValueError("v3: the YouTube description must ask people to subscribe (and like/share)")
+    if not re.search(r"\b(send|share)\b", (job.get("instagram") or {}).get("caption", "").lower()):
+        raise ValueError("v3: the Instagram caption needs the share line (\"Send this to the friend who...\")")
+    if not re.search(r"\b(follow|subscribe)\b", (job.get("facebook") or {}).get("description", "").lower()):
+        raise ValueError("v3: the Facebook description should invite people to follow the page")
+    # sound: the picks must not repeat the previous video's palette
+    mine = [s.get("sfx") for s in sc]
+    for prev in _recent_v3(job, 1):
+        if mine == [s.get("sfx") for s in prev["scenes"]] and any(mine):
+            raise ValueError("v3: the per-scene sfx picks are identical to the previous video's; change at least a few")
+    for i, s in enumerate(sc):
+        if s.get("motion") == "zoom" and not s.get("focus"):
+            raise ValueError(f'v3: scene {i + 1} uses "zoom" with no "focus"')
+
 
 def check_engagement(job: dict) -> None:
     """Hook + quiz rules (Prashant, 2026-11-13): grab people in the first second, re-hook in the
     middle, pay off late, end with a light quiz (not about tomorrow's topic since 2026-11-21), and thank yesterday's fastest."""
+    if job.get("format") == "v3":
+        check_v3(job)
+        return
     if job.get("format") == "v2":
         check_v2(job)
         return
@@ -409,8 +539,8 @@ def youtube_cut(job: dict) -> dict | None:
     the same pictures, animations and (cached) voice, drops the shoutout and quiz card, drops scenes
     marked "yt": false, swaps in a scene's "yt_narration" where given, and ends on a line that runs
     straight back into the opening so the Short loops. Instagram and Facebook keep the full video."""
-    if job.get("format") == "v2":
-        return None  # v2 is already short and has no quiz card: every platform gets the same video
+    if job.get("format") in ("v2", "v3"):
+        return None  # v2/v3 are already short and has no quiz card: every platform gets the same video
     cfg = _cut_cfg(job)
     if not cfg:
         return None
@@ -657,34 +787,45 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
                              poster=ch.get("look") == "poster",
                              handle=(ch.get("handles") or {}).get("instagram"))
 
-    # Sound effects: a soft whoosh on every scene cut, plus the effect Claude picked per scene.
+    # Sound effects: a soft cut sound between scenes, plus the effect Claude picked per scene.
+    # 2026-12-17 (Prashant: sound must differ day to day): the cut sound rotates, a scene with no
+    # "sfx" gets a soft accent, and build_track seeds its kit/pitch from the job id and date.
+    vary = job.get("format") == "v3"
+    day = music_mod._day(job.get("date", ""), job["id"])
     cues, punches, t = [], [], 0.0
     for i, (scene, sa) in enumerate(zip(job["scenes"], scene_audio)):
         pick = scene.get("sfx") or ("boom" if i == 0 else None)
+        if vary and not pick and i % 2 == 1:
+            pick = sfx.ACCENTS[(day + i * 3) % len(sfx.ACCENTS)]
         if i > 0 and pick != "riser":
-            cues.append((max(0.0, t - 0.12), "whoosh"))
+            cues.append((max(0.0, t - 0.12), sfx.CUT_SOUNDS[(day + i) % len(sfx.CUT_SOUNDS)] if vary else "whoosh"))
         if pick:
             cues.append((t + float(scene.get("sfx_at", 0)), pick))
         if i == 0 or scene.get("punch") or pick in ("boom", "thud", "crash"):
             punches.append(t + float(scene.get("sfx_at", 0)))
         t += sa.duration
-    fx = sfx.build_track(cues, t, work / "sfx.wav") if job.get("sfx", True) else None
+    fx = (sfx.build_track(cues, t, work / "sfx.wav", seed=job["id"], date=str(job.get("date", "")))
+          if job.get("sfx", True) else None)
 
-    # Music bed: picked by mood from assets/music/<mood>-*.mp3. If the page uses music,
-    # a missing library stops the video rather than posting it without music.
+    # Music bed: a library track from assets/music/<mood>-*.mp3 if there is one, otherwise composed
+    # in code for this video (factory/music.py: style, key, mode and tempo rotate daily).
     use_music = job.get("music", ch.get("music", False))
-    music = None
+    music, music_gain, music_plan = None, 0.12, None
     if use_music:
         lib = ROOT / "assets" / "music"
         mood = job.get("music_mood") or ch.get("music_mood", "")
         tracks = sorted(lib.glob(f"{mood}-*.mp3")) or sorted(lib.glob("*.mp3"))
-        if not tracks:
-            raise RuntimeError("This page uses music but assets/music has no tracks yet")
-        music = random.Random(job["id"]).choice(tracks)
+        if tracks:
+            music = random.Random(job["id"]).choice(tracks)
+        else:
+            music, music_plan = music_mod.generate(str(job.get("date", "")), job["id"], t, work / "music.wav")
+            music_gain = 1.0
+            print(f"[music] {music_plan['style']} in key {music_plan['key']} {music_plan['mode']} "
+                  f"at {music_plan['bpm']} bpm, sfx kit {sfx.kit_for(str(job.get('date', '')), job['id'])}", flush=True)
 
     final = out_dir / "final.mp4"
     print("[assemble]", flush=True)
-    video.assemble(shots, scene_audio, ass, music, final, fx, punches)
+    video.assemble(shots, scene_audio, ass, music, final, fx, punches, music_gain)
     video.thumbnail(final, out_dir / "thumb.jpg")
 
     yt = job["youtube"]  # the search phrases double as YouTube tags
@@ -693,6 +834,9 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
     meta["language"] = job.get("language")
     meta["duration"] = round(sum(s.duration for s in scene_audio), 2)
     meta["bucket"] = job.get("bucket")
+    if music_plan:
+        meta["audio"] = {"music": {k: music_plan[k] for k in ("style", "key", "mode", "bpm")},
+                         "sfx_kit": sfx.kit_for(str(job.get("date", "")), job["id"])}
     ta = ch.get("instagram_trend_audio") or {}
     if ta.get("on") and str(job.get("date") or "") >= ta.get("since", "9999"):
         meta["instagram"]["trend_audio"] = {"audio_volume": int(ta.get("audio_volume", 0))}

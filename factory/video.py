@@ -228,7 +228,8 @@ def _punch_filter(punches: list[float]) -> str:
 
 
 def assemble(shots: list[Path], scenes: list[SceneAudio], ass: Path, music: Path | None, out: Path,
-             sfx_track: Path | None = None, punches: list[float] | None = None) -> Path:
+             sfx_track: Path | None = None, punches: list[float] | None = None,
+             music_gain: float = 0.12) -> Path:
     work = ass.parent
     lst = work / "shots.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in shots))
@@ -253,7 +254,7 @@ def assemble(shots: list[Path], scenes: list[SceneAudio], ass: Path, music: Path
         n += 1
     if music:
         cmd += ["-stream_loop", "-1", "-i", str(music)]
-        chain.append(f"[{n}:a]aresample=48000,volume=0.12,afade=t=in:d=0.5,"
+        chain.append(f"[{n}:a]aresample=48000,volume={music_gain},afade=t=in:d=0.5,"
                      f"afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5[m]")
         chain.append("[m][vs]sidechaincompress=threshold=0.05:ratio=6[md]")  # music dips under the voice
         mix.append("[md]")

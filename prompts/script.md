@@ -2,7 +2,7 @@
 
 > 2026-12-17 (Prashant): "Someone watching the video should LOVE the kind of videos getting generated."
 > Rework: (1) hook-first, (2) every scene is a hand-built motion-graphics animation, never a lazy
-> diagram and never a Gemini picture (last resort only), (3) the sound is different every day,
+> diagram and never a Gemini picture (last resort only), (3) the sound effects are different every day (no music),
 > (4) every video closes with a friendly like / share / subscribe on an animated end card.
 > `prompts/script-v1.md` and the v2 text that used to be here are history; do not follow them.
 > Reference job (copy its FORMAT and its quality): `jobs/curious/curious-2026-12-17-side-mirror.json`
@@ -72,17 +72,19 @@ The first line of scene 1 (`beat: "hook"`) is checked by the render (`check_v3_o
   checks: 90-150 incl. the closing line). One twist in the middle (`beat: "rehook"`): "But there's a catch...".
   `beat: "payoff"` in the second half: one clean sentence that answers the hook, before the end card.
 - **How it sounds:** a friend who just found this out. Contractions, short sentences, numbers as words, nothing
-  you'd stumble on. 1-2 `*stressed*` words per scene (the captions highlight them). At most one
-  `<short pause>`, right before the payoff. One `delivery` per scene from: warm, curious, lean-in, build,
+  you'd stumble on. 1-2 `*stressed*` words per scene (the captions highlight them). No `<short pause>` tags
+  (Prashant: pauses sounded wrong; write short sentences and let the full stops do the pausing). One `delivery` per scene from: warm, curious, lean-in, build,
   reveal, light, serious. Read the whole script aloud in your head; fix every trip and double meaning.
 - **The close (last scene, `beat: "cta"`, `"share": true`, anim `anims/cta.html`):** one or two friendly
   sentences, 26 words max, that ask for a LIKE, a SHARE (to a named person-type tied to THIS topic) and a
   SUBSCRIBE, in that order (the end card's three beats land in that order). Worded differently every day, never
   pushy (no please / must / have to / beg): "Did that click? Like it, send it to the friend who changes lanes too
   close, and subscribe for a new *why* every day." The render refuses a close that starts like the last 3.
-- `sfx` per scene: pick different sounds from the video before (the render refuses an identical list). The
-  factory also rotates the kit, the cut sounds and the music on its own (below); you only choose accents.
-  Available: boom thud thump pop ding chime sparkle shimmer tick click bubble swish zap boing crash riser.
+- `sfx` per scene (accents only; the factory handles the big moments): the opening hit, the build before the
+  twist and the REVEAL are sound FAMILIES with several different designs that rotate daily, so never pick the
+  reveal sound yourself (the payoff always gets today's reveal, timed to its punchline sentence). Pick soft
+  accents for the middle scenes, different from the video before: pop tick click bubble swish chime ding
+  shimmer thump zap boing. NO MUSIC (Prashant 2026-12-17: it was bad; music is off).
 
 ## 5. The animations: make it the kind of video people love
 Prashant: "no lazy animations, no boring cartoon pictures". Every scene, scene 1 and the end card included, is
@@ -124,12 +126,12 @@ easing, seeded dust). Add new generally useful helpers to `kit.js`, not to one p
   shots and review once more (max 2 rounds), then ship the best version.
 
 ## 6. Sound (automatic; know what it does)
-Music is composed in code per video (`factory/music.py`): style (marimba / bell pad / lofi keys / pizzicato),
-key, mode, progression and tempo rotate daily and are seeded by the job id; it enters softly under the hook,
-builds, resolves under the end card, and ducks under the voice. The sound-effect kit (`factory/sfx.py`: pitch,
-brightness, decay), the between-scene cut sound and the accents also change daily, and every cue is nudged
-so a repeated sound isn't a copy. The render prints `[music] ...` and writes `meta.json → audio`.
-Prashant can drop mp3s into `assets/music/` to override; otherwise never touch this.
+Voice plus sound effects only. NO music (Prashant 2026-12-17). `factory/sfx.py` builds the effects fresh for
+every video: a daily kit (pitch / brightness / decay), a rotating between-scene sound, soft accents, and three
+FAMILIES with several real designs each: `hit` (scene 1, 5 designs), `rise` (the build before the twist, 4) and
+`reveal` (the payoff, 7: bell arpeggio, swell + hit, glass shimmer, chord stab, magic wand run, drop + ding,
+marimba run). The day picks the design (never the same two days running) and the notes are drawn from the
+video's seed. The render prints `[sfx] kit ..., reveal=...` and writes `meta.json -> audio`.
 
 ## 7. Search, captions, job
 `keywords`: 2-3 phrases people type (main first). The main phrase goes in the YouTube title (under 60

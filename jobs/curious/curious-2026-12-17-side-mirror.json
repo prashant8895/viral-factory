@@ -4,7 +4,7 @@
  "languages": [
   "en"
  ],
- "publish": false,
+ "publish": true,
  "date": "2026-12-17",
  "slot": "23:30",
  "bucket": "seen-but-missed",
@@ -38,7 +38,7 @@
    "overlays": [],
    "visual": "motion graphics (anims/side-mirror-v2.html, shot hook)",
    "motion": "push",
-   "sfx": "boom"
+   "sfx": "hit"
   },
   {
    "beat": "loop",
@@ -93,7 +93,7 @@
    "visual": "motion graphics (anims/side-mirror-v2.html, shot shrink)",
    "motion": "push",
    "headline": "STEP 3/3: EVERYTHING *SHRINKS*",
-   "sfx": "riser"
+   "sfx": "rise"
   },
   {
    "beat": "explain",
@@ -112,7 +112,7 @@
   {
    "beat": "payoff",
    "delivery": "reveal",
-   "narration": "It trades true distance for a wider view. <short pause> That's why it *warns* you.",
+   "narration": "It trades true distance for a wider view. That's why it *warns* you.",
    "anim": "anims/side-mirror-v2.html",
    "anim_params": {
     "shot": "payoff"
@@ -120,7 +120,7 @@
    "overlays": [],
    "visual": "motion graphics (anims/side-mirror-v2.html, shot payoff)",
    "motion": "push",
-   "sfx": "sparkle"
+   "sfx": "reveal"
   },
   {
    "beat": "cta",

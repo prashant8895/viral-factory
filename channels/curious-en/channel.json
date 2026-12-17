@@ -5,7 +5,7 @@
   "slot": "23:30",
   "style": "clean hand-drawn 2D editorial illustration, explainer-video style, bold simple shapes, soft flat colours with gentle grain texture, crisp dark outlines, one consistent palette for every scene: warm cream background, charcoal outlines, teal and soft orange accents, simple uncluttered background, clear single subject, not a photo, not 3D render, vertical composition, leave the top third uncluttered for a title",
   "animate_scenes": 0,
-  "music": true,
+  "music": false,
   "look": "poster",
   "tts": "gemini",
   "voices": {
@@ -126,7 +126,7 @@
   "pace_max_wps": 3.0,
   "style_v2_2026_12_09": "bright clean stylised 3D render like a high-end explainer animation, clearly CG and not a photo, soft studio lighting, rich saturated colours, crisp detail on the part that matters, cutaway or x-ray view when the inside matters, simple dark blue-grey gradient background, one clear subject large in frame, vertical composition, top fifth uncluttered for a title",
   "pace_wps_v2": 2.7,
-  "music_note": "2026-12-17: music is composed in code per video (factory/music.py), rotating style/key/mode daily; drop mp3s into assets/music to override.",
+  "music_note": "2026-12-17 (Prashant: 'remove the music, so so bad'): music is OFF. factory/music.py stays in the repo but unused; do not turn it on unless Prashant asks. Sound = voice + sound effects only (factory/sfx.py).",
   "v3": {
     "since": "2026-12-17",
     "max_seconds": 62,

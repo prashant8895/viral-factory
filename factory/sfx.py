@@ -164,6 +164,179 @@ def shimmer(d=1.2):
     return out * np.sin(np.linspace(0, np.pi, n)) ** 2 * 0.3
 
 
+# ------------------------------------------------------------------ sound families
+# 2026-12-17 (Prashant: "the reveal sound effect is still the same"): "reveal", "hit" and "rise" are
+# FAMILIES. Each has several genuinely different designs (not one sound pitched up and down); the
+# day picks the design, and the notes inside it are drawn fresh from this video's seed.
+PENTA = [0, 2, 4, 7, 9]
+
+
+def _notes(n: int, up: bool = True, root: int | None = None) -> list[float]:
+    """n pentatonic notes (Hz) from a root in C4-G4, ascending or descending, random start degree."""
+    root = root if root is not None else int(rng.integers(60, 68))
+    start = int(rng.integers(0, 3))
+    seq = [root + PENTA[(start + i) % 5] + 12 * ((start + i) // 5) for i in range(n)]
+    seq = seq if up else seq[::-1]
+    return [440.0 * 2 ** ((m - 69) / 12) for m in seq]
+
+
+def _bell(f: float, d: float, amp: float = 1.0) -> np.ndarray:
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    s = sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * dc)
+            for r, a, dc in ((1, 1.0, 2.4), (2.76, 0.4, 3.8), (5.4, 0.2, 6.0), (8.9, 0.1, 9.0)))
+    return s * _env(n, 0.001, 0.4) * amp
+
+
+def _pluckn(f: float, d: float, amp: float = 1.0) -> np.ndarray:
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * k * t) / k ** 1.2 * np.exp(-t * (6 + 4 * k)) for k in range(1, 6))
+    return s * _env(n, 0.001, 5) * amp
+
+
+def _mix(parts: list[tuple[float, np.ndarray]]) -> np.ndarray:
+    n = max(int(at * SR) + len(x) for at, x in parts)
+    out = np.zeros(n)
+    for at, x in parts:
+        i = int(at * SR)
+        out[i:i + len(x)] += x
+    return out
+
+
+def _swell(d: float, lo=300, hi=7000) -> np.ndarray:
+    n = int(d * SR)
+    return _bandpass_sweep(rng.standard_normal(n), lo, hi) * np.linspace(0, 1, n) ** 2
+
+
+def reveal_arp():
+    f = _notes(5)
+    parts = [(i * 0.085, _bell(x, 0.6 if i < 4 else 1.6, 0.8)) for i, x in enumerate(f)]
+    parts.append((0.3, shimmer(1.2) * 0.5))
+    return _mix(parts)
+
+
+def reveal_swell_hit():
+    root = _notes(1)[0]
+    chord = [_bell(root * r, 1.5, 0.7) for r in (1, 1.26, 1.5)]
+    return _mix([(0, _swell(0.65)), (0.65, thud(0.5) * 1.3)] + [(0.66, c) for c in chord])
+
+
+def reveal_glass():
+    parts = []
+    for _ in range(8):
+        f = float(rng.uniform(2200, 5200))
+        n = int(0.5 * SR)
+        t = np.arange(n) / SR
+        parts.append((float(rng.uniform(0, 0.45)), np.sin(2 * np.pi * f * t) * _env(n, 0.001, 16) * 0.5))
+    f0 = _notes(1)[0] * 2
+    parts += [(0.35, _bell(f0, 1.4, 0.55)), (0.35, _bell(f0 * 1.5, 1.4, 0.35))]
+    return _mix(parts)
+
+
+def reveal_stab():
+    root = _notes(1)[0] / 2
+    chord = [(0.28, _pluckn(root * r, 0.9, 0.7)) for r in (1, 1.26, 1.5, 2)]
+    n = int(0.7 * SR)
+    t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * np.cumsum(70 * np.exp(-t * 3) + 32) / SR) * _env(n, 0.003, 4) * 0.9
+    return _mix([(0, whoosh(0.3) * 0.8), (0.28, sub)] + chord)
+
+
+def reveal_wand():
+    f = _notes(14, True, int(rng.integers(64, 70)))
+    parts = [(i * 0.04, _bell(x * 2, 0.35, 0.5)) for i, x in enumerate(f)]
+    parts.append((14 * 0.04, _bell(f[-1] * 2, 1.5, 0.9)))
+    return _mix(parts)
+
+
+def reveal_drop():
+    n = int(0.3 * SR)
+    t = np.arange(n) / SR
+    z = np.sin(2 * np.pi * np.cumsum(1700 * np.exp(-t * 9) + 180) / SR) * _env(n, 0.002, 6) * 0.7
+    f = _notes(1)[0] * 2
+    return _mix([(0, z), (0.3, pop(0.15) * 0.8), (0.36, _bell(f, 1.4, 0.8)), (0.36, _bell(f * 1.5, 1.2, 0.4))])
+
+
+def reveal_run():
+    f = _notes(4, False)
+    parts = [(i * 0.1, _pluckn(x, 0.45, 0.8)) for i, x in enumerate(f)]
+    top = f[0] * 1.5
+    parts += [(0.5, _bell(top, 1.5, 0.9)), (0.5, _bell(top * 1.25, 1.4, 0.5))]
+    return _mix(parts)
+
+
+REVEALS = [reveal_arp, reveal_swell_hit, reveal_glass, reveal_stab, reveal_wand, reveal_drop, reveal_run]
+
+
+def hit_boom():
+    return boom(1.2)
+
+
+def hit_thump_ping():
+    return _mix([(0, thump(0.6) * 1.2), (0, _bell(_notes(1)[0] * 4, 0.9, 0.35)), (0.01, crash(0.35) * 0.5)])
+
+
+def hit_zap_boom():
+    return _mix([(0, zap(0.3) * 0.9), (0.18, boom(1.1))])
+
+
+def hit_riser_boom():
+    return _mix([(0, riser(0.55) * 0.8), (0.55, boom(1.0))])
+
+
+def hit_stab():
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    root = float(rng.uniform(70, 95))
+    saw = sum(np.sin(2 * np.pi * root * r * k * t) / k for r in (1, 1.5) for k in range(1, 8))
+    return _mix([(0, np.tanh(saw * 0.7) * _env(n, 0.003, 9) * 0.8), (0, thud(0.4) * 0.8)])
+
+
+HITS = [hit_boom, hit_thump_ping, hit_zap_boom, hit_riser_boom, hit_stab]
+
+
+def rise_noise():
+    return riser(1.4)
+
+
+def rise_tone():
+    n = int(1.3 * SR)
+    t = np.arange(n) / SR
+    f = 220 * 2 ** (t / 1.3 * 2.5)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t)) * np.linspace(0.2, 1, n) * 0.7
+
+
+def rise_ticks():
+    parts, at = [], 0.0
+    for i in range(14):
+        parts.append((at, click(0.06) * (0.4 + i * 0.05)))
+        at += max(0.04, 0.17 - i * 0.011)
+    parts.append((at + 0.02, _bell(_notes(1)[0] * 2, 0.9, 0.5)))
+    return _mix(parts)
+
+
+def rise_swell_ping():
+    return _mix([(0, _swell(1.0, 200, 5000) * 0.9), (1.0, _bell(_notes(1)[0] * 2, 1.0, 0.6))])
+
+
+RISES = [rise_noise, rise_tone, rise_ticks, rise_swell_ping]
+FAMILIES = {"reveal": REVEALS, "hit": HITS, "rise": RISES}
+FAMILY_LEVEL = {"reveal": 0.36, "hit": 0.5, "rise": 0.3}
+
+
+def variant(family: str, date: str, seed: str = "") -> int:
+    """Today's design in a family. Steps by a number coprime with the family size, so two days in a
+    row never share a design and every design comes round."""
+    import datetime as dt
+    try:
+        day = dt.date.fromisoformat(str(date)[:10]).toordinal()
+    except ValueError:
+        day = int(hashlib.sha256(seed.encode()).hexdigest(), 16) % 10000
+    n = len(FAMILIES[family])
+    return (day * 3 + (1 if family == "hit" else 0)) % n
+
+
 SOUNDS = {"whoosh": whoosh, "boom": boom, "thud": thud, "pop": pop, "ding": ding, "riser": riser,
           "sparkle": sparkle, "boing": boing, "tick": tick, "crash": crash, "swish": swish,
           "click": click, "bubble": bubble, "zap": zap, "chime": chime, "thump": thump, "shimmer": shimmer}
@@ -223,11 +396,16 @@ def build_track(cues: list[tuple[float, str]], total: float, out: Path, seed: st
     kit = KITS[kit_for(date, seed)]
     track = np.zeros(int((total + 3) * SR))
     for at, name in cues:
-        if name not in SOUNDS:
-            raise ValueError(f"Unknown sound effect '{name}'. Use one of: {', '.join(SOUNDS)}")
-        s = _shape(SOUNDS[name](), kit, r)
-        s = s / (np.abs(s).max() + 1e-9) * LEVEL[name] * r.uniform(0.88, 1.08)
-        if name == "riser":  # a riser should peak on the cue, not start there
+        if name in FAMILIES:
+            fn = FAMILIES[name][variant(name, date, seed)]
+            level = FAMILY_LEVEL[name]
+        elif name in SOUNDS:
+            fn, level = SOUNDS[name], LEVEL[name]
+        else:
+            raise ValueError(f"Unknown sound effect '{name}'. Use one of: {', '.join(list(SOUNDS) + list(FAMILIES))}")
+        s = _shape(fn(), kit, r)
+        s = s / (np.abs(s).max() + 1e-9) * level * r.uniform(0.9, 1.06)
+        if name in ("riser", "rise"):  # a rise should peak on the cue, not start there
             at = max(0.0, at - len(s) / SR)
         i = int(at * SR)
         track[i:i + len(s)] += s[: len(track) - i]

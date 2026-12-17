@@ -633,6 +633,15 @@ def _render_cut(job: dict, img_dir: Path | None) -> Path:
     return _render(job, ch, img_dir, None, cap=cap)
 
 
+def _last_sentence_start(sa) -> float:
+    """Seconds into a scene's audio where its last sentence starts (the punchline), else 0."""
+    ws = sa.words
+    for k in range(len(ws) - 2, -1, -1):
+        if re.search(r"[.!?]$", ws[k].text.strip()):
+            return ws[k + 1].start
+    return 0.0
+
+
 def _spoken_end(sa) -> float:
     """Seconds into a scene's audio where the last word ends (the whole clip if no timings)."""
     return max((w.end for w in sa.words), default=sa.duration)
@@ -795,17 +804,34 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
     cues, punches, t = [], [], 0.0
     for i, (scene, sa) in enumerate(zip(job["scenes"], scene_audio)):
         pick = scene.get("sfx") or ("boom" if i == 0 else None)
-        if vary and not pick and i % 2 == 1:
-            pick = sfx.ACCENTS[(day + i * 3) % len(sfx.ACCENTS)]
-        if i > 0 and pick != "riser":
+        at = float(scene.get("sfx_at", 0))
+        if vary:
+            # Families rotate their design daily (factory/sfx.py): the opening hit, the build-up before
+            # the twist, and the REVEAL, which lands on the punchline sentence (Prashant 2026-12-17:
+            # the reveal sound was the same every day).
+            beat = scene.get("beat")
+            if i == 0:
+                pick = "hit"
+            elif beat == "payoff":
+                pick = "reveal"
+                at = max(0.0, _last_sentence_start(sa) - 0.1)
+            elif beat == "rehook" and (not pick or pick in ("riser", "boom")):
+                pick = "rise"
+            elif not pick and i % 2 == 1:
+                pick = sfx.ACCENTS[(day + i * 3) % len(sfx.ACCENTS)]
+        if i > 0 and pick not in ("riser", "rise"):
             cues.append((max(0.0, t - 0.12), sfx.CUT_SOUNDS[(day + i) % len(sfx.CUT_SOUNDS)] if vary else "whoosh"))
         if pick:
-            cues.append((t + float(scene.get("sfx_at", 0)), pick))
-        if i == 0 or scene.get("punch") or pick in ("boom", "thud", "crash"):
-            punches.append(t + float(scene.get("sfx_at", 0)))
+            cues.append((t + at, pick))
+        if i == 0 or scene.get("punch") or pick in ("boom", "thud", "crash", "hit", "reveal"):
+            punches.append(t + at)
         t += sa.duration
     fx = (sfx.build_track(cues, t, work / "sfx.wav", seed=job["id"], date=str(job.get("date", "")))
           if job.get("sfx", True) else None)
+    if fx and vary:
+        d_ = str(job.get("date", ""))
+        print("[sfx] kit " + sfx.kit_for(d_, job["id"]) + ", " + ", ".join(
+            f"{f}={sfx.FAMILIES[f][sfx.variant(f, d_, job['id'])].__name__}" for f in sfx.FAMILIES), flush=True)
 
     # Music bed: a library track from assets/music/<mood>-*.mp3 if there is one, otherwise composed
     # in code for this video (factory/music.py: style, key, mode and tempo rotate daily).
@@ -834,9 +860,11 @@ def _render(job: dict, ch: dict, img_dir: Path | None, shout, cap: float | None 
     meta["language"] = job.get("language")
     meta["duration"] = round(sum(s.duration for s in scene_audio), 2)
     meta["bucket"] = job.get("bucket")
+    meta["audio"] = {"sfx_kit": sfx.kit_for(str(job.get("date", "")), job["id"]),
+                     "designs": {f: sfx.FAMILIES[f][sfx.variant(f, str(job.get("date", "")), job["id"])].__name__
+                                 for f in sfx.FAMILIES}}
     if music_plan:
-        meta["audio"] = {"music": {k: music_plan[k] for k in ("style", "key", "mode", "bpm")},
-                         "sfx_kit": sfx.kit_for(str(job.get("date", "")), job["id"])}
+        meta["audio"]["music"] = {k: music_plan[k] for k in ("style", "key", "mode", "bpm")}
     ta = ch.get("instagram_trend_audio") or {}
     if ta.get("on") and str(job.get("date") or "") >= ta.get("since", "9999"):
         meta["instagram"]["trend_audio"] = {"audio_volume": int(ta.get("audio_volume", 0))}

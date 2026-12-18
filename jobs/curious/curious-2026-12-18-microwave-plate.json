@@ -5,7 +5,7 @@
  "languages": [
   "en"
  ],
- "publish": false,
+ "publish": true,
  "date": "2026-12-18",
  "slot": "23:30",
  "bucket": "how it works",

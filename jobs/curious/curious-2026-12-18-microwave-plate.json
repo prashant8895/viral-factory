@@ -1,0 +1,185 @@
+{
+ "id": "curious-2026-12-18-microwave-plate",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": false,
+ "date": "2026-12-18",
+ "slot": "23:30",
+ "bucket": "how it works",
+ "hook_style": "dare",
+ "picture_style": "motion-graphics",
+ "seed": 12182,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "WHY DOES IT *SPIN*?",
+ "keywords": [
+  "why does the microwave plate spin",
+  "microwave turntable",
+  "why microwave heats unevenly"
+ ],
+ "sources": [
+  "https://www.scienceabc.com/innovation/why-do-we-need-a-turntable-in-microwaves",
+  "https://www.comsol.com/blogs/why-does-a-microwave-heat-food-unevenly/",
+  "https://interactivetextbooks.tudelft.nl/showthephysics/demos/demo49/demo49.html",
+  "https://www.open.edu/openlearn/science-maths-technology/science/physics-and-astronomy/physics/measure-the-speed-light-your-microwave"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Bet you can't say why your microwave plate has to *spin*.",
+   "anim": "anims/microwave-plate-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/microwave-plate-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "loop",
+   "delivery": "curious",
+   "narration": "Inside, the waves bounce off the metal walls, back and *forth*.",
+   "anim": "anims/microwave-plate-v2.html",
+   "anim_params": {
+    "shot": "bounce"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/microwave-plate-v2.html, shot bounce)",
+   "motion": "push",
+   "headline": "WAVES *BOUNCE*",
+   "sfx": "zap"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Where they stack up, you get a *hot spot*. Where they cancel, a cold one.",
+   "anim": "anims/microwave-plate-v2.html",
+   "anim_params": {
+    "shot": "stack"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/microwave-plate-v2.html, shot stack)",
+   "motion": "push",
+   "headline": "STEP 1/3: *HOT* AND COLD",
+   "sfx": "ding"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "And those spots stay put. Hot, cold, hot, like squares on a *chessboard*.",
+   "anim": "anims/microwave-plate-v2.html",
+   "anim_params": {
+    "shot": "grid"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/microwave-plate-v2.html, shot grid)",
+   "motion": "push",
+   "headline": "LIKE A *CHESSBOARD*",
+   "sfx": "tick"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "serious",
+   "narration": "But there's a catch. Food that sits still cooks in one square and stays *icy* in the next.",
+   "anim": "anims/microwave-plate-v2.html",
+   "anim_params": {
+    "shot": "still"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/microwave-plate-v2.html, shot still)",
+   "motion": "push",
+   "headline": "STEP 2/3: *UNEVEN*",
+   "sfx": "rise"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "Pull the plate out, zap a chocolate bar, and it melts in spots about *six* centimetres apart.",
+   "anim": "anims/microwave-plate-v2.html",
+   "anim_params": {
+    "shot": "choc"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/microwave-plate-v2.html, shot choc)",
+   "motion": "push",
+   "headline": "THE *PROOF*",
+   "sfx": "shimmer"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "So the plate turns. It walks every bite through the hot spots, over and *over*.",
+   "anim": "anims/microwave-plate-v2.html",
+   "anim_params": {
+    "shot": "turns"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/microwave-plate-v2.html, shot turns)",
+   "motion": "push",
+   "headline": "STEP 3/3: IT *TURNS*",
+   "sfx": "click"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "The spin doesn't make heat. It *shares* it around, so no bite stays cold.",
+   "anim": "anims/microwave-plate-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/microwave-plate-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "If that clicked, hit like, send it to the friend with the icy-middle leftovers, and subscribe for a new *why* every day.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your steering wheel locks when the car's off"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "pop",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why does the microwave plate spin? #shorts",
+  "description": "Microwaves bounce off the metal walls and form a standing wave: fixed hot spots where the waves stack up and cold spots where they cancel, about six centimetres apart (half the 12 cm wavelength). Food that sits still cooks in the hot spots and stays cold in the others, which is why your microwave heats unevenly. The turntable carries every bite through the hot and cold spots so the heat evens out. Take the plate out and melt a chocolate bar and you'll see the spots.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your steering wheel locks when the car's off\n\nSources: ScienceABC, COMSOL, TU Delft, The Open University\nAnimation made in code\n#shorts #microwave #howitworks",
+  "tags": [
+   "why does the microwave plate spin",
+   "microwave turntable",
+   "why microwave heats unevenly",
+   "microwave hot spots",
+   "standing waves",
+   "microwave",
+   "how it works",
+   "did you know",
+   "science facts",
+   "everyday science",
+   "the more you know"
+  ]
+ },
+ "instagram": {
+  "caption": "Why does the microwave plate spin? Bet you can't say. 🍲\nMicrowave turntable explained: the waves bounce into fixed hot and cold spots, which is why your microwave heats unevenly, so the plate walks every bite through them.\nSend this to the friend whose leftovers are always icy in the middle. Like and follow for a new \"why\" every day.\n\nSources: ScienceABC, COMSOL, The Open University\nAnimation made in code\n#ohthatswhy #microwave #kitchenscience #howitworks #everydayscience\n\nNext video: Why your steering wheel locks when the car's off"
+ },
+ "facebook": {
+  "description": "Why does the microwave plate spin? Inside, the waves bounce off the metal walls and settle into fixed hot and cold spots, about six centimetres apart. Food that sat still would cook in some spots and stay icy in others, so the turntable carries every bite through them and the heat evens out. Send this to the friend whose leftovers are always icy in the middle. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your steering wheel locks when the car's off"
+ },
+ "next": {
+  "topic": "why your steering wheel locks when the car's off (spring-loaded pin, notch, wiggle to free a stuck key)",
+  "title": "Why your steering wheel locks when the car's off",
+  "pitch": "curious-2026-12-18#1"
+ }
+}

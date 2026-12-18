@@ -1,0 +1,330 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Microwave turntable, whole video in motion graphics. params.shot:
+//  "hook"    3/4 microwave, lit window, the plate spinning with a bowl, timer ticking, push into the glass
+//  "bounce"  cross-section: one glowing wave zig-zags off the metal walls, BOUNCES counter ticks up
+//  "stack"   two waves meet and lock into a standing wave: HOT spots glow where they stack, COLD where they cancel
+//  "grid"    top-down floor: the heat map sweeps in, hot blobs pulse in place like a chessboard, pins stay put
+//  "still"   a still plate of leftovers: parts over hot spots steam, parts over cold spots frost; HOT/COLD bars split
+//  "choc"    plate out, a chocolate bar melts in spots; a ruler draws between two melts, counter 0 -> 6 CM
+//  "turns"   the plate turns: one orange bite traces a circle through hot and cold, HOT SPOTS PASSED ticks up
+//  "payoff"  back on the microwave: timer hits 0:00, the bowl glows evenly, the HOT/COLD bars meet: EVEN HEAT
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,counter,drawArrow,shade,clamp}=K;
+
+// ---------- the standing-wave heat field (fixed: this IS the point) ----------
+function heat(u,v){ // u,v in 0..1 across the oven floor -> 0 (cold) .. 1 (hot)
+  const a=Math.pow(Math.sin(3*Math.PI*u)*Math.sin(3*Math.PI*v),2);
+  const b=Math.pow(Math.sin(2*Math.PI*u+0.6)*Math.sin(2*Math.PI*v+1.1),2);
+  return clamp(0.78*a+0.32*b,0,1);
+}
+const HOTC=[255,150,40], MIDC=[120,60,90], COLDC=[60,150,255];
+function heatCol(h,al){
+  const c=h<0.5?COLDC.map((v,i)=>lerp(v,MIDC[i],h*2)):MIDC.map((v,i)=>lerp(v,HOTC[i],(h-0.5)*2));
+  return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${al})`;
+}
+const HM=(()=>{const n=96,cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d'),im=g.createImageData(n,n);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const h=heat(i/(n-1),j/(n-1)),o=(j*n+i)*4;
+    const c=h<0.5?COLDC.map((v,k)=>lerp(v,MIDC[k],h*2)):MIDC.map((v,k)=>lerp(v,HOTC[k],(h-0.5)*2));
+    im.data[o]=c[0];im.data[o+1]=c[1];im.data[o+2]=c[2];im.data[o+3]=255}
+  g.putImageData(im,0,0);return cv})();
+
+// ---------- the microwave, 3/4 front ----------
+const BX=110,BY=600,BW=860,BH=560, WX=180,WY=672,WW=500,WH=416;
+function timerText(sec){sec=Math.max(0,Math.ceil(sec));return `0:${String(sec).padStart(2,'0')}`}
+function bowl(px,py,s,glowK,even){
+  x.save();x.translate(px,py);x.scale(s,s);
+  shadow(()=>{x.fillStyle='rgba(0,0,0,0.5)';x.beginPath();x.ellipse(0,40,95,20,0,0,7);x.fill()},20,6);
+  const g=x.createLinearGradient(-90,0,90,0);g.addColorStop(0,'#9aa8c6');g.addColorStop(0.45,'#f4f7ff');g.addColorStop(1,'#7d8aa8');
+  x.fillStyle=g;x.beginPath();x.moveTo(-90,-10);x.bezierCurveTo(-85,50,85,50,90,-10);x.closePath();x.fill();
+  // food top
+  const fg=x.createRadialGradient(-20,-14,4,0,-10,90);
+  if(even){fg.addColorStop(0,'#ffd27a');fg.addColorStop(1,'#e07a2a')}
+  else{fg.addColorStop(0,'#ffb35a');fg.addColorStop(0.5,'#b86a3a');fg.addColorStop(1,'#8fc7ff')}
+  glow(C.key,40*glowK,()=>{x.fillStyle=fg;x.beginPath();x.ellipse(0,-10,88,22,0,0,7);x.fill()});
+  x.restore();
+}
+function steam(px,py,t,n,k,col){
+  if(k<=0)return;x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<n;i++){const ph=(t*0.6+i/n)%1,sx=px+(i-(n-1)/2)*22+Math.sin(t*2+i*1.7)*14;
+    x.globalAlpha=k*(1-ph)*0.5;x.strokeStyle=col||'#ffe2c0';x.lineWidth=8;x.lineCap='round';x.beginPath();
+    for(let s=0;s<=10;s++){const yy=py-ph*120-s*9;x.lineTo(sx+Math.sin(s*0.7+t*3+i)*10,yy)}x.stroke()}
+  x.restore();x.globalAlpha=1;
+}
+function microwave(t,o){ // o: {spin, timer, on(0..1), even(0..1), steamK}
+  // floor shadow
+  shadow(()=>{x.fillStyle='rgba(0,0,0,0.6)';x.beginPath();x.ellipse(560,BY+BH+20,520,40,0,0,7);x.fill()},60,10);
+  // top + side faces (depth)
+  x.fillStyle='#3a4870';x.beginPath();x.moveTo(BX,BY);x.lineTo(BX+BW,BY);x.lineTo(BX+BW+46,BY-52);x.lineTo(BX+46,BY-52);x.closePath();x.fill();
+  x.fillStyle='#161d33';x.beginPath();x.moveTo(BX+BW,BY);x.lineTo(BX+BW+46,BY-52);x.lineTo(BX+BW+46,BY+BH-52);x.lineTo(BX+BW,BY+BH);x.closePath();x.fill();
+  // front
+  const fg=x.createLinearGradient(BX,BY,BX+BW,BY+BH);fg.addColorStop(0,'#55648f');fg.addColorStop(0.5,'#2e3a5e');fg.addColorStop(1,'#1b2240');
+  shadow(()=>{x.fillStyle=fg;x.beginPath();x.roundRect(BX,BY,BW,BH,26);x.fill()},50,30);
+  x.strokeStyle='rgba(255,255,255,0.22)';x.lineWidth=3;x.beginPath();x.roundRect(BX+3,BY+3,BW-6,BH-6,24);x.stroke();
+  // door
+  x.fillStyle='rgba(10,14,28,0.55)';x.beginPath();x.roundRect(BX+30,BY+30,620,BH-60,20);x.fill();
+  // window interior
+  x.save();x.beginPath();x.roundRect(WX,WY,WW,WH,22);x.clip();
+  const on=o.on==null?1:o.on;
+  const ig=x.createRadialGradient(WX+WW/2,WY+80,20,WX+WW/2,WY+WH/2,WW*0.8);
+  ig.addColorStop(0,`rgba(255,226,150,${0.25+0.7*on})`);ig.addColorStop(0.6,`rgba(200,120,50,${0.2+0.5*on})`);ig.addColorStop(1,'#140c10');
+  x.fillStyle='#120d14';x.fillRect(WX,WY,WW,WH);x.fillStyle=ig;x.fillRect(WX,WY,WW,WH);
+  // back wall + floor line
+  x.fillStyle='rgba(0,0,0,0.25)';x.beginPath();x.moveTo(WX,WY+WH*0.62);x.lineTo(WX+WW,WY+WH*0.62);x.lineTo(WX+WW,WY+WH);x.lineTo(WX,WY+WH);x.fill();
+  // turntable (glass plate, perspective)
+  const cx=WX+WW/2, cy=WY+WH*0.8, a=o.spin;
+  x.fillStyle='rgba(220,235,255,0.22)';x.beginPath();x.ellipse(cx,cy,205,46,0,0,7);x.fill();
+  x.strokeStyle='rgba(255,255,255,0.55)';x.lineWidth=4;x.beginPath();x.ellipse(cx,cy,205,46,0,0,7);x.stroke();
+  // rim marks show the spin
+  for(let i=0;i<10;i++){const aa=a+i*0.628, sx=cx+Math.cos(aa)*190, sy=cy+Math.sin(aa)*40;
+    if(Math.sin(aa)>-0.2){x.fillStyle='rgba(255,255,255,0.6)';x.beginPath();x.arc(sx,sy,4,0,7);x.fill()}}
+  // bowl orbiting
+  const bxp=cx+Math.cos(a)*70, byp=cy-28+Math.sin(a)*16;
+  bowl(bxp,byp,0.95+0.08*Math.sin(a),on,o.even>0.5);
+  steam(bxp,byp-40,t,4,o.steamK||0);
+  // door mesh + glass sheen
+  x.fillStyle='rgba(0,0,0,0.22)';for(let yy=WY;yy<WY+WH;yy+=14)for(let xx=WX+((yy/14)%2)*7;xx<WX+WW;xx+=14){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}
+  const gx=WX-200+((t*240)%(WW+400));x.save();x.globalCompositeOperation='lighter';
+  const gl=x.createLinearGradient(gx-50,0,gx+50,0);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(0.5,'rgba(255,255,255,0.14)');gl.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=gl;x.translate(gx,WY+WH/2);x.rotate(0.35);x.fillRect(-50,-400,100,800);x.restore();
+  x.restore();
+  x.strokeStyle='rgba(255,255,255,0.3)';x.lineWidth=5;x.beginPath();x.roundRect(WX,WY,WW,WH,22);x.stroke();
+  // handle
+  const hg=x.createLinearGradient(BX+668,0,BX+700,0);hg.addColorStop(0,'#c4d0ea');hg.addColorStop(1,'#5a6c96');
+  shadow(()=>{x.fillStyle=hg;x.beginPath();x.roundRect(BX+668,BY+90,26,BH-180,13);x.fill()},16,8);
+  // control panel: display + buttons
+  x.fillStyle='#070a14';x.beginPath();x.roundRect(BX+680+48,BY+60,180,84,14);x.fill();
+  glow(C.key,24,()=>{x.font='62px Anton, Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=C.key;x.fillText(timerText(o.timer),BX+680+138,BY+104)});
+  for(let r=0;r<4;r++)for(let c=0;c<3;c++){const px=BX+760+c*56,py=BY+210+r*62;
+    const bg=x.createRadialGradient(px-6,py-6,2,px,py,24);bg.addColorStop(0,'#7d8fbd');bg.addColorStop(1,'#232c48');
+    x.fillStyle=bg;x.beginPath();x.arc(px,py,22,0,7);x.fill()}
+  const sb=x.createLinearGradient(0,BY+460,0,BY+510);sb.addColorStop(0,'#ffb05a');sb.addColorStop(1,'#c8621c');
+  glow(C.key,18*on,()=>{x.fillStyle=sb;x.beginPath();x.roundRect(BX+732,BY+452,170,56,28);x.fill()});
+}
+function spinArrow(cx,cy,rx,ry,t,k){
+  if(k<=0)return;const a0=t*1.4, a1=a0+4.2*k;
+  glow(C.key,20,()=>{x.strokeStyle=C.key;x.lineWidth=10;x.lineCap='round';x.beginPath();x.ellipse(cx,cy,rx,ry,0,a0,a1);x.stroke();
+    const ex=cx+Math.cos(a1)*rx, ey=cy+Math.sin(a1)*ry, dx=-Math.sin(a1)*rx, dy=Math.cos(a1)*ry, L=Math.hypot(dx,dy), ux=dx/L, uy=dy/L;
+    x.fillStyle=C.key;x.beginPath();x.moveTo(ex+ux*30,ey+uy*30);x.lineTo(ex-uy*20-ux*6,ey+ux*20-uy*6);x.lineTo(ex+uy*20-ux*6,ey-ux*20-uy*6);x.closePath();x.fill()});
+}
+
+// ---------- cross-section box ----------
+const L=150,R=930,T=560,B=1260;
+function boxSection(){
+  const sg=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#c4d0ea');g.addColorStop(0.5,'#5a6c96');g.addColorStop(1,'#2a3555');return g};
+  x.fillStyle='rgba(8,12,26,0.65)';x.fillRect(L,T,R-L,B-T);
+  shadow(()=>{x.fillStyle=sg(0,T-40,0,T);x.fillRect(L-40,T-40,R-L+80,40);x.fillStyle=sg(0,B,0,B+40);x.fillRect(L-40,B,R-L+80,40);
+    x.fillStyle=sg(L-40,0,L,0);x.fillRect(L-40,T,40,B-T);x.fillStyle=sg(R+40,0,R,0);x.fillRect(R,T,40,B-T)},40,20);
+  x.fillStyle='rgba(255,255,255,0.5)';x.fillRect(L-40,T-40,R-L+80,4);
+}
+function tri(v,a,b){const w=b-a;let m=((v-a)%(2*w)+2*w)%(2*w);return m<=w?a+m:b-(m-w)}
+function bounces(v,a,b){return Math.floor(Math.abs(v-a)/(b-a))}
+
+// ---------- top-down oven floor ----------
+const FX=160,FY=500,FS=760; // floor square
+function floorBase(t){
+  const g=x.createLinearGradient(FX-40,FY-40,FX+FS+40,FY+FS+40);g.addColorStop(0,'#5a6c96');g.addColorStop(1,'#1b2240');
+  shadow(()=>{x.fillStyle=g;x.beginPath();x.roundRect(FX-40,FY-40,FS+80,FS+80,40);x.fill()},60,30);
+  x.fillStyle='#0b1020';x.beginPath();x.roundRect(FX,FY,FS,FS,18);x.fill();
+}
+function heatMap(alpha,sweep,t,pulse){
+  x.save();x.beginPath();x.roundRect(FX,FY,FS*clamp(sweep),FS,18);x.clip();
+  x.globalAlpha=alpha*(1+(pulse||0)*0.12*Math.sin(t*4));x.imageSmoothingEnabled=true;x.drawImage(HM,FX,FY,FS,FS);
+  x.globalCompositeOperation='lighter';x.globalAlpha=alpha*0.35*(0.7+0.3*Math.sin(t*3));
+  for(const i of [1,3,5])for(const j of [1,3,5]){const px=FX+FS*i/6,py=FY+FS*j/6,gg=x.createRadialGradient(px,py,0,px,py,100);
+    gg.addColorStop(0,'rgba(255,200,120,0.9)');gg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gg;x.fillRect(px-100,py-100,200,200)}
+  x.restore();x.globalAlpha=1;
+  if(sweep<1&&sweep>0)glow(C.key,30,()=>{x.fillStyle=C.key2;x.fillRect(FX+FS*sweep-4,FY,8,FS)});
+}
+function foodDisc(cx,cy,r,rot,even,t){ // a plate of leftovers coloured by where each bit sits on the heat map
+  shadow(()=>{x.fillStyle='#e8edf8';x.beginPath();x.arc(cx,cy,r+46,0,7);x.fill()},40,18);
+  const pg=x.createRadialGradient(cx-60,cy-60,10,cx,cy,r+46);pg.addColorStop(0,'#ffffff');pg.addColorStop(1,'#aab6d2');
+  x.fillStyle=pg;x.beginPath();x.arc(cx,cy,r+46,0,7);x.fill();
+  const n=26;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const lx=(i+0.5)/n*2-1, ly=(j+0.5)/n*2-1; if(lx*lx+ly*ly>1)continue;
+    const ca=Math.cos(rot), sa=Math.sin(rot), wx=cx+(lx*ca-ly*sa)*r, wy=cy+(lx*sa+ly*ca)*r;
+    let h=heat((wx-FX)/FS,(wy-FY)/FS); h=lerp(h,0.72,even);
+    x.fillStyle=heatCol(h,0.95);x.fillRect(wx-r/n-1,wy-r/n-1,2*r/n+2,2*r/n+2);
+  }
+  const sh=x.createRadialGradient(cx-r*0.4,cy-r*0.4,4,cx,cy,r);sh.addColorStop(0,'rgba(255,255,255,0.25)');sh.addColorStop(1,'rgba(0,0,0,0.25)');
+  x.fillStyle=sh;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+}
+function bar(px,py,h,k,col,lab,t,at){ // vertical bar filling to k
+  x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(px-28,py-h,56,h,28);x.fill();
+  glow(col,24,()=>{x.fillStyle=col;x.beginPath();x.roundRect(px-28,py-h*Math.max(0.12,k),56,h*Math.max(0.12,k),28);x.fill()});
+  label(lab,px,py+44,40,col,t,at);
+}
+
+function bigCount(cap,val,suf,px,py,t,at,col){label(cap,px,py-100,80,C.ink,t,at);label(`${val}${suf||''}`,px,py+30,170,col||C.key,t,at)}
+const SHOTS={
+hook(t,d){
+  frame(t,[{t:0,x:470,y:900,z:1.55},{t:d,x:430,y:950,z:1.95}],()=>{
+    microwave(t,{spin:t*1.6,timer:30-t,on:1,even:0,steamK:0.6});
+    spinArrow(WX+WW/2,WY+WH*0.8-10,236,62,t,0.75+0.25*out(prog(t,0,1)));
+    pulseRing(WX+WW/2+Math.cos(t*1.6)*70,WY+WH*0.8-40+Math.sin(t*1.6)*16,70,t,C.key);
+  },()=>{});
+},
+bounce(t,d){
+  const s=lerp(700,4600,prog(t,0,d*0.95)), x0=860, y0=600, vx=-0.62, vy=0.78;
+  const P=v=>({x:tri(x0+vx*v,L+20,R-20),y:tri(y0+vy*v,T+20,B-20)});
+  const head=P(s), n=bounces(x0+vx*s-(L+20),0,R-L-40)+bounces(y0+vy*s-(T+20),0,B-T-40);
+  frame(t,[{t:0,x:640,y:820,z:1.25},{t:d*0.6,x:540,y:900,z:1.02},{t:d,x:540,y:920,z:0.96}],()=>{
+    boxSection();
+    // wave maker
+    glow(C.key,30,()=>{x.fillStyle='#3a2a20';x.beginPath();x.roundRect(820,520,120,60,10);x.fill();x.fillStyle=C.key;x.beginPath();x.arc(880,580,14,0,7);x.fill()});
+    // trail: wiggly wave along the zig-zag path
+    const span=1500, step=6;
+    for(let v=Math.max(0,s-span);v<s;v+=step){
+      const a=P(v),b=P(v+step),dx=b.x-a.x,dy=b.y-a.y,Ln=Math.hypot(dx,dy)||1,w=Math.sin(v*0.09)*18,w2=Math.sin((v+step)*0.09)*18;
+      const f=(v-(s-span))/span;
+      x.strokeStyle=`rgba(255,${(150+80*f)|0},60,${0.1+0.85*f})`;x.lineWidth=4+6*f;x.lineCap='round';
+      x.beginPath();x.moveTo(a.x-dy/Ln*w,a.y+dx/Ln*w);x.lineTo(b.x-dy/Ln*w2,b.y+dx/Ln*w2);x.stroke();
+    }
+    glow(C.key2,50,()=>{x.fillStyle='#fff1c0';x.beginPath();x.arc(head.x,head.y,18,0,7);x.fill()});
+    pulseRing(head.x,head.y,40,t,C.key);
+    label('METAL WALLS',540,1200,72,C.steel2,t,0.3*d);
+  },()=>{bigCount('BOUNCES',n,'',540,500,t,0,C.key)});
+},
+stack(t,d){
+  const merge=ease(prog(t,0.1*d,0.45*d)), env=ease(prog(t,0.4*d,0.65*d)), k=2*Math.PI/260, w=t*5;
+  const y1=lerp(700,900,merge), y2=lerp(1100,900,merge);
+  frame(t,[{t:0,x:540,y:900,z:0.98},{t:0.55*d,x:540,y:900,z:1.08},{t:d,x:440,y:880,z:1.22}],()=>{
+    boxSection();
+    const wave=(yy,fn,col,lw,al)=>{x.strokeStyle=col;x.globalAlpha=al;x.lineWidth=lw;x.beginPath();for(let X=L;X<=R;X+=6){const Y=yy+fn(X);X===L?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke();x.globalAlpha=1};
+    const A=70, ph=X=>k*(X-L);
+    wave(y1,X=>A*Math.sin(ph(X)-w),C.cool,7,1-0.6*env);
+    wave(y2,X=>A*Math.sin(ph(X)+w),'#ff7ab0',7,1-0.6*env);
+    if(env>0){ // standing wave: sum
+      glow(C.key,25,()=>wave(900,X=>2*A*Math.sin(ph(X))*Math.cos(w)*env,C.key,10,1));
+      x.save();x.setLineDash([14,12]);wave(900,X=>2*A*Math.abs(Math.sin(ph(X))),'rgba(255,207,90,0.5)',4,env);wave(900,X=>-2*A*Math.abs(Math.sin(ph(X))),'rgba(255,207,90,0.5)',4,env);x.restore();
+      for(let i=0;i<6;i++){const ax=L+(i+0.5)*130;if(ax>R)break;
+        const hot=Math.abs(Math.sin(ph(ax)))>0.9;
+        const r=lerp(10,90,env)*(0.85+0.15*Math.sin(t*6+i));
+        const g=x.createRadialGradient(ax,900,0,ax,900,r);g.addColorStop(0,'rgba(255,190,90,0.85)');g.addColorStop(1,'rgba(255,120,30,0)');
+        if(hot){x.save();x.globalCompositeOperation='lighter';x.fillStyle=g;x.fillRect(ax-r,900-r,2*r,2*r);x.restore()}}
+      for(let i=0;i<=6;i++){const nx=L+i*130;if(nx<L+5||nx>R-5)continue;glow(C.cool,20,()=>{x.fillStyle=C.cool;x.globalAlpha=env;x.beginPath();x.arc(nx,900,14,0,7);x.fill();x.globalAlpha=1})}
+    }
+  },()=>{
+    label('HOT',345,640,104,C.key,t,0.6*d);label('COLD',540,640,88,C.cool,t,0.72*d);label('HOT',735,640,104,C.key,t,0.84*d);
+    // heat bar at one hot spot
+    const hb=env*(0.75+0.25*Math.abs(Math.cos(w)));x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(270,1250,540,30,15);x.fill();
+    glow(C.key,20,()=>{x.fillStyle=C.key;x.beginPath();x.roundRect(270,1250,540*Math.max(0.05,hb),30,15);x.fill()});
+  });
+},
+grid(t,d){
+  const sw=lerp(0.3,1,ease(prog(t,0,0.45*d))), chess=ease(prog(t,0.55*d,0.8*d));
+  frame(t,[{t:0,x:540,y:880,z:0.92},{t:0.6*d,x:540,y:880,z:1.0},{t:d,x:620,y:800,z:1.2}],()=>{
+    floorBase(t);heatMap(0.95,sw,t,1);
+    // chessboard lines draw on over the fixed spots
+    if(chess>0){x.strokeStyle=`rgba(255,255,255,${0.35*chess})`;x.lineWidth=3;
+      for(let i=1;i<6;i++){const p=FS*i/6;x.beginPath();x.moveTo(FX+p,FY);x.lineTo(FX+p,FY+FS*chess);x.moveTo(FX,FY+p);x.lineTo(FX+FS*chess,FY+p);x.stroke()}}
+    // pins on the spots: they stay put
+    const pins=[[1,1],[3,3],[5,1],[1,5],[5,5]];
+    pins.forEach(([i,j],n)=>{const s=back(prog(t,0.35*d+n*0.12,0.35*d+n*0.12+0.3));if(s<=0)return;const px=FX+FS*i/6,py=FY+FS*j/6;
+      x.save();x.translate(px,py);x.scale(s,s);glow(C.key,20,()=>{x.fillStyle=C.key2;x.beginPath();x.arc(0,-46,16,0,7);x.fill()});
+      x.strokeStyle=C.key2;x.lineWidth=5;x.beginPath();x.moveTo(0,-30);x.lineTo(0,0);x.stroke();x.restore();
+      if(t>0.5*d)pulseRing(px,py,50,t+n*0.2,C.key)});
+  },()=>{label('THEY STAY PUT',540,450,104,C.key,t,0.6*d)});
+},
+still(t,d){
+  const k=ease(prog(t,0.02*d,0.85*d));
+  const X0=250,X1=830,Y0=770,Y1=990;
+  frame(t,[{t:0,x:430,y:900,z:1.12},{t:0.5*d,x:650,y:880,z:1.26},{t:d,x:540,y:860,z:1.02}],()=>{
+    floorBase(t);heatMap(0.35,1,t,0);
+    // ceramic dish
+    shadow(()=>{x.fillStyle='#e8edf8';x.beginPath();x.roundRect(X0-50,Y0-50,X1-X0+100,Y1-Y0+100,40);x.fill()},40,20);
+    const dg=x.createLinearGradient(0,Y0-50,0,Y1+50);dg.addColorStop(0,'#ffffff');dg.addColorStop(1,'#9aa6c4');x.fillStyle=dg;x.beginPath();x.roundRect(X0-50,Y0-50,X1-X0+100,Y1-Y0+100,40);x.fill();
+    // lasagna: cheese top, sauce blotches, wavy pasta edge
+    const lg=x.createLinearGradient(0,Y0,0,Y1);lg.addColorStop(0,'#f2c46a');lg.addColorStop(1,'#c98a3a');
+    x.fillStyle=lg;x.beginPath();x.moveTo(X0,Y0);for(let X=X0;X<=X1;X+=10)x.lineTo(X,Y0+Math.sin(X*0.08)*8);x.lineTo(X1,Y1);for(let X=X1;X>=X0;X-=10)x.lineTo(X,Y1+Math.sin(X*0.08)*8);x.closePath();x.fill();
+    const r=K.rnd(3);x.fillStyle='rgba(190,50,30,0.75)';
+    for(let n=0;n<26;n++){x.beginPath();x.ellipse(X0+30+r()*(X1-X0-60),Y0+25+r()*(Y1-Y0-50),14+r()*22,9+r()*12,r()*3,0,7);x.fill()}
+    // heat on each strip of the slab
+    const N=58;
+    for(let n=0;n<N;n++){const X=X0+(n+0.5)*(X1-X0)/N, h=heat((X-FX)/FS,0.5), w=(X1-X0)/N+1;
+      const cold=lerp(1,1-h,k), hot=h*k;
+      x.fillStyle=`rgba(175,225,255,${0.85*Math.pow(cold,1.3)})`;x.fillRect(X-w/2,Y0-8,w,Y1-Y0+16);
+      if(hot>0.3){x.save();x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,110,20,${0.5*hot})`;x.fillRect(X-w/2,Y0-8,w,Y1-Y0+16);x.restore()}}
+    // bubbles + steam on hot zones, frost crystals on cold ones
+    for(const hx of [287,540,793]){
+      for(let b=0;b<6;b++){const ph=(t*1.3+b*0.37)%1, bx=hx+((b*53)%90)-45, by=Y0+40+((b*71)%140);
+        x.globalAlpha=k*(1-ph);x.strokeStyle='#fff0c8';x.lineWidth=4;x.beginPath();x.arc(bx,by,6+ph*16,0,7);x.stroke()}
+      x.globalAlpha=1;steam(hx,Y0-10,t+hx,3,k)}
+    for(const cxp of [413,667]){for(let s2=0;s2<7;s2++){const fx=cxp+((s2*47)%80)-40, fy=Y0+30+((s2*61)%160), a=t*0.8+s2, rr=10+4*Math.sin(t*3+s2);
+      glow('#dff4ff',12,()=>{x.strokeStyle='rgba(235,248,255,0.95)';x.lineWidth=3;x.beginPath();for(let q=0;q<3;q++){const aa=a+q*1.047;x.moveTo(fx-Math.cos(aa)*rr,fy-Math.sin(aa)*rr);x.lineTo(fx+Math.cos(aa)*rr,fy+Math.sin(aa)*rr)}x.stroke()})}}
+    drawArrow(310,560,405,760,t,0.5*d,0.7*d,C.cool,10);drawArrow(760,560,790,750,t,0.3*d,0.5*d,C.key,10);
+  },()=>{label('ICY',290,450,110,C.cool,t,0.5*d);label('SCORCHING',740,450,96,C.key,t,0.3*d)});
+},
+choc(t,d){
+  const segs=[]; for(let i=0;i<12;i++)segs.push(i);
+  const cx0=FX+30, cw=FS-60, cy=FY+FS/2-110, ch=220;
+  const melt=i=>ease(prog(t,0.15*d+i*0.18,0.15*d+i*0.18+0.8));
+  const hots=[1,3,5].map(i=>FX+FS*i/6);
+  const rule=ease(prog(t,0.55*d,0.85*d));
+  frame(t,[{t:0,x:540,y:820,z:0.98},{t:0.5*d,x:540,y:780,z:1.1},{t:d,x:480,y:770,z:1.28}],()=>{
+    floorBase(t);heatMap(0.22,1,t,0);
+    // chocolate bar with segments
+    shadow(()=>{x.fillStyle='#2a140a';x.beginPath();x.roundRect(cx0,cy,cw,ch,18);x.fill()},30,16);
+    const sw=cw/12;
+    for(let i=0;i<12;i++)for(let r=0;r<2;r++){const sx=cx0+i*sw+6, sy=cy+r*ch/2+6, w=sw-12, hh=ch/2-12;
+      const g=x.createLinearGradient(sx,sy,sx+w,sy+hh);g.addColorStop(0,'#8a4a26');g.addColorStop(0.5,'#5a2d14');g.addColorStop(1,'#351a0b');
+      x.fillStyle=g;x.beginPath();x.roundRect(sx,sy,w,hh,8);x.fill();x.fillStyle='rgba(255,220,190,0.18)';x.fillRect(sx+4,sy+4,w-8,6)}
+    // melts over the hot columns
+    hots.forEach((hx,i)=>{const m=melt(i);if(m<=0)return;
+      const r=lerp(10,105,m), gy=cy+ch/2;
+      const g=x.createRadialGradient(hx-20,gy-25,4,hx,gy,r);g.addColorStop(0,'#fff0d8');g.addColorStop(0.25,'#c9773a');g.addColorStop(1,'#4a230d');
+      glow(C.key,30*m,()=>{x.fillStyle=g;x.beginPath();
+        for(let a=0;a<=6.3;a+=0.2){const rr=r*(1+0.12*Math.sin(a*5+i*2+t*1.5));x.lineTo(hx+Math.cos(a)*rr,gy+Math.sin(a)*rr*1.1)}x.fill()});
+      // drip
+      x.fillStyle='#6b3415';x.beginPath();x.ellipse(hx+20,gy+r*1.1+m*30,10,16*m,0,0,7);x.fill();
+      if(m>0.6)pulseRing(hx,gy,r*0.8,t+i*0.3,C.key)});
+    // ruler between two melts
+    if(rule>0){const a=hots[0],b=lerp(hots[0],hots[1],rule),ry=cy+ch+80;
+      glow(C.key,18,()=>{x.strokeStyle=C.key2;x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(a,ry-30);x.lineTo(a,ry+30);x.moveTo(a,ry);x.lineTo(b,ry);x.stroke();
+        if(rule>0.98){x.beginPath();x.moveTo(b,ry-30);x.lineTo(b,ry+30);x.stroke()}});
+      for(let i=0;i<=12;i++){const tx=a+(hots[1]-a)*i/12;if(tx>b)break;x.fillStyle=C.key2;x.fillRect(tx-2,ry-(i%2?10:18),4,i%2?20:36)}}
+  },()=>{label('MELTED',300,450,96,C.key,t,0.25*d);label('SOLID',780,450,96,C.cool,t,0.4*d);
+    if(rule>0)label(Math.round(6*rule)+' CM',540,1250,150,C.key2,t,0.55*d)});
+},
+turns(t,d){
+  const rot=t*2.2, even=ease(prog(t,0.35*d,0.95*d));
+  const cx=FX+FS/2, cy=FY+FS/2, r=300, br=253;
+  const bite=a=>({x:cx+Math.cos(a)*br,y:cy+Math.sin(a)*br});
+  // count hot spots passed: crossings of heat>0.6 along the path so far
+  let n=0,prev=false;for(let a=0;a<=rot;a+=0.03){const p=bite(a-0.5),h=heat((p.x-FX)/FS,(p.y-FY)/FS)>0.55;if(h&&!prev)n++;prev=h}
+  const B=bite(rot-0.5), hereHot=heat((B.x-FX)/FS,(B.y-FY)/FS)>0.55;
+  frame(t,[{t:0,x:540,y:900,z:1.18},{t:0.5*d,x:540,y:880,z:1.02},{t:d,x:540,y:880,z:0.95}],()=>{
+    floorBase(t);heatMap(0.55,1,t,1);
+    // glass turntable
+    x.fillStyle='rgba(220,235,255,0.12)';x.beginPath();x.arc(cx,cy,r+60,0,7);x.fill();
+    x.strokeStyle='rgba(255,255,255,0.4)';x.lineWidth=4;x.beginPath();x.arc(cx,cy,r+60,0,7);x.stroke();
+    foodDisc(cx,cy,r,rot,even*0.85,t);
+    // path traced by one bite
+    glow(C.key2,16,()=>{x.strokeStyle='rgba(255,207,90,0.85)';x.lineWidth=7;x.setLineDash([2,16]);x.lineCap='round';x.beginPath();x.arc(cx,cy,br,-0.5,-0.5+Math.min(rot,6.283));x.stroke();x.setLineDash([])});
+    glow(hereHot?C.key:C.cool,50,()=>{x.fillStyle=hereHot?'#ffe2a8':'#cfeeff';x.beginPath();x.arc(B.x,B.y,26,0,7);x.fill()});
+    pulseRing(B.x,B.y,46,t,hereHot?C.key:C.cool);
+    drawArrow(cx+r+90,cy-60,cx+r+90,cy+60,t,0.1,0.6,C.key,10);
+  },()=>{bigCount('HOT SPOTS HIT',n,'',540,500,t,0,C.key)});
+},
+payoff(t,d){
+  const k=ease(prog(t,0.05*d,0.7*d)), rot=t*2.2, cx=540, cy=860, r=290;
+  const cold=Math.round(lerp(9,0,k));
+  frame(t,[{t:0,x:540,y:860,z:1.12},{t:0.6*d,x:540,y:860,z:1.0},{t:d,x:540,y:870,z:0.9}],()=>{
+    // warm halo grows as the heat spreads out
+    x.save();x.globalCompositeOperation='lighter';const hg=x.createRadialGradient(cx,cy,r*0.6,cx,cy,r*1.6);
+    hg.addColorStop(0,`rgba(255,150,40,${0.35*k})`);hg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=hg;x.fillRect(cx-r*1.7,cy-r*1.7,r*3.4,r*3.4);x.restore();
+    foodDisc(cx,cy,r,rot,k,t);
+    x.strokeStyle='rgba(40,20,10,0.7)';x.lineWidth=8;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
+    spinArrow(cx,cy,r+60,r+60,t,1);
+    steam(cx-120,cy-40,t,3,k);steam(cx+120,cy+40,t+1,3,k);steam(cx,cy-150,t+2,3,k);
+  },()=>{
+    bigCount('COLD BITES',cold,'',540,500,t,0,cold?C.cool:C.key);
+    if(k>0.9)label('NO COLD BITES',540,1290,70,C.key2,t,0.75*d);
+  });
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+</script></body></html>

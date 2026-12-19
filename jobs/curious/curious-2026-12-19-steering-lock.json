@@ -1,0 +1,199 @@
+{
+ "id": "curious-2026-12-19-steering-lock",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-19",
+ "slot": "23:30",
+ "bucket": "how it works",
+ "hook_style": "hidden-detail",
+ "picture_style": "motion-graphics",
+ "seed": 12192,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "THE *HIDDEN* PIN",
+ "keywords": [
+  "why does my steering wheel lock",
+  "steering wheel locked, key won't turn",
+  "steering column lock"
+ ],
+ "sources": [
+  "https://engineerfix.com/how-a-steering-wheel-lock-works/",
+  "https://jalopnik.com/1887756/why-steering-wheel-locks-when-car-parked/",
+  "https://motor1.com/features/818156/why-car-steering-wheel-locks-when-turned-off/",
+  "https://knowhow.napaonline.com/unlock-steering-wheel-3-easy-tips/"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "serious",
+   "narration": "There's a hidden steel pin behind your steering wheel. It's aimed at *thieves*.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "loop",
+   "delivery": "curious",
+   "narration": "Pull your key out, and a spring shoves it against the shaft that turns your *wheels*.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "spring"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot spring)",
+   "motion": "push",
+   "headline": "KEY OUT, PIN *DOWN*",
+   "sfx": "boing"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "The shaft has a notch. If it lines up, the pin drops right in. *Click*.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "notch"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot notch)",
+   "motion": "push",
+   "headline": "STEP 1/3: THE *NOTCH*",
+   "sfx": "thump"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "If not, it rests there until the wheel turns a little. Then it *snaps* in.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "rests"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot rests)",
+   "motion": "push",
+   "headline": "THAT LITTLE *TURN*",
+   "sfx": "chime"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "lean-in",
+   "narration": "But here's the catch. The shaft's stuck now, like a *bolted* door.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "bolt"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot bolt)",
+   "motion": "push",
+   "headline": "STEP 2/3: *BOLTED*",
+   "sfx": "rise"
+  },
+  {
+   "beat": "explain",
+   "delivery": "serious",
+   "narration": "So a thief who hot-wires your car can start it, but can't *steer* it.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "thief"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot thief)",
+   "motion": "push",
+   "headline": "NO *STEERING*",
+   "sfx": "swish"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "And if the wheel leans on that pin, your key *jams* too.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "jam"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot jam)",
+   "motion": "push",
+   "headline": "STEP 3/3: *JAMMED*",
+   "sfx": "thump"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "Wiggle the wheel gently as you turn the key. That eases the *pressure*.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "wiggle"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot wiggle)",
+   "motion": "push",
+   "headline": "THE *FIX*",
+   "sfx": "bubble"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "That locked wheel isn't a fault. It's a *guard*, on duty every time you park.",
+   "anim": "anims/steering-lock-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/steering-lock-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Hope that helped. Tap like, send it to the friend whose key always sticks, and subscribe for tomorrow's *why*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your car's indicator ticks"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "chime",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why does my steering wheel lock? #shorts",
+  "description": "When you take the key out, a spring pushes a steel pin from the lock towards the steering shaft. If a notch in the shaft lines up, the pin drops in; if not, it rests on the shaft until the wheel turns a little and it snaps in. Now the wheel can't turn, so a thief who bypasses the ignition still can't steer. If the wheel is leaning on the pin, the pin binds and the key won't turn: wiggle the wheel gently while you turn the key to take the pressure off. Push-button cars do the same job with a small electric lock.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your car's indicator ticks\n\nSources: EngineerFix, Jalopnik, Motor1, NAPA Know How\nAnimation made in code\n#shorts #steeringwheel #howitworks",
+  "tags": [
+   "why does my steering wheel lock",
+   "steering wheel locked, key won't turn",
+   "how steering lock works",
+   "steering column lock",
+   "steering wheel lock",
+   "car tips",
+   "car hacks",
+   "how it works",
+   "did you know",
+   "everyday science",
+   "engineering"
+  ]
+ },
+ "instagram": {
+  "caption": "Why does my steering wheel lock? There's a hidden steel pin behind it, aimed at thieves. 🔒\nTake the key out and the steering column lock's spring pushes a pin into a notch in the steering shaft. Steering wheel locked, key won't turn? The wheel is leaning on the pin: wiggle it gently as you turn the key.\nSend this to the friend whose key always sticks. Like and follow for a new \"why\" every day.\n\nSources: EngineerFix, Jalopnik, Motor1\nAnimation made in code\n#ohthatswhy #cartips #steeringwheel #howitworks #engineering\n\nNext video: Why your car's indicator ticks"
+ },
+ "facebook": {
+  "description": "Why does my steering wheel lock when the car's off? Take the key out and a spring pushes a hidden steel pin into a notch in the steering shaft, so the wheel can't turn and a thief who bypasses the ignition can't steer. If the wheel is leaning on the pin, the key jams too: wiggle the wheel gently while you turn the key to take the pressure off. Send this to the friend whose key always sticks. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your car's indicator ticks"
+ },
+ "next": {
+  "topic": "why your car's indicator ticks (bimetal strip, then relay, now often a sound played on purpose; fast ticking = bulb out)",
+  "title": "Why your car's indicator ticks",
+  "pitch": "curious-2026-12-19#1"
+ }
+}

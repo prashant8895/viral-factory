@@ -1,0 +1,332 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Steering lock, whole video in motion graphics. params.shot:
+//  "hook"    the steering wheel big and jiggling; an X-ray lens behind it finds the glowing steel pin over the shaft
+//  "spring"  side cutaway of the column: the key slides out, the spring stretches, the pin drives down; SPRING bar fills
+//  "notch"   end view of the shaft turning; its notch comes round under the pin, the pin drops in: CLICK
+//  "rests"   pin rides on the smooth shaft; the wheel turns a little, the notch arrives, the pin SNAPS in; degree counter
+//  "bolt"    a door bolt slides into its keeper beside the pinned shaft; the wheel strains and shakes: LOCKED
+//  "thief"   top view: a hot-wired car starts (exhaust, ON), the road bends, the car can't follow: STEERING 0°
+//  "jam"     the wheel leans on the pin; pressure bar fills red, the key tries to turn and bounces back: JAMMED
+//  "wiggle"  the wheel wiggles, pressure drains, the pin lifts out, the key turns: FREE
+//  "payoff"  pull back to the parked wheel at night; the pin glows as a guard, the parked clock ticks: ON GUARD
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,counter,drawArrow,shade,clamp}=K;
+const TAU=Math.PI*2;
+
+// ---------- materials ----------
+function steel(x0,y0,x1,y1,warm){const g=x.createLinearGradient(x0,y0,x1,y1);
+  if(warm){g.addColorStop(0,'#ffe2b0');g.addColorStop(0.45,'#ff9b2f');g.addColorStop(1,'#7a3a0c')}
+  else{g.addColorStop(0,'#dbe4f7');g.addColorStop(0.45,'#6d7fa8');g.addColorStop(1,'#232c48')}return g}
+function rough(x0,y0,x1,y1){const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#3b4870');g.addColorStop(1,'#161d33');return g}
+
+// ---------- steering wheel (front, slight tilt) ----------
+function wheel(cx,cy,r,rot,tilt,o){o=o||{};
+  x.save();x.translate(cx,cy);x.scale(1,tilt||0.92);
+  // column boss behind
+  shadow(()=>{x.fillStyle='#0d1222';x.beginPath();x.arc(0,30,r*0.34,0,TAU);x.fill()},60,40);
+  x.rotate(rot);
+  // spokes
+  const sp=a=>{x.save();x.rotate(a);const g=x.createLinearGradient(-34,0,34,0);g.addColorStop(0,'#2a3350');g.addColorStop(0.5,'#55618a');g.addColorStop(1,'#1a2036');
+    x.fillStyle=g;x.beginPath();x.moveTo(-40,0);x.lineTo(-26,r*0.9);x.lineTo(26,r*0.9);x.lineTo(40,0);x.closePath();x.fill();x.restore()};
+  sp(0);sp(Math.PI/2*1.15);sp(-Math.PI/2*1.15);
+  // rim: thick tube with light on top-left
+  shadow(()=>{x.strokeStyle='#10141f';x.lineWidth=r*0.2;x.beginPath();x.arc(0,0,r,0,TAU);x.stroke()},50,30);
+  const rg=x.createLinearGradient(-r,-r,r,r);rg.addColorStop(0,'#8a96bd');rg.addColorStop(0.5,'#3a4466');rg.addColorStop(1,'#141a2b');
+  x.strokeStyle=rg;x.lineWidth=r*0.2;x.beginPath();x.arc(0,0,r,0,TAU);x.stroke();
+  x.strokeStyle='rgba(255,255,255,0.35)';x.lineWidth=r*0.035;x.beginPath();x.arc(0,0,r+r*0.045,Math.PI*1.05,Math.PI*1.6);x.stroke();
+  glow(C.key,30,()=>{x.strokeStyle='rgba(255,170,80,0.55)';x.lineWidth=r*0.03;x.beginPath();x.arc(0,0,r+r*0.05,Math.PI*0.1,Math.PI*0.55);x.stroke()});
+  // grip stitches
+  x.strokeStyle='rgba(255,255,255,0.18)';x.lineWidth=3;x.setLineDash([8,10]);x.beginPath();x.arc(0,0,r-r*0.06,0,TAU);x.stroke();x.setLineDash([]);
+  // top marker (shows rotation)
+  x.fillStyle=o.mark||'#c4d0ea';x.beginPath();x.roundRect(-14,-r-r*0.1,28,r*0.2,8);x.fill();
+  // hub
+  const hg=x.createRadialGradient(-r*0.12,-r*0.12,10,0,0,r*0.34);hg.addColorStop(0,'#6a77a0');hg.addColorStop(1,'#1a2036');
+  shadow(()=>{x.fillStyle=hg;x.beginPath();x.roundRect(-r*0.34,-r*0.26,r*0.68,r*0.52,r*0.14);x.fill()},30,14);
+  x.strokeStyle='rgba(255,255,255,0.2)';x.lineWidth=3;x.beginPath();x.roundRect(-r*0.34,-r*0.26,r*0.68,r*0.52,r*0.14);x.stroke();
+  x.fillStyle='rgba(200,215,245,0.5)';x.beginPath();x.ellipse(0,0,r*0.1,r*0.065,0,0,TAU);x.fill();
+  x.restore();
+}
+
+// ---------- END VIEW of the column: housing, spring, pin, shaft with a notch ----------
+// ang = shaft angle (notch centred at the top when ang=0); drop 0 (pin up) .. 1 (pin fully down, into the notch)
+function endView(cx,cy,s,ang,drop,o){o=o||{};
+  x.save();x.translate(cx,cy);x.scale(s,s);
+  const R=210, pinW=64, top=-R-330;
+  // housing block (cutaway, see-through front)
+  shadow(()=>{x.fillStyle=rough(-170,top-30,170,-R+20);x.beginPath();x.roundRect(-170,top-40,340,330,30);x.fill()},50,24);
+  x.strokeStyle='rgba(255,255,255,0.22)';x.lineWidth=4;x.beginPath();x.roundRect(-170,top-40,340,330,30);x.stroke();
+  // bore
+  x.fillStyle='#070a14';x.fillRect(-pinW/2-10,top-10,pinW+20,330);
+  // shaft (behind pin tip): circle with notch cut, rotates
+  x.save();x.rotate(ang);
+  shadow(()=>{const g=x.createRadialGradient(-70,-80,20,0,0,R);g.addColorStop(0,'#e2e9f8');g.addColorStop(0.5,'#7a8bb3');g.addColorStop(1,'#1f2742');
+    x.fillStyle=g;x.beginPath();x.arc(0,0,R,0,TAU);x.fill()},60,30);
+  // splines ring + centre
+  x.strokeStyle='rgba(20,26,46,0.6)';x.lineWidth=6;x.beginPath();x.arc(0,0,R*0.55,0,TAU);x.stroke();
+  for(let i=0;i<12;i++){const a=i*TAU/12;x.beginPath();x.moveTo(Math.cos(a)*R*0.55,Math.sin(a)*R*0.55);x.lineTo(Math.cos(a)*R*0.82,Math.sin(a)*R*0.82);x.strokeStyle='rgba(255,255,255,0.12)';x.lineWidth=4;x.stroke()}
+  x.fillStyle='#141a2e';x.beginPath();x.arc(0,0,R*0.2,0,TAU);x.fill();
+  // notch
+  const nG=x.createLinearGradient(0,-R,0,-R+90);nG.addColorStop(0,'#05070e');nG.addColorStop(1,'#1a2036');
+  x.fillStyle=nG;x.fillRect(-pinW/2-6,-R-4,pinW+12,96);
+  if(o.notchGlow)glow(C.key,30,()=>{x.strokeStyle=C.key2;x.globalAlpha=o.notchGlow;x.lineWidth=6;x.strokeRect(-pinW/2-6,-R-4,pinW+12,96);x.globalAlpha=1});
+  x.restore();
+  // where the pin can go: down to the shaft surface, or into the notch if it's under it
+  const under=Math.abs(Math.atan2(Math.sin(ang),Math.cos(ang)))<0.16;
+  const surf=-R-2, deep=-R+86;
+  const tipY=lerp(top+150, (under||o.forceDeep)?deep:surf, clamp(drop));
+  const tiltPx=o.tilt||0;
+  // spring from housing top to pin top
+  const pinLen=230, pinTop=tipY-pinLen;
+  spring(0,top-20,pinTop,9,54,o.springCol);
+  // pin
+  x.save();x.translate(tiltPx*0.3,0);
+  const pinPath=()=>{x.beginPath();x.moveTo(-pinW/2,pinTop);x.lineTo(pinW/2,pinTop);x.lineTo(pinW/2+tiltPx,tipY-18);x.quadraticCurveTo(pinW/2+tiltPx,tipY,pinW/2-18+tiltPx,tipY);x.lineTo(-pinW/2+18+tiltPx,tipY);x.quadraticCurveTo(-pinW/2+tiltPx,tipY,-pinW/2+tiltPx,tipY-18);x.closePath()};
+  glow(o.pinCol||C.key,(o.pinGlow==null?40:o.pinGlow),()=>{x.fillStyle=steel(-pinW/2,0,pinW/2,0,true);pinPath();x.fill()});
+  if(o.hot){x.save();x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,60,60,${0.55*o.hot})`;pinPath();x.fill();x.restore()}
+  x.fillStyle='rgba(255,255,255,0.4)';x.fillRect(-pinW/2+8,pinTop+10,8,pinLen-40);
+  x.restore();
+  // see-through housing front sheen
+  x.fillStyle='rgba(120,150,220,0.07)';x.beginPath();x.roundRect(-170,top-40,340,330,30);x.fill();
+  x.restore();
+  return {tip:{x:cx,y:cy+tipY*s},under};
+}
+function spring(px,y0,y1,n,w,col){
+  const len=y1-y0;x.save();x.lineCap='round';x.lineJoin='round';
+  const g=x.createLinearGradient(px-w,0,px+w,0);g.addColorStop(0,'#5b6a92');g.addColorStop(0.5,col||'#e9eefb');g.addColorStop(1,'#3a4566');
+  x.strokeStyle=g;x.lineWidth=10;x.beginPath();x.moveTo(px,y0);
+  for(let i=0;i<=n*2;i++){const yy=y0+len*(i+0.5)/(n*2+1);x.lineTo(px+(i%2?w/2:-w/2),yy)}
+  x.lineTo(px,y1);x.stroke();x.restore();
+}
+// key cylinder face (end view), rot 0 = LOCK, PI/2 = ON
+function keyFace(cx,cy,r,rot,kOut){
+  shadow(()=>{const g=x.createRadialGradient(cx-r*0.3,cy-r*0.3,4,cx,cy,r);g.addColorStop(0,'#e2e9f8');g.addColorStop(1,'#4a5880');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,TAU);x.fill()},30,14);
+  x.fillStyle='#1a2036';x.beginPath();x.arc(cx,cy,r*0.72,0,TAU);x.fill();
+  x.save();x.translate(cx,cy);x.rotate(rot);
+  x.fillStyle='#05070e';x.fillRect(-r*0.08,-r*0.55,r*0.16,r*1.1);
+  if(!kOut){const g=x.createLinearGradient(-r,0,r,0);g.addColorStop(0,'#ffd27a');g.addColorStop(1,'#b8701c');
+    glow(C.key2,20,()=>{x.fillStyle=g;x.beginPath();x.roundRect(-r*0.18,-r*0.5,r*0.36,r*0.9,r*0.08);x.fill();
+      x.beginPath();x.roundRect(-r*0.6,-r*1.55,r*1.2,r*1.1,r*0.45);x.fill()});
+    x.fillStyle='#1a2036';x.beginPath();x.arc(0,-r*1.25,r*0.16,0,TAU);x.fill();
+    x.strokeStyle='rgba(255,255,255,0.45)';x.lineWidth=4;x.beginPath();x.roundRect(-r*0.6,-r*1.55,r*1.2,r*1.1,r*0.45);x.stroke()}
+  x.restore();
+  ['LOCK','ON'].forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/2;x.font=`${r*0.32}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillStyle=C.dim;x.fillText(s,cx+Math.cos(a)*r*1.45,cy+Math.sin(a)*r*1.45)});
+}
+// a horizontal pressure / force bar in screen space
+function hbar(px,py,w,k,col,cap,t,at){
+  label(cap,px+w/2,py-50,56,C.ink,t,at);
+  x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(px,py,w,34,17);x.fill();
+  glow(col,24,()=>{x.fillStyle=col;x.beginPath();x.roundRect(px,py,w*Math.max(0.04,clamp(k)),34,17);x.fill()});
+}
+function bigCount(cap,val,suf,px,py,t,at,col){label(cap,px,py-96,70,C.ink,t,at);label(`${val}${suf||''}`,px,py+26,160,col||C.key,t,at)}
+function curvedArrow(cx,cy,r,a0,a1,col,w){
+  glow(col,20,()=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.arc(cx,cy,r,a0,a1,a1<a0);x.stroke();
+    const ex=cx+Math.cos(a1)*r,ey=cy+Math.sin(a1)*r,dir=a1>a0?1:-1,tx=-Math.sin(a1)*dir,ty=Math.cos(a1)*dir;
+    x.fillStyle=col;x.beginPath();x.moveTo(ex+tx*w*2.6,ey+ty*w*2.6);x.lineTo(ex-ty*w*2-tx*w*0.4,ey+tx*w*2-ty*w*0.4);x.lineTo(ex+ty*w*2-tx*w*0.4,ey-tx*w*2-ty*w*0.4);x.closePath();x.fill()});
+}
+
+// ---------- SIDE VIEW of the column (scene 2) ----------
+function sideView(t,keyOut,drop,shaftScroll){
+  const SY=1110, SR=90;  // shaft centre line + radius
+  // shaft: long cylinder across
+  shadow(()=>{const g=x.createLinearGradient(0,SY-SR,0,SY+SR);g.addColorStop(0,'#dbe4f7');g.addColorStop(0.35,'#8697bf');g.addColorStop(1,'#1f2742');x.fillStyle=g;x.fillRect(-100,SY-SR,1280,2*SR)},50,30);
+  // rotation stripes scrolling vertically on the shaft
+  x.save();x.beginPath();x.rect(-100,SY-SR,1280,2*SR);x.clip();
+  for(let i=0;i<10;i++){const yy=SY-SR+((i*40+shaftScroll)%(2*SR+40))-20;x.fillStyle='rgba(255,255,255,0.08)';x.fillRect(-100,yy,1280,8)}
+  x.restore();
+  // notch on top of the shaft at x=540
+  x.fillStyle='#05070e';x.fillRect(500,SY-SR-2,80,70);
+  // housing
+  const HX=330,HY=560,HW=420,HH=470;
+  shadow(()=>{x.fillStyle=rough(HX,HY,HX+HW,HY+HH);x.beginPath();x.roundRect(HX,HY,HW,HH,34);x.fill()},60,30);
+  x.strokeStyle='rgba(255,255,255,0.22)';x.lineWidth=4;x.beginPath();x.roundRect(HX,HY,HW,HH,34);x.stroke();
+  x.fillStyle='#070a14';x.fillRect(500,HY+30,80,HH);
+  // key: slides out to the right
+  const kx=lerp(560,680,keyOut);
+  x.fillStyle='#070a14';x.fillRect(560,HY+60,HW-230+10,46);
+  const kg=x.createLinearGradient(0,HY+60,0,HY+106);kg.addColorStop(0,'#ffe2a8');kg.addColorStop(1,'#b8701c');
+  glow(C.key2,20,()=>{x.fillStyle=kg;
+    x.beginPath();x.moveTo(kx,HY+66);for(let i=0;i<5;i++){x.lineTo(kx+30+i*40,HY+66);x.lineTo(kx+50+i*40,HY+76)}x.lineTo(kx+240,HY+66);x.lineTo(kx+240,HY+100);x.lineTo(kx,HY+100);x.closePath();x.fill();
+    x.beginPath();x.roundRect(kx+230,HY+30,150,106,40);x.fill()});
+  x.fillStyle='#1a2036';x.beginPath();x.arc(kx+335,HY+83,16,0,TAU);x.fill();
+  // cam the key holds back (small lever)
+  const camA=lerp(0,-0.9,keyOut);
+  x.save();x.translate(540,HY+150);x.rotate(camA);x.fillStyle=steel(-20,0,20,0);x.beginPath();x.roundRect(-14,-12,120,24,12);x.fill();x.restore();
+  // pin + spring
+  const tipY=lerp(SY-SR-60,SY-SR+64,drop), pinTop=tipY-210;
+  spring(540,HY+180,pinTop,7,56);
+  glow(C.key,40,()=>{x.fillStyle=steel(508,0,572,0,true);x.beginPath();x.roundRect(508,pinTop,64,tipY-pinTop,[6,6,18,18]);x.fill()});
+  x.fillStyle='rgba(255,255,255,0.4)';x.fillRect(516,pinTop+10,8,tipY-pinTop-30);
+  x.fillStyle='rgba(120,150,220,0.06)';x.beginPath();x.roundRect(HX,HY,HW,HH,34);x.fill();
+  return {tipY};
+}
+
+function glove(px,py,k,t){ if(k<=0)return;
+  // dark gloved hand gripping the rim from outside the frame (lower-left)
+  x.save();x.translate(lerp(px-260,px,k),lerp(py+260,py,k));x.rotate(-0.7);
+  shadow(()=>{const g=x.createLinearGradient(-60,-60,60,60);g.addColorStop(0,'#3a3f52');g.addColorStop(1,'#0c0e16');x.fillStyle=g;
+    x.beginPath();x.roundRect(-70,-10,140,150,40);x.fill();x.beginPath();x.roundRect(-60,180,120,260,30);x.fill();
+    for(let i=0;i<4;i++){x.beginPath();x.roundRect(-66+i*34,-70,30,90,14);x.fill()}},30,16);
+  x.strokeStyle='rgba(255,120,90,0.45)';x.lineWidth=4;x.beginPath();x.roundRect(-70,-10,140,150,40);x.stroke();
+  x.restore();
+}
+const SHOTS={
+hook(t,d){
+  // a gloved hand grabs the rim and yanks; the wheel jerks and stops dead; the X-ray shows the pin holding
+  const reach=0.55+0.45*out(prog(t,0,0.25*d)), yank=prog(t,0.25*d,0.85*d);
+  const jerk=Math.sin(yank*Math.PI*6)*0.07*Math.min(1,yank*4)*(1-yank*0.6);
+  const hit=Math.abs(Math.sin(yank*Math.PI*6))>0.85&&yank>0;
+  frame(t,[{t:0,x:520,y:860,z:1.0},{t:0.5*d,x:560,y:860,z:1.08},{t:d,x:620,y:840,z:1.18}],()=>{
+    wheel(470,760,330,jerk,0.93,{});
+    glove(470+Math.cos(-2.4+jerk)*330,760+Math.sin(-2.4+jerk)*330*0.93,reach,t);
+    const LX=710,LY=1030,LR=230;
+    shadow(()=>{x.fillStyle='#04060c';x.beginPath();x.arc(LX,LY,LR,0,TAU);x.fill()},50,20);
+    x.save();x.beginPath();x.arc(LX,LY,LR,0,TAU);x.clip();
+    const bg=x.createRadialGradient(LX,LY,10,LX,LY,LR);bg.addColorStop(0,'#1b2a52');bg.addColorStop(1,'#070b16');x.fillStyle=bg;x.fillRect(LX-LR,LY-LR,2*LR,2*LR);
+    endView(LX,LY+190,0.62,jerk*0.25,1,{pinGlow:70,hot:hit?0.6:0});
+    const sy=LY-LR+((t*420)%(2*LR));x.fillStyle='rgba(95,211,255,0.18)';x.fillRect(LX-LR,sy,2*LR,10);
+    x.restore();
+    glow(C.key,30,()=>{x.strokeStyle=C.key;x.lineWidth=10;x.beginPath();x.arc(LX,LY,LR,0,TAU);x.stroke()});
+    pulseRing(LX,LY-30,90,t,C.key);
+  },()=>{label('STEEL PIN',230,1220,96,C.key,t,0);
+    if(yank>0.1){x.globalAlpha=0.6+0.4*Math.abs(Math.sin(t*8));label('✕',870,560,120,C.bad,t,0.3*d);x.globalAlpha=1}});
+},
+spring(t,d){
+  const keyOut=ease(prog(t,0.05*d,0.4*d)), drop=back(prog(t,0.4*d,0.7*d));
+  frame(t,[{t:0,x:560,y:860,z:1.12},{t:0.45*d,x:620,y:860,z:1.18},{t:d,x:560,y:960,z:1.3}],()=>{
+    const live=1-prog(t,0.55*d,0.62*d), st=Math.sin(Math.min(t,0.58*d)*3)*0.9;
+    const r=sideView(t,keyOut,clamp(drop,0,1.05),Math.min(t,0.58*d)*120);
+    // road tyre on the far end of the shaft: swivels while the shaft can turn, freezes when pinned
+    x.save();x.translate(210,1110);
+    shadow(()=>{const g=x.createLinearGradient(-60,0,60,0);g.addColorStop(0,'#05070e');g.addColorStop(0.5,'#2a3350');g.addColorStop(1,'#05070e');x.fillStyle=g;
+      const w=40+110*Math.abs(Math.sin(st));x.beginPath();x.roundRect(-w/2,-200,w,400,34);x.fill()},40,20);
+    x.strokeStyle='rgba(255,255,255,0.25)';x.lineWidth=4;for(let i=-3;i<=3;i++){x.beginPath();x.moveTo(-20,i*45);x.lineTo(20,i*45+((t*80)%45)*live);x.stroke()}
+    x.restore();
+    curvedArrow(210,1110,210,-0.5,-0.5+0.9*Math.sign(Math.cos(t*3))*live+0.001,C.cool,10);
+    if(drop>0.9)pulseRing(540,r.tipY,60,t,C.key);
+    drawArrow(540,640,540,760,t,0.42*d,0.62*d,C.key,12);
+    drawArrow(900,600,1010,600,t,0.08*d,0.3*d,C.cool,10);
+  },()=>{label('KEY OUT',820,470,86,C.cool,t,0.12*d);label('TURNS YOUR WHEELS',300,560,74,C.cool,t,0);label('SPRING PUSHES',320,1300,72,C.key,t,0.45*d);
+    hbar(600,1290,380,drop,C.key,'',t,0.4*d)});
+},
+notch(t,d){
+  const ang=lerp(-1.3,0,ease(prog(t,0,0.55*d)))+Math.sin(t*22)*0.035*prog(t,0.62*d,0.7*d)*(1-prog(t,0.7*d,0.85*d))+Math.sin(t*9)*0.02*prog(t,0.8*d,d), drop=ease(prog(t,0.52*d,0.64*d));
+  const click=prog(t,0.6*d,0.75*d);
+  frame(t,[{t:0,x:540,y:960,z:1.05},{t:0.5*d,x:540,y:880,z:1.15},{t:0.75*d,x:540,y:800,z:1.38},{t:d,x:600,y:860,z:1.2}],()=>{
+    const r=endView(540,1060,1,ang,0.55+0.45*drop,{notchGlow:0.5+0.5*Math.sin(t*6)});
+    curvedArrow(540,1060,290,-Math.PI/2-1.6,-Math.PI/2-1.6+1.4*ease(prog(t,0,0.5*d)),C.cool,12);
+    if(click>0){x.save();x.globalCompositeOperation='lighter';const k=1-click;x.strokeStyle=`rgba(255,207,90,${k})`;x.lineWidth=10;
+      for(let i=0;i<3;i++){x.beginPath();x.arc(540,830,60+click*180+i*40,0,TAU);x.stroke()}x.restore()}
+  },()=>{label('NOTCH',270,1180,92,C.cool,t,0.1*d);label('CLICK!',760,560,130,C.key2,t,0.6*d);if(t>0.62*d)hbar(140,450,380,ease(prog(t,0.62*d,0.95*d)),C.key,'',t,0.62*d)});
+},
+rests(t,d){
+  const ang=lerp(-0.3,0,ease(prog(t,0.35*d,0.72*d))), drop=1;
+  const deg=Math.round(Math.abs(lerp(-0.3,0,ease(prog(t,0.35*d,0.72*d)))+0.3)*57.3);
+  const snapped=t>0.72*d;
+  frame(t,[{t:0,x:600,y:820,z:1.3},{t:0.5*d,x:540,y:900,z:1.05},{t:d,x:470,y:900,z:0.98}],()=>{
+    endView(600,1080,0.92,ang,drop,{notchGlow:snapped?0:0.9});
+    // small wheel turning with the shaft
+    wheel(300,620,120,ang,0.92,{mark:C.key});
+    if(snapped)pulseRing(600,1080-0.92*210,70,t,C.key);
+    if(!snapped)drawArrow(840,1200,780,1060,t,0.1*d,0.3*d,C.cool,10);
+  },()=>{label('JUST RESTING',700,520,84,C.cool,t,0.1*d);
+    if(snapped)label('SNAP!',760,640,120,C.key2,t,0.72*d);
+    bigCount('WHEEL TURN',deg,'°',260,1170,t,0.3*d,C.key)});
+},
+bolt(t,d){
+  const slide=ease(prog(t,0.05*d,0.35*d)), strain=prog(t,0.35*d,d), shake=Math.sin(t*38)*0.04*strain;
+  frame(t,[{t:0,x:380,y:930,z:1.14},{t:0.45*d,x:540,y:920,z:0.96},{t:d,x:700,y:960,z:1.14}],()=>{
+    // door + bolt (left)
+    shadow(()=>{const g=x.createLinearGradient(80,0,420,0);g.addColorStop(0,'#8a5e3e');g.addColorStop(1,'#3a2416');x.fillStyle=g;x.beginPath();x.roundRect(80,560,330,720,16);x.fill()},50,24);
+    x.strokeStyle='rgba(0,0,0,0.35)';x.lineWidth=6;x.strokeRect(116,600,258,290);x.strokeRect(116,930,258,310);
+    x.fillStyle=rough(420,560,480,1280);x.fillRect(420,560,60,720);
+    x.fillStyle=steel(0,880,0,940);x.fillRect(412,870,56,80);
+    const bx=lerp(230,320,slide);
+    glow(C.key,30,()=>{x.fillStyle=steel(0,890,0,930,true);x.beginPath();x.roundRect(bx,888,150,44,12);x.fill()});
+    x.fillStyle=steel(0,860,0,960);x.beginPath();x.roundRect(210,866,90,88,10);x.fill();
+    // the door strains against its bolt
+    if(strain>0)drawArrow(150,1100,150+40+10*Math.sin(t*20),1100,t,0.45*d,0.6*d,C.bad,10);
+    // shaft + pin (right) locked, straining
+    endView(780,1130,0.7,shake,ease(prog(t,0.05*d,0.35*d)),{hot:strain*0.6*Math.abs(Math.sin(t*12))});
+    if(strain>0)curvedArrow(780,1130,190,-0.4,-0.4-0.55-0.12*Math.sin(t*14),C.bad,12);
+  },()=>{label('LIKE A DOOR BOLT',540,450,84,C.key2,t,0.1*d);label('LOCKED',780,1260,96,C.key,t,0.4*d);label('LOCKED',250,1260,96,C.key,t,0.35*d)});
+},
+thief(t,d){
+  const go=prog(t,0,d)*0.35+0.65*ease(prog(t,0.2*d,d)), cy=lerp(1250,620,go), cx=540;
+  const tryT=Math.sin(t*10)*0.04*prog(t,0.45*d,0.6*d);
+  frame(t,[{t:0,x:540,y:1120,z:1.25},{t:0.5*d,x:540,y:960,z:1.05},{t:d,x:620,y:800,z:1.0}],()=>{
+    // road: straight then bends right
+    x.save();x.lineCap='round';
+    const road=()=>{x.beginPath();x.moveTo(540,1500);x.lineTo(540,950);x.bezierCurveTo(540,760,640,660,900,600);x.lineTo(1300,560)};
+    x.strokeStyle='#8d9bbb';x.lineWidth=320;road();x.stroke();
+    x.strokeStyle='#2c3656';x.lineWidth=290;road();x.stroke();
+    x.strokeStyle='rgba(255,255,255,0.10)';x.lineWidth=200;road();x.stroke();
+    x.strokeStyle='rgba(255,207,90,0.55)';x.lineWidth=8;x.setLineDash([40,40]);x.lineDashOffset=-t*120;road();x.stroke();x.setLineDash([]);x.restore();
+    // where it SHOULD go (cool dashed)
+    if(t>0.3*d){x.save();x.setLineDash([12,16]);x.strokeStyle='rgba(95,211,255,0.6)';x.lineWidth=8;x.beginPath();x.moveTo(540,950);x.bezierCurveTo(540,780,640,690,880,630);x.stroke();x.restore()}
+    // the straight line it takes (orange)
+    drawArrow(cx,1150,cx,520,t,0.5*d,0.85*d,C.key,10);
+    // exhaust puffs
+    for(let i=0;i<5;i++){const ph=(t*1.5+i/5)%1;x.fillStyle=`rgba(200,210,235,${0.35*(1-ph)})`;x.beginPath();x.arc(cx+(i%2?14:-14),cy+130+ph*120,10+ph*26,0,TAU);x.fill()}
+    // front wheels stuck straight
+    x.fillStyle='#05070e';[[-70,-70],[70,-70],[-70,70],[70,70]].forEach(([a,b])=>{x.save();x.translate(cx+a,cy+b);x.rotate(tryT);x.beginPath();x.roundRect(-12,-28,24,56,6);x.fill();x.restore()});
+    x.save();x.globalCompositeOperation='lighter';const hl=x.createLinearGradient(0,cy-120,0,cy-520);hl.addColorStop(0,'rgba(255,240,190,0.45)');hl.addColorStop(1,'rgba(255,240,190,0)');x.fillStyle=hl;x.beginPath();x.moveTo(cx-50,cy-120);x.lineTo(cx-170,cy-520);x.lineTo(cx+170,cy-520);x.lineTo(cx+50,cy-120);x.fill();x.restore();
+    K.carTop(cx,cy,1.05,'#5a6ea8',0,false);
+    glow(C.good,20,()=>{x.fillStyle=C.good;x.beginPath();x.arc(cx,cy-10,10,0,TAU);x.fill()});
+    // hot-wire sparks at the dash
+    const sp=1-prog(t,0.35*d,0.5*d);if(sp>0){x.save();x.globalCompositeOperation='lighter';const rr=K.rnd(Math.floor(t*12)+1);
+      for(let i=0;i<9;i++){const a=rr()*TAU,l=30+rr()*70;x.strokeStyle=`rgba(255,${200+rr()*55|0},120,${sp})`;x.lineWidth=4;x.beginPath();x.moveTo(cx,cy-40);x.lineTo(cx+Math.cos(a)*l*0.5+rr()*10,cy-40+Math.sin(a)*l*0.5);x.lineTo(cx+Math.cos(a)*l,cy-40+Math.sin(a)*l);x.stroke()}
+      glow('#fff2c0',40,()=>{x.fillStyle=`rgba(255,242,192,${sp})`;x.beginPath();x.arc(cx,cy-40,14,0,TAU);x.fill()});x.restore()}
+  },()=>{label('HOT-WIRED',250,470,80,C.key2,t,0.05*d);
+    bigCount('STEERING',0,'°',830,1180,t,0.4*d,C.key);
+    label('CAN\'T STEER',790,470,80,C.bad,t,0.72*d)});
+},
+jam(t,d){
+  const push=ease(prog(t,0.05*d,0.4*d)), pres=push*(0.9+0.1*Math.sin(t*7));
+  const tryK=prog(t,0.45*d,d), kr=Math.max(0,Math.sin(tryK*Math.PI*3))*0.35;
+  frame(t,[{t:0,x:540,y:960,z:1.0},{t:0.5*d,x:560,y:900,z:1.15},{t:d,x:600,y:880,z:1.28}],()=>{
+    endView(540,1100,0.95,0.09*push,1,{forceDeep:true,tilt:-14*push,hot:pres,pinCol:pres>0.5?C.bad:C.key});
+    curvedArrow(540,1100,280,-0.2,-0.2-1.0*push,C.bad,14);
+    keyFace(810,660,120,kr,false);
+    if(tryK>0){x.save();x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,60,80,${0.35*Math.abs(Math.sin(t*8))})`;x.beginPath();x.arc(810,660,130,0,TAU);x.fill();x.restore();x.fillStyle=C.bad;x.globalAlpha=Math.abs(Math.sin(t*8));x.font='90px Anton, Impact, sans-serif';x.textAlign='center';x.fillText('✕',810,880);x.globalAlpha=1}
+  },()=>{hbar(560,460,420,pres,C.bad,'PRESSURE',t,0.05*d);label('JAMMED',280,480,110,C.bad,t,0.45*d)});
+},
+wiggle(t,d){
+  const w=Math.sin(t*6)*0.12*(1-prog(t,0.6*d,0.8*d)), relief=ease(prog(t,0.1*d,0.6*d));
+  const pres=lerp(1,0,relief)*(0.85+0.15*Math.abs(Math.sin(t*6)));
+  const lift=ease(prog(t,0.55*d,0.75*d)), kr=lerp(0,Math.PI/2,ease(prog(t,0.6*d,0.85*d)));
+  frame(t,[{t:0,x:540,y:900,z:1.08},{t:0.5*d,x:560,y:880,z:1.0},{t:d,x:640,y:800,z:1.12}],()=>{
+    endView(540,1100,0.95,0.09*(1-relief)+w*0.3,1-lift*0.75,{forceDeep:true,tilt:-14*(1-relief),hot:pres*0.8,pinCol:pres>0.5?C.bad:C.key});
+    wheel(250,640,120,w*2,0.92,{});
+    curvedArrow(250,640,165,-1.9,-1.9+0.7*Math.sin(t*6),C.cool,10);
+    keyFace(810,660,120,kr,false);
+    if(lift>0.95)pulseRing(810,660,140,t,C.good);
+  },()=>{hbar(560,460,420,pres,pres>0.4?C.bad:C.good,'PRESSURE',t,0);
+    label('WIGGLE',250,870,84,C.cool,t,0.05*d);if(lift>0.95)label('FREE!',700,1250,150,C.good,t,0.78*d)});
+},
+payoff(t,d){
+  const k=ease(prog(t,0.1*d,0.6*d)), hv=lerp(0,8,ease(prog(t,0.05*d,0.95*d))), hrs=Math.floor(hv), mins=Math.floor((hv*60)%60);
+  const cx=540, cy=960;
+  frame(t,[{t:0,x:540,y:960,z:1.25},{t:0.6*d,x:540,y:940,z:1.02},{t:d,x:540,y:930,z:0.94}],()=>{
+    // stars
+    const r=K.rnd(11);for(let i=0;i<40;i++){const px=r()*1080,py=420+r()*900,a=0.3+0.5*Math.abs(Math.sin(t*2+i));x.fillStyle=`rgba(255,240,210,${a*0.6})`;x.beginPath();x.arc(px,py,1.5+r()*2,0,TAU);x.fill()}
+    // parking bay lines
+    x.strokeStyle='rgba(255,255,255,0.35)';x.lineWidth=10;x.beginPath();x.moveTo(300,620);x.lineTo(300,1300);x.moveTo(780,620);x.lineTo(780,1300);x.stroke();
+    K.carTop(cx,cy,2.2,'#4a5c90',0,false);
+    // guard dome closing round the car
+    x.save();x.globalCompositeOperation='lighter';const hg=x.createRadialGradient(cx,cy,150,cx,cy,380);hg.addColorStop(0,'rgba(0,0,0,0)');hg.addColorStop(0.8,`rgba(255,150,40,${0.35*k})`);hg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=hg;x.fillRect(cx-400,cy-400,800,800);x.restore();
+    glow(C.key2,30,()=>{x.strokeStyle=C.key2;x.lineWidth=12;x.lineCap='round';x.beginPath();x.arc(cx,cy,330,-Math.PI/2,-Math.PI/2+TAU*k);x.stroke()});
+    if(k>0.95)pulseRing(cx,cy,320,t,C.key);
+    // the pin, glowing where the steering column sits
+    const px=cx-30, py=cy-70;glow(C.key,40,()=>{x.fillStyle=C.key;x.beginPath();x.roundRect(px-10,py-24,20,48,8);x.fill()});
+    pulseRing(px,py,30,t+0.3,C.key);
+  },()=>{const f=1-prog(t,0.55*d,0.7*d);if(f>0){x.globalAlpha=f;label('FAULT?',540,1290,96,C.cool,t,0);
+      const st=out(prog(t,0.25*d,0.4*d));if(st>0){x.strokeStyle=C.bad;x.lineWidth=14;x.lineCap='round';x.beginPath();x.moveTo(400,1290);x.lineTo(400+280*st,1290);x.stroke()}x.globalAlpha=1}
+    label('PARKED',540,440,56,C.dim,t,0);label(`${hrs}:${String(mins).padStart(2,'0')}`,540,540,150,C.key,t,0);
+    label('ON GUARD',540,1290,96,C.key2,t,0.68*d)},'#101a38');
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+</script></body></html>

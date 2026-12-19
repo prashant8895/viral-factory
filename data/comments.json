@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T05:02+05:30",
+  "updated": "2026-12-19T07:21+05:30",
   "errors": {},
   "comments": [
     {
@@ -8,13 +8,13 @@
       "text": "Amir!?!",
       "time": "2026-12-18T18:32:58Z",
       "likes": 0,
-      "has_our_reply": false,
+      "has_our_reply": true,
       "platform": "youtube",
       "channel": "curious-en",
       "video": "curious-2026-12-18-microwave-plate-en",
       "hook": "WHY DOES IT *SPIN*?",
       "post_id": "R_QCfVu9WvM",
-      "replied": false
+      "replied": true
     },
     {
       "comment_id": "Ugxu0bPwGWxw_CIrzMx4AaABAg",

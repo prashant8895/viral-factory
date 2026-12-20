@@ -1,0 +1,22 @@
+{
+  "id": "curious-2026-12-20-indicator-tick-en",
+  "channel": "curious-en",
+  "date": "2026-12-20",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "NOTHING *CLICKS*. SO WHY?",
+  "hook_style": "contradiction",
+  "release": "job-curious-2026-12-20-indicator-tick-en",
+  "duration": 49.05,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "motion-graphics",
+  "voice": "clone"
+}

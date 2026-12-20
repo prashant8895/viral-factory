@@ -1,0 +1,200 @@
+{
+ "id": "curious-2026-12-20-indicator-tick",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-20",
+ "slot": "23:30",
+ "bucket": "how it works",
+ "hook_style": "contradiction",
+ "picture_style": "motion-graphics",
+ "seed": 12202,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "NOTHING *CLICKS*. SO WHY?",
+ "keywords": [
+  "why does my indicator tick",
+  "why do turn signals click",
+  "turn signal blinking fast"
+ ],
+ "sources": [
+  "https://jalopnik.com/heres-why-your-turn-signals-make-that-clicking-noise-1793380845",
+  "https://www.slashgear.com/1840909/turn-signals-clicking-sound-reason/",
+  "https://www.mentalfloss.com/article/587091/reason-why-your-cars-turn-signal-makes-clicking-sound",
+  "https://www.cars.com/articles/why-is-my-turn-signal-blinking-fast-451612",
+  "https://knowhow.napaonline.com/why-does-my-turn-signal-blink-fast/"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "curious",
+   "narration": "Why does your indicator tick when, in many new cars, nothing inside *clicks*?",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "loop",
+   "delivery": "warm",
+   "narration": "Old cars had a tiny strip in the flasher. Two *metals*, stuck together.",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "strip"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot strip)",
+   "motion": "push",
+   "sfx": "shimmer",
+   "headline": "THE *OLD* WAY"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Current warms the strip, so it *bends*. It cools, and springs straight back.",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "bend"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot bend)",
+   "motion": "push",
+   "sfx": "zap",
+   "headline": "STEP 1/3: *BEND*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Each move flicks your lights on or off. And every snap makes that *tick*.",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "tick"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot tick)",
+   "motion": "push",
+   "sfx": "tick",
+   "headline": "STEP 2/3: *SNAP*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "lean-in",
+   "narration": "But here's the catch. Many new cars flash the lights with a chip. It's *silent*.",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "chip"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot chip)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "*NEW* CARS"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "So the car plays the tick through its *speakers*. On purpose.",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "speaker"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot speaker)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "STEP 3/3: *SPEAKERS*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "Why? So you don't forget it's on, and confuse other *drivers*.",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "forget"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot forget)",
+   "motion": "push",
+   "sfx": "pop",
+   "headline": "WHY *BOTHER*?"
+  },
+  {
+   "beat": "explain",
+   "delivery": "serious",
+   "narration": "Ticking *fast*? A bulb's probably out. That changes the circuit, so the pace jumps.",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "fast"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot fast)",
+   "motion": "push",
+   "sfx": "ding",
+   "headline": "TICKING *FAST*?"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So that tick isn't a part anymore. It's a *reminder*, made just for you.",
+   "anim": "anims/indicator-tick-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/indicator-tick-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Now you'll hear it differently. Give it a like, send it to the friend who never switches theirs off, and subscribe for more *whys*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your phone crawls from 80% to 100%"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "pop",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why does my indicator tick? #shorts",
+  "description": "Old cars had a thermal flasher: a strip made of two metals stuck together. Current warms it, it bends and breaks the circuit, it cools and springs back, and every snap made the tick you hear. Later relays did the clicking. Many new cars flash the lights with a chip, which is silent, so the car plays the tick through its speakers on purpose, as a reminder that your signal is on. If your turn signal is blinking fast, a bulb is probably out: it changes the circuit, so the pace jumps.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your phone crawls from 80% to 100%\n\nSources: Jalopnik, SlashGear, Mental Floss, Cars.com, NAPA Know How\nAnimation made in code\n#shorts #cars #howitworks",
+  "tags": [
+   "why does my indicator tick",
+   "why do turn signals click",
+   "turn signal blinking fast",
+   "indicator sound",
+   "blinker sound",
+   "thermal flasher",
+   "car tips",
+   "how it works",
+   "did you know",
+   "everyday science",
+   "engineering"
+  ]
+ },
+ "instagram": {
+  "caption": "Why does my indicator tick when nothing inside clicks? 🔊\nWhy do turn signals click? Old flashers had a strip of two metals that bent and snapped with every blink. Many new cars use a silent chip, so the tick is played through the speakers on purpose. Turn signal blinking fast? A bulb's probably out.\nSend this to the friend who never switches theirs off. Like and follow for a new \"why\" every day.\n\nSources: Jalopnik, SlashGear, Mental Floss, Cars.com\nAnimation made in code\n#ohthatswhy #cartips #cars #howitworks #engineering\n\nNext video: Why your phone crawls from 80% to 100%"
+ },
+ "facebook": {
+  "description": "Why does my indicator tick? Old cars had a flasher with a strip of two metals: current warmed it, it bent, cooled and snapped back, and every snap was the tick. Many new cars flash the lights with a silent chip, so the car plays the tick through its speakers on purpose, so you don't forget your signal is on. Ticking fast? A bulb's probably out. Send this to the friend who never switches theirs off. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your phone crawls from 80% to 100%"
+ },
+ "next": {
+  "topic": "why your phone races to 80% then crawls to 100% (charger switches from full push to holding the voltage steady; trickle protects the battery from heat and wear; many phones now pause at 80% on purpose)",
+  "title": "Why your phone crawls from 80% to 100%",
+  "pitch": "curious-2026-12-20#1"
+ }
+}

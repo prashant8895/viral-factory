@@ -91,8 +91,8 @@ window.draw=(t,d,P)=>{
         x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=5;x.beginPath();x.moveTo(0,0);x.lineTo(0,70);x.lineTo(18,54);x.lineTo(30,82);x.lineTo(44,76);x.lineTo(32,48);x.lineTo(54,46);x.closePath();x.fill();x.stroke();x.restore()}
     }
     // ---- tomorrow
-    if(P.next_title){const k=prog(t,0.8*d,0.8*d+0.5);if(k>0){x.globalAlpha=k;
-      label('NEXT: '+P.next_title.toUpperCase(),CX,1290,38,C.key2,t,0.8*d);x.globalAlpha=1}}
+    if(P.next_title){const k=prog(t,0.68*d,0.68*d+0.5);if(k>0){x.globalAlpha=k;
+      label('NEXT: '+P.next_title.toUpperCase(),CX,1290,P.next_title.length>34?44:52,C.key2,t,0.68*d);x.globalAlpha=1}}
   });
 };
 </script></body></html>

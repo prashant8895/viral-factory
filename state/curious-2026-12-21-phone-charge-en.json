@@ -1,0 +1,22 @@
+{
+  "id": "curious-2026-12-21-phone-charge-en",
+  "channel": "curious-en",
+  "date": "2026-12-21",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "SLOW ON *PURPOSE*",
+  "hook_style": "impossible-claim",
+  "release": "job-curious-2026-12-21-phone-charge-en",
+  "duration": 46.67,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "motion-graphics",
+  "voice": "clone"
+}

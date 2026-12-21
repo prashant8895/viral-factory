@@ -1,0 +1,323 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Why your phone crawls from 80% to 100%, whole video in motion graphics. params.shot:
+//  "hook"    the phone BIG, its battery % races 71 -> 80 then crawls; the SPEED bar beside it drains: FAST -> SLOW
+//  "flood"   cutaway battery cell; a thick river of charge pours in from the plug; level 10 -> 70%; GEAR 1
+//  "voltage" the cell fills 60 -> 80 while a voltage tube beside it climbs 3.70V -> 4.20V towards the LIMIT line
+//  "limit"   the tube sits on the line; extra push forces it over: the cell turns red-hot, heat waves, HEAT bar, WEAR
+//  "risky"   long charge bar; 0-80 solid, 80-100 a striped caution zone; rushing charge bounces off it: CAN'T RUSH
+//  "trickle" the charging graph draws itself: current flat then falling, voltage climbing then flat; a playhead
+//            and a wire whose dots thin out; current bar drains; SWITCH ring at the corner
+//  "glass"   a glass filling under a tap: thick stream, level races up, then a thin trickle at the glowing brim
+//  "night"   bedside at night: clock races 11:00 PM -> 6:40 AM; the phone holds at 80%, a ghost phone at 100% piles
+//            up STRAIN; just before the alarm ours finishes to 100%
+//  "payoff"  pull back from the phone hitting 100%, a shield of light wraps the battery: NOT FAILING -> PROTECTING
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,drawArrow,shade,clamp,rnd}=K;
+const TAU=Math.PI*2;
+
+function pop(str,px,py,size,col,k){ if(k<0||k>1)return;const s=back(clamp(k*3.2));
+  x.save();x.globalAlpha=1-Math.pow(k,2);x.translate(px,py);x.scale(s,s);
+  x.font=`${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.12;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,0.6)';x.strokeText(str,0,0);
+  glow(col,24,()=>{x.fillStyle=col;x.fillText(str,0,0)});x.restore();}
+function rings(px,py,r0,k,col,n){if(k<0||k>1)return;x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<(n||3);i++){const kk=clamp(k*1.4-i*0.15);if(kk<=0)continue;x.strokeStyle=col;x.globalAlpha=(1-kk)*0.8;x.lineWidth=8;
+    x.beginPath();x.arc(px,py,r0+kk*r0*1.6,0,TAU);x.stroke()}x.restore()}
+function text(str,px,py,size,col,align){x.font=`${size}px Anton, Impact, sans-serif`;x.textAlign=align||'center';x.textBaseline='middle';x.fillStyle=col;x.fillText(str,px,py)}
+function hbar(px,py,w,k,col,h){h=h||34;x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(px,py,w,h,h/2);x.fill();
+  glow(col,24,()=>{x.fillStyle=col;x.beginPath();x.roundRect(px,py,w*Math.max(0.04,clamp(k)),h,h/2);x.fill()})}
+function vbar(px,py,h,k,col,w){w=w||46;x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(px,py,w,h,w/2);x.fill();
+  const hh=h*Math.max(0.05,clamp(k));glow(col,24,()=>{x.fillStyle=col;x.beginPath();x.roundRect(px,py+h-hh,w,hh,w/2);x.fill()})}
+function bigCount(cap,val,px,py,t,at,col){label(cap,px,py-90,58,C.ink,t,at);label(String(val),px,py+24,150,col||C.key,t,at)}
+// charge % over time: races to 80, then crawls (fast linear, then slow exponential approach)
+function chargeCurve(u,a,b){ // u 0..1 of the scene: from a% to b% where the step down happens at 80
+  const fastEnd=(80-a)/Math.max(1,(80-a)+(b-80)*6);
+  if(u<fastEnd)return lerp(a,80,u/fastEnd);
+  return lerp(80,b,1-Math.pow(1-(u-fastEnd)/(1-fastEnd),1.6));
+}
+function boltPath(px,py,s){x.beginPath();x.moveTo(px+8*s,py-46*s);x.lineTo(px-26*s,py+6*s);x.lineTo(px-2*s,py+6*s);x.lineTo(px-10*s,py+46*s);x.lineTo(px+26*s,py-8*s);x.lineTo(px+2*s,py-8*s);x.closePath()}
+
+// ---------- the phone ----------
+function phone(cx,cy,w,h,pct,t,o){o=o||{};
+  const r=w*0.16, col=o.col||C.key;
+  shadow(()=>{const g=x.createLinearGradient(cx-w/2,0,cx+w/2,0);g.addColorStop(0,'#1a2138');g.addColorStop(0.12,'#8c9ac0');g.addColorStop(0.3,'#36405f');g.addColorStop(0.85,'#232b45');g.addColorStop(1,'#0b0f1c');
+    x.fillStyle=g;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,r);x.fill()},70,40);
+  const sx=cx-w/2+w*0.045, sy=cy-h/2+w*0.045, sw=w*0.91, sh=h-w*0.09;
+  const sg=x.createRadialGradient(cx,cy-h*0.1,20,cx,cy,h*0.6);sg.addColorStop(0,o.dim?'#0b1022':'#16204a');sg.addColorStop(1,'#03050c');
+  x.fillStyle=sg;x.beginPath();x.roundRect(sx,sy,sw,sh,r*0.8);x.fill();
+  x.fillStyle='#000';x.beginPath();x.roundRect(cx-w*0.14,sy+w*0.05,w*0.28,w*0.075,w*0.04);x.fill();
+  // battery icon
+  const bw=sw*0.66, bh=bw*0.42, bx=cx-bw/2-bw*0.03, by=cy-h*0.16-bh/2;
+  x.strokeStyle='rgba(220,230,255,0.85)';x.lineWidth=w*0.022;x.beginPath();x.roundRect(bx,by,bw,bh,bh*0.22);x.stroke();
+  x.fillStyle='rgba(220,230,255,0.85)';x.beginPath();x.roundRect(bx+bw+w*0.014,by+bh*0.3,w*0.035,bh*0.4,6);x.fill();
+  const ins=w*0.03, fw=(bw-ins*2)*clamp(pct/100);
+  glow(col,50,()=>{const fg=x.createLinearGradient(0,by,0,by+bh);fg.addColorStop(0,shade(col,0.45));fg.addColorStop(0.5,col);fg.addColorStop(1,shade(col,-0.35));
+    x.fillStyle=fg;x.beginPath();x.roundRect(bx+ins,by+ins,Math.max(4,fw),bh-ins*2,bh*0.14);x.fill()});
+  if(o.mark80){const mx=bx+ins+(bw-ins*2)*0.8;x.strokeStyle='rgba(255,255,255,0.7)';x.lineWidth=4;x.setLineDash([10,8]);x.beginPath();x.moveTo(mx,by-14);x.lineTo(mx,by+bh+14);x.stroke();x.setLineDash([])}
+  if(o.bolt!==false){x.save();x.fillStyle='#fff';x.globalAlpha=0.9;boltPath(bx+bw/2,by+bh/2,w*0.0042);x.fill();x.restore()}
+  // the number
+  x.save();x.font=`${w*0.3}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  glow(col,30,()=>{x.fillStyle='#fff3e2';x.fillText(`${Math.floor(pct)}%`,cx,cy+h*0.1)});x.restore();
+  if(o.sub){x.font=`${w*(w<400?0.11:0.075)}px Anton, Impact, sans-serif`;x.textAlign='center';x.fillStyle=o.subCol||'rgba(200,215,245,0.8)';x.fillText(o.sub,cx,cy+h*0.27)}
+  // glass sheen
+  x.save();x.globalCompositeOperation='lighter';const gl=x.createLinearGradient(sx,sy,sx+sw,sy+sh*0.6);gl.addColorStop(0,'rgba(150,180,255,0.12)');gl.addColorStop(0.45,'rgba(0,0,0,0)');
+  x.fillStyle=gl;x.beginPath();x.roundRect(sx,sy,sw,sh,r*0.8);x.fill();x.restore();
+  return {bx,by,bw,bh,ins};
+}
+function cable(px,py,ex,ey,t,flow){ // cable from the phone's port, with charge dots running up it
+  x.save();x.lineCap='round';x.strokeStyle='#0e1322';x.lineWidth=34;x.beginPath();x.moveTo(px,py);x.bezierCurveTo(px,py+120,ex,ey-160,ex,ey);x.stroke();
+  x.strokeStyle='#3b4568';x.lineWidth=26;x.stroke();
+  if(flow>0){x.strokeStyle=C.key;x.lineWidth=8;x.setLineDash([16,30]);x.lineDashOffset=t*340*flow;x.shadowColor=C.key;x.shadowBlur=20;x.globalAlpha=Math.min(1,0.3+flow);x.stroke()}
+  x.restore();
+  shadow(()=>{x.fillStyle='#9aa6c8';x.beginPath();x.roundRect(px-26,py-10,52,70,12);x.fill()},20,10);
+}
+
+// ---------- the battery cell, cut open ----------
+function cell(cx,cy,w,h,level,t,o){o=o||{};
+  const hot=o.hot||0, col=o.col||C.key;
+  shadow(()=>{const g=x.createLinearGradient(0,cy-h/2,0,cy+h/2);g.addColorStop(0,'#c4d0ea');g.addColorStop(0.25,'#6a7aa3');g.addColorStop(0.7,'#2c3657');g.addColorStop(1,'#111729');
+    x.fillStyle=g;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,h*0.18);x.fill()},60,30);
+  x.fillStyle=shade('#6a7aa3',0.1);x.beginPath();x.roundRect(cx+w/2-6,cy-h*0.2,40,h*0.4,10);x.fill();
+  const ix=cx-w/2+26, iy=cy-h/2+26, iw=w-52, ih=h-52;
+  const ig=x.createLinearGradient(0,iy,0,iy+ih);ig.addColorStop(0,'#03050b');ig.addColorStop(1,'#111a33');
+  x.fillStyle=ig;x.beginPath();x.roundRect(ix,iy,iw,ih,ih*0.14);x.fill();
+  // filled part with a moving wavy front
+  const fx=ix+iw*clamp(level);
+  x.save();x.beginPath();x.roundRect(ix,iy,iw,ih,ih*0.14);x.clip();
+  const c2=hot>0?lerp(0,1,hot):0;
+  const fg=x.createLinearGradient(0,iy,0,iy+ih);
+  fg.addColorStop(0,c2>0.5?'#ffb0a0':shade(col,0.4));fg.addColorStop(0.5,c2>0.5?C.bad:col);fg.addColorStop(1,shade(c2>0.5?C.bad:col,-0.45));
+  x.shadowColor=c2>0.5?C.bad:col;x.shadowBlur=60;x.fillStyle=fg;x.beginPath();x.moveTo(ix,iy);
+  for(let yy=0;yy<=ih;yy+=8){x.lineTo(fx+Math.sin(yy*0.04+t*7)*10*(o.wave??1),iy+yy)}x.lineTo(ix,iy+ih);x.closePath();x.fill();
+  // layered plates (the jelly-roll look)
+  x.shadowBlur=0;x.strokeStyle='rgba(0,0,0,0.25)';x.lineWidth=3;for(let i=1;i<6;i++){x.beginPath();x.moveTo(ix,iy+ih*i/6);x.lineTo(fx,iy+ih*i/6);x.stroke()}
+  // bubbles of charge drifting inside the fill
+  const r=rnd(5);for(let i=0;i<26;i++){const px=ix+((r()*iw+t*60*(0.5+r()))%Math.max(10,fx-ix));const py=iy+r()*ih;x.fillStyle='rgba(255,240,210,0.45)';x.beginPath();x.arc(px,py,3+r()*5,0,TAU);x.fill()}
+  x.restore();
+  x.strokeStyle='rgba(255,255,255,0.22)';x.lineWidth=4;x.beginPath();x.roundRect(ix,iy,iw,ih,ih*0.14);x.stroke();
+  if(o.mark80){const mx=ix+iw*0.8;x.strokeStyle='rgba(255,255,255,0.75)';x.lineWidth=5;x.setLineDash([14,10]);x.beginPath();x.moveTo(mx,iy-30);x.lineTo(mx,iy+ih+30);x.stroke();x.setLineDash([])}
+  return {ix,iy,iw,ih,fx};
+}
+// dots of charge travelling along a polyline. n dots, speed px/s, size
+function stream(pts,t,n,speed,col,size,spread){
+  const seg=[];let L=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+  const r=rnd(9);x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<n;i++){let s=((i/n)*L+t*speed*(0.8+0.4*r()))%L;const off=(r()-0.5)*(spread||0);let j=0;while(j<seg.length-1&&s>seg[j]){s-=seg[j];j++}
+    const k=s/seg[j],px=lerp(pts[j][0],pts[j+1][0],k),py=lerp(pts[j][1],pts[j+1][1],k)+off;
+    x.fillStyle=col;x.shadowColor=col;x.shadowBlur=18;x.beginPath();x.arc(px,py,size*(0.7+0.5*r()),0,TAU);x.fill()}
+  x.restore();
+}
+function plug(px,py,s){x.save();x.translate(px,py);x.scale(s,s);
+  shadow(()=>{const g=x.createLinearGradient(0,-60,0,60);g.addColorStop(0,'#dfe6f6');g.addColorStop(1,'#5c6a92');x.fillStyle=g;x.beginPath();x.roundRect(-110,-60,130,120,24);x.fill()},30,14);
+  x.fillStyle='#9aa6c8';x.fillRect(20,-22,50,44);x.fillStyle='#2a3352';x.fillRect(-150,-14,40,28);x.restore()}
+function wireBody(pts,w){x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0e1322';x.lineWidth=w+10;x.beginPath();x.moveTo(...pts[0]);pts.slice(1).forEach(p=>x.lineTo(...p));x.stroke();
+  x.strokeStyle='#2c3556';x.lineWidth=w;x.stroke();x.restore()}
+
+// ---------- the voltage tube ----------
+function tube(cx,top,bot,v,t,o){o=o||{}; // v in volts, scale 3.5..4.4
+  const w=110, yOf=vv=>lerp(bot-30,top+30,(vv-3.5)/0.9), lim=yOf(4.2);
+  shadow(()=>{const g=x.createLinearGradient(cx-w/2,0,cx+w/2,0);g.addColorStop(0,'#1d2540');g.addColorStop(0.3,'#59658c');g.addColorStop(1,'#10152a');x.fillStyle=g;x.beginPath();x.roundRect(cx-w/2,top,w,bot-top,w/2);x.fill()},40,20);
+  x.fillStyle='#05070f';x.beginPath();x.roundRect(cx-w/2+16,top+16,w-32,bot-top-32,w/2-16);x.fill();
+  const ly=yOf(v), over=ly<lim;
+  // fluid
+  x.save();x.beginPath();x.roundRect(cx-w/2+16,top+16,w-32,bot-top-32,w/2-16);x.clip();
+  const fg=x.createLinearGradient(cx-40,0,cx+40,0);fg.addColorStop(0,shade(C.cool,-0.4));fg.addColorStop(0.4,C.cool);fg.addColorStop(1,shade(C.cool,-0.5));
+  x.shadowColor=C.cool;x.shadowBlur=30;x.fillStyle=fg;x.fillRect(cx-50,Math.max(ly,lim),100,bot);
+  if(over){x.shadowColor=C.bad;x.fillStyle=C.bad;x.fillRect(cx-50,ly,100,lim-ly)}
+  x.restore();
+  // limit line
+  glow(C.bad,20,()=>{x.strokeStyle=C.bad;x.lineWidth=10;x.beginPath();x.moveTo(cx-w/2-60,lim);x.lineTo(cx+w/2+60,lim);x.stroke()});
+  for(let i=0;i<=9;i++){const yy=lerp(bot-30,top+30,i/9);x.strokeStyle='rgba(200,215,245,0.5)';x.lineWidth=i%3?3:5;x.beginPath();x.moveTo(cx-w/2-(i%3?18:30),yy);x.lineTo(cx-w/2-4,yy);x.stroke()}
+  x.fillStyle='rgba(255,255,255,0.18)';x.beginPath();x.roundRect(cx-w/2+22,top+30,12,bot-top-60,6);x.fill();
+  return {lim,ly};
+}
+function heatWaves(cx,cy,w,t,k){if(k<=0)return;x.save();x.globalCompositeOperation='lighter';x.lineCap='round';
+  for(let i=0;i<5;i++){const px=cx-w/2+w*(i+0.5)/5, ph=(t*0.9+i*0.23)%1;x.strokeStyle=`rgba(255,90,60,${k*(1-ph)*0.8})`;x.lineWidth=8;x.beginPath();
+    for(let j=0;j<=12;j++){const yy=cy-ph*200-j*12;x.lineTo(px+Math.sin(j*0.9+t*6+i)*12,yy)}x.stroke()}x.restore()}
+
+// ---------- glass + tap ----------
+function glassShape(cx,top,bot,wt,wb){x.beginPath();x.moveTo(cx-wt/2,top);x.lineTo(cx-wb/2,bot-20);x.quadraticCurveTo(cx-wb/2,bot,cx-wb/2+20,bot);x.lineTo(cx+wb/2-20,bot);x.quadraticCurveTo(cx+wb/2,bot,cx+wb/2,bot-20);x.lineTo(cx+wt/2,top)}
+function glass(cx,top,bot,lvl,t){const wt=440,wb=340;
+  shadow(()=>{x.fillStyle='rgba(20,30,60,0.6)';x.beginPath();x.ellipse(cx,bot+8,wb*0.6,26,0,0,TAU);x.fill()},40,10);
+  const ly=lerp(bot,top,lvl), wAt=y=>lerp(wb,wt,(bot-y)/(bot-top));
+  x.save();glassShape(cx,top,bot,wt,wb);x.closePath();x.clip();
+  const wg=x.createLinearGradient(0,ly,0,bot);wg.addColorStop(0,'#8fe4ff');wg.addColorStop(0.3,'#2fa6dd');wg.addColorStop(1,'#0b4a78');
+  x.fillStyle=wg;x.beginPath();x.moveTo(cx-wt,bot+10);for(let i=0;i<=40;i++){const px=cx-wt/2+wt*i/40;x.lineTo(px,ly+Math.sin(i*0.7+t*9)*6*(1-lvl*0.6))}x.lineTo(cx+wt,bot+10);x.closePath();x.fill();
+  const r=rnd(3);x.fillStyle='rgba(255,255,255,0.4)';for(let i=0;i<24;i++){const by=bot-((r()*(bot-ly)+t*120*(0.5+r()))%Math.max(10,bot-ly)),bx=cx+(r()-0.5)*wAt(by)*0.8;x.beginPath();x.arc(bx,by,2+r()*5,0,TAU);x.fill()}
+  x.restore();
+  x.save();x.strokeStyle='rgba(220,235,255,0.75)';x.lineWidth=7;glassShape(cx,top,bot,wt,wb);x.stroke();
+  x.globalCompositeOperation='lighter';x.fillStyle='rgba(255,255,255,0.16)';x.beginPath();x.moveTo(cx-wt/2+30,top+20);x.lineTo(cx-wb/2+26,bot-40);x.lineTo(cx-wb/2+60,bot-40);x.lineTo(cx-wt/2+70,top+20);x.closePath();x.fill();x.restore();
+  return {ly};
+}
+function tap(px,py){shadow(()=>{const g=x.createLinearGradient(0,py-60,0,py+40);g.addColorStop(0,'#e3eaf8');g.addColorStop(0.5,'#7d8bb3');g.addColorStop(1,'#283152');x.fillStyle=g;
+  x.beginPath();x.roundRect(px-460,py-58,520,70,30);x.fill();x.beginPath();x.roundRect(px-40,py-58,80,120,26);x.fill()},40,20);
+  x.fillStyle='#1a2038';x.beginPath();x.ellipse(px,py+60,30,10,0,0,TAU);x.fill()}
+
+// ---------- night ----------
+function windowMoon(px,py,t){shadow(()=>{x.fillStyle='#0a1330';x.beginPath();x.roundRect(px,py,300,360,20);x.fill()},40,16);
+  x.strokeStyle='#3a4a75';x.lineWidth=12;x.beginPath();x.roundRect(px,py,300,360,20);x.moveTo(px+150,py);x.lineTo(px+150,py+360);x.moveTo(px,py+180);x.lineTo(px+300,py+180);x.stroke();
+  glow('#d8e4ff',60,()=>{x.fillStyle='#e8eeff';x.beginPath();x.arc(px+90+t*6,py+90,46,0,TAU);x.fill()});
+  x.fillStyle='#0a1330';x.beginPath();x.arc(px+110+t*6,py+76,40,0,TAU);x.fill();
+  const r=rnd(4);for(let i=0;i<14;i++){x.fillStyle=`rgba(255,255,255,${0.3+0.5*Math.abs(Math.sin(t*2+i))})`;x.beginPath();x.arc(px+20+r()*260,py+20+r()*320,2+r()*2,0,TAU);x.fill()}}
+function nightstand(y){const g=x.createLinearGradient(0,y,0,y+80);g.addColorStop(0,'#4a3a5e');g.addColorStop(1,'#1a1428');shadow(()=>{x.fillStyle=g;x.fillRect(60,y,960,70)},40,20);
+  x.fillStyle='rgba(255,255,255,0.12)';x.fillRect(60,y,960,6)}
+function clockLabel(mins){ // minutes after 11:00 PM
+  const total=(23*60+mins)%1440;const h=Math.floor(total/60),mm=Math.floor(total%60);const ap=h<12?'AM':'PM';let hh=h%12;if(hh===0)hh=12;return `${hh}:${String(mm).padStart(2,'0')} ${ap}`}
+function shield(cx,cy,s,k,col){x.save();x.translate(cx,cy);x.scale(s,s);x.beginPath();x.moveTo(0,-170);x.bezierCurveTo(90,-120,150,-120,170,-110);x.bezierCurveTo(170,40,110,140,0,190);x.bezierCurveTo(-110,140,-170,40,-170,-110);x.bezierCurveTo(-150,-120,-90,-120,0,-170);x.closePath();
+  x.globalAlpha=k;x.lineWidth=14;x.strokeStyle=col;x.shadowColor=col;x.shadowBlur=50;x.stroke();x.globalAlpha=0.12*k;x.fillStyle=col;x.fill();x.restore()}
+
+const SHOTS={
+hook(t,d){
+  // races 40 -> 80 in the first ~0.7 s, then crawls 80 -> 86 for the rest
+  const tf=0.4, pct=t<tf?lerp(74,80,t/tf):lerp(80,86,1-Math.pow(1-prog(t,tf,d),1.4)), fast=t<tf;
+  const spd=fast?1:lerp(0.25,0.1,prog(t,tf,d)), hit=prog(t,tf,tf+0.8), jolt=fast?0:Math.max(0,1-(t-tf)/0.25);
+  frame(t,[{t:0,x:520,y:840,z:1.0},{t:tf,x:520,y:830,z:1.04},{t:d,x:520,y:800,z:1.16}],()=>{
+    cable(400,1325,320,1700,t,fast?1:0.15);
+    x.save();x.translate(400,880);x.translate(jolt*10*Math.sin(t*90),0);x.translate(-400,-880);
+    phone(400,880,600,890,pct,t,{mark80:true,sub:fast?'FAST CHARGING':'CHARGING...',subCol:fast?C.key2:C.cool});x.restore();
+    const bw=600*0.91*0.66, mx=400-bw/2-bw*0.03+600*0.03+(bw-600*0.06)*0.8;
+    if(hit>0)rings(mx,880-0.16*890,70,hit,C.cool,3);
+    x.fillStyle='rgba(255,255,255,0.08)';x.beginPath();x.roundRect(760,520,150,700,40);x.fill();
+    vbar(812,560,600,spd,fast?C.key:C.cool,46);
+    stream([[835,1150],[835,560]],t,fast?12:3,fast?700:70,fast?C.key2:C.cool,9);
+  },()=>{label('SPEED',850,470,60,C.dim,t,-1);
+    if(fast)label('FAST',850,1265,84,C.key,t,-1);else label('SLOW...',850,1265,84,C.cool,t,tf);
+    label('?',150,520,230,C.cool,t,-1)},'#2a2240');
+},
+flood(t,d){
+  const lvl=lerp(0.1,0.7,ease(prog(t,0.05*d,0.95*d)));
+  frame(t,[{t:0,x:540,y:860,z:0.98},{t:0.5*d,x:560,y:860,z:1.12},{t:d,x:600,y:860,z:1.22}],()=>{
+    plug(170,1120,1);wireBody([[290,1120],[360,1120],[360,860],[400,860]],34);
+    const c=cell(640,860,560,330,lvl,t,{});
+    stream([[290,1120],[360,1120],[360,860],[c.fx-10,860]],t,34,700,C.key2,10,40);
+    pulseRing(c.fx,860,60,t,C.key);
+  },()=>{label('GEAR 1',300,560,96,C.key,t,0.05*d);label('FULL PUSH',300,660,64,C.key2,t,0.25*d);
+    label('CURRENT',700,1180,54,C.ink,t,0);hbar(560,1220,380,1,C.key,40);
+    bigCount('CHARGE',`${Math.round(lvl*100)}%`,820,560,t,0.1*d,C.key)});
+},
+voltage(t,d){
+  const k=ease(prog(t,0.05*d,0.85*d)), lvl=lerp(0.6,0.8,k), v=lerp(3.7,4.2,k);
+  frame(t,[{t:0,x:540,y:860,z:1.05},{t:0.55*d,x:560,y:860,z:1.02},{t:d,x:620,y:840,z:1.08}],()=>{
+    wireBody([[80,860],[140,860]],30);
+    const c=cell(360,860,440,300,lvl,t,{mark80:true});
+    stream([[60,860],[c.fx-10,860]],t,16,480,C.key2,9,30);
+    const tb=tube(820,480,1260,v,t);
+    drawArrow(940,1180,940,tb.ly+20,t,0.15*d,0.6*d,C.cool,9);
+    if(v>4.15)rings(820,tb.lim,50,prog(t,0.8*d,d),C.bad,2);
+  },()=>{    label('LIMIT',640,560,70,C.bad,t,0.6*d);
+    label('VOLTS',360,1160,50,C.ink,t,-1);label(`${v.toFixed(2)}V`,360,1245,120,C.cool,t,-1);
+    label(`${Math.round(lvl*100)}%`,360,560,110,C.key,t,-1)});
+},
+limit(t,d){
+  const push=ease(prog(t,0.32*d,0.7*d)), v=lerp(4.02,4.2,ease(prog(t,0,0.28*d)))+0.16*push, hot=push;
+  frame(t,[{t:0,x:600,y:740,z:1.16},{t:0.35*d,x:590,y:840,z:1.04},{t:d,x:560,y:860,z:1.0}],()=>{
+    const c=cell(360,930,400,300,lerp(0.7,0.8,ease(prog(t,0,0.28*d)))+0.12*push,t,{hot,wave:1+push*2});
+    heatWaves(360,770,380,t,hot);
+    if(hot>0){x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(330,930,40,330,930,420);g.addColorStop(0,`rgba(255,70,60,${0.35*hot})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-100,560,860,880);x.restore()}
+    const tb=tube(820,450,1230,v,t);
+    pulseRing(820,tb.lim,60,t,C.bad);
+    if(push>0)drawArrow(820,1300,820,tb.ly+30,t,0.32*d,0.55*d,C.key,14);
+  },()=>{label('SAFE LIMIT',560,480,88,C.bad,t,0.05*d);
+    label('PUSH PAST IT?',720,590,64,C.key2,t,0.4*d);
+    label('HEAT',150,1290,54,C.ink,t,0.45*d);hbar(240,1273,300,hot,C.bad);
+    label('WEAR',230,600,90,C.bad,t,0.7*d)});
+},
+risky(t,d){
+  // a big FAST bolt slams into the 80-100 zone over and over and gets thrown back with a red flash
+  const per=1.4, cyc=(t%per)/per, hitK=cyc<0.45?0:prog(cyc,0.45,0.75);
+  const boltX=cyc<0.45?lerp(-80,560,Math.pow(cyc/0.45,2)):lerp(560,300,out(prog(cyc,0.45,0.9)));
+  frame(t,[{t:0,x:540,y:850,z:0.92},{t:0.5*d,x:560,y:850,z:0.98},{t:d,x:600,y:860,z:1.05}],()=>{
+    const bx=80,bw=920,by=700,bh=320;
+    shadow(()=>{const g=x.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'#c4d0ea');g.addColorStop(0.3,'#59658c');g.addColorStop(1,'#141a2c');x.fillStyle=g;x.beginPath();x.roundRect(bx-20,by-20,bw+40,bh+40,60);x.fill()},60,30);
+    x.fillStyle='#05070f';x.beginPath();x.roundRect(bx,by,bw,bh,46);x.fill();
+    glow(C.key,50,()=>{const g=x.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'#ffd9a0');g.addColorStop(0.5,C.key);g.addColorStop(1,'#a3500a');x.fillStyle=g;x.beginPath();x.roundRect(bx+12,by+12,bw*0.8-16,bh-24,36);x.fill()});
+    const zx=bx+bw*0.8, zw=bw*0.2-12;
+    x.save();x.beginPath();x.roundRect(zx,by+12,zw,bh-24,30);x.clip();
+    x.fillStyle=`rgba(255,84,112,${0.25+0.55*(1-hitK)*(hitK>0?1:0)})`;x.fillRect(zx,by,zw,bh);
+    x.strokeStyle=`rgba(255,207,90,${0.55+0.35*Math.sin(t*8)})`;x.lineWidth=22;for(let i=-8;i<12;i++){const ox=zx+i*54+(t*70)%54;x.beginPath();x.moveTo(ox,by+bh);x.lineTo(ox+bh,by);x.stroke()}
+    x.restore();
+    glow(C.bad,40,()=>{x.strokeStyle=C.bad;x.lineWidth=14;x.beginPath();x.moveTo(zx,by-60);x.lineTo(zx,by+bh+60);x.stroke()});
+    // the bolt
+    x.save();x.translate(boltX+160,by+bh/2);x.rotate(Math.PI/2);x.scale(3.2,3.2);
+    glow(cyc<0.45?C.cool:C.bad,50,()=>{const g=x.createLinearGradient(0,-46,0,46);g.addColorStop(0,'#ffffff');g.addColorStop(1,cyc<0.45?C.cool:C.bad);x.lineWidth=5;x.strokeStyle='#05070f';boltPath(0,0,1);x.stroke();x.fillStyle=g;boltPath(0,0,1);x.fill()});x.restore();
+    if(hitK>0){rings(zx,by+bh/2,90,hitK,C.bad,3);x.save();x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,60,80,${0.18*(1-hitK)})`;x.fillRect(-200,0,1500,1920);x.restore()}
+  },()=>{label('LAST 20%',820,560,104,C.bad,t,0.2*d);
+    if(hitK>0&&hitK<0.7)pop('BLOCKED',560,1170,120,C.bad,hitK/0.7);
+    label("CAN'T RUSH",320,560,96,C.key2,t,0.5*d)});
+},
+trickle(t,d){
+  // the charging graph draws itself (big), and below it the battery gets a flood that thins to a trickle
+  const ph=prog(t,0.05*d,0.95*d), gx=150,gy=480,gw=780,gh=400, sw=0.38;
+  const cur=u=>u<sw?0.88:0.88*Math.exp(-(u-sw)*4.2), vol=u=>u<sw?lerp(0.25,0.82,Math.pow(u/sw,0.7)):0.82;
+  const c=cur(ph)/0.88, lvl=ph<sw?lerp(0.6,0.8,ph/sw):lerp(0.8,0.95,out((ph-sw)/(1-sw)));
+  frame(t,[{t:0,x:540,y:760,z:1.1},{t:0.5*d,x:560,y:820,z:1.02},{t:d,x:600,y:850,z:1.04}],()=>{
+    shadow(()=>{x.fillStyle='rgba(20,28,55,0.9)';x.beginPath();x.roundRect(gx-40,gy-40,gw+80,gh+80,36);x.fill()},50,24);
+    x.strokeStyle='rgba(200,215,245,0.12)';x.lineWidth=2;for(let i=1;i<5;i++){x.beginPath();x.moveTo(gx,gy+gh*i/5);x.lineTo(gx+gw,gy+gh*i/5);x.stroke()}
+    x.strokeStyle='rgba(200,215,245,0.6)';x.lineWidth=5;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx,gy+gh);x.lineTo(gx+gw,gy+gh);x.stroke();
+    const sxp=gx+gw*sw;x.strokeStyle='rgba(255,255,255,0.25)';x.setLineDash([12,12]);x.lineWidth=4;x.beginPath();x.moveTo(sxp,gy);x.lineTo(sxp,gy+gh);x.stroke();x.setLineDash([]);
+    const line=(f,col,w)=>{glow(col,24,()=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();for(let i=0;i<=80;i++){const u=i/80*ph;const px=gx+gw*u,py=gy+gh*(1-f(u));i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()})};
+    line(vol,C.cool,12);line(cur,C.key,14);
+    const hx=gx+gw*ph;x.fillStyle='#fff';glow(C.key,30,()=>{x.beginPath();x.arc(hx,gy+gh*(1-cur(ph)),18,0,TAU);x.fill()});
+    if(ph>sw)rings(sxp,gy+gh*(1-0.82),40,prog(ph,sw,sw+0.25),C.key2,2);
+    // the battery below: thick flow, then a few drops
+    wireBody([[40,1100],[200,1100]],30);
+    const cc=cell(600,1100,780,210,lvl,t,{mark80:true,wave:0.6});
+    stream([[40,1100],[cc.fx-10,1100]],t,Math.max(2,Math.round(30*c)),160+620*c,C.key2,8+6*c,90*c);
+  },()=>{label('VOLTAGE: HELD',700,gy+gh*(1-0.82)-62,64,C.cool,t,0.3*d);
+    label('CURRENT',300,gy+gh*(1-0.88)-62,64,C.key,t,0.05*d);
+    label('SWITCH',gx+gw*sw,gy+gh+56,62,C.key2,t,0.42*d);
+    if(ph>sw+0.12)label('TRICKLE',800,gy+gh-90,96,C.key,t,0.55*d)});
+},
+glass(t,d){
+  const fastEnd=0.45, u=t/d, lvl=u<fastEnd?lerp(0.05,0.8,ease(u/fastEnd)):lerp(0.8,0.96,out((u-fastEnd)/(1-fastEnd))), flow=u<fastEnd?1:lerp(0.35,0.08,prog(u,fastEnd,1));
+  const top=690, bot=1280;
+  frame(t,[{t:0,x:540,y:900,z:1.0},{t:0.5*d,x:540,y:860,z:1.08},{t:d,x:540,y:760,z:1.15}],()=>{
+    tap(610,520);
+    const g=glass(540,top,bot,lvl,t);
+    // the stream
+    const sw2=lerp(4,44,flow);x.save();const sg=x.createLinearGradient(610-sw2,0,610+sw2,0);sg.addColorStop(0,'#2fa6dd');sg.addColorStop(0.5,'#c9f2ff');sg.addColorStop(1,'#2fa6dd');x.fillStyle=sg;
+    if(flow>0.12)x.fillRect(610-sw2/2,580,sw2,g.ly-580);
+    else{for(let i=0;i<3;i++){const dy=((t*2.2+i/3)%1);x.beginPath();x.ellipse(610,lerp(590,g.ly,dy),9,14,0,0,TAU);x.fill()}}
+    x.restore();
+    if(flow>0.12)rings(610,g.ly,30,(t*2)%1,'#9fe8ff',2);
+    // the brim
+    glow(C.key,30,()=>{x.strokeStyle=C.key;x.lineWidth=8;x.beginPath();x.moveTo(300,top+4);x.lineTo(780,top+4);x.stroke()});
+  },()=>{label(u<fastEnd?'POUR FAST':'SLOW AT THE TOP',540,u<fastEnd?470:470,u<fastEnd?92:80,u<fastEnd?C.cool:C.key,t,u<fastEnd?0.05*d:fastEnd*d);
+    label('BRIM',920,700,64,C.key,t,0.5*d);
+    bigCount('FULL',`${Math.round(lvl*100)}%`,140,1060,t,0.05*d,C.cool)});
+},
+night(t,d){
+  const u=t/d, mins=lerp(0,460,ease(u)), finish=prog(u,0.78,0.97), ours=lerp(80,100,ease(finish)), strain=ease(prog(u,0.08,0.9));
+  frame(t,[{t:0,x:540,y:880,z:1.08},{t:0.5*d,x:540,y:890,z:1.0},{t:d,x:560,y:900,z:1.06}],()=>{
+    nightstand(1190);
+    // the phone that sits at 100% all night, with its strain piling up
+    phone(290,950,320,480,100,t,{col:C.bad,bolt:false,sub:'STRAIN',subCol:C.bad});
+    x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(290,950,40,290,950,320);g.addColorStop(0,`rgba(255,70,80,${0.3*strain})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-40,620,660,660);x.restore();
+    heatWaves(290,720,240,t,strain*0.8);
+    vbar(510,760,380,strain,C.bad,44);
+    // ours: waits at 80, finishes just before morning
+    phone(790,950,320,480,ours,t,{mark80:true,col:ours<99?C.key:C.good,sub:ours<99?'WAITING':'READY',subCol:ours<99?C.cool:C.good});
+    if(ours<81)pulseRing(790,950-0.16*480,70,t,C.cool);
+    if(finish>0.9)rings(790,950,170,prog(u,0.9,1),C.good,3);
+  },()=>{bigCount('',clockLabel(mins),540,500,t,0,C.ink);
+    glow('#d8e4ff',40,()=>{x.fillStyle='#e8eeff';x.beginPath();x.arc(150,470,42,0,TAU);x.fill()});x.fillStyle='#1c1a3a';x.beginPath();x.arc(170,456,38,0,TAU);x.fill();
+    label('SITS AT 100',290,680,64,C.bad,t,-1);
+    label('WAITS AT 80',790,680,64,C.cool,t,-1)},'#1c1a3a');
+},
+payoff(t,d){
+  const pct=lerp(96,100,ease(prog(t,0.05*d,0.45*d))), sh=out(prog(t,0.4*d,0.7*d)), cross=out(prog(t,0.15*d,0.3*d)), fadeNF=1-prog(t,0.42*d,0.52*d);
+  frame(t,[{t:0,x:540,y:820,z:1.45},{t:0.5*d,x:540,y:860,z:1.12},{t:d,x:540,y:880,z:0.98}],()=>{
+    cable(540,1310,480,1700,t,0.15);
+    if(sh>0)shield(540,900,2.4,sh,C.key2);
+    const p=phone(540,880,520,860,pct,t,{col:pct>=100?C.good:C.key,sub:pct>=100?'BATTERY PROTECTED':'CHARGING...',subCol:pct>=100?C.good:C.cool});
+    if(pct>=100)rings(540,880-0.16*860,140,prog(t,0.45*d,0.95*d),C.key2,3);
+  },()=>{if(fadeNF>0){x.save();x.globalAlpha=fadeNF;label('FAILING?',540,470,92,C.dim,t,0.02*d);
+      if(cross>0){x.strokeStyle=C.bad;x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(380,470);x.lineTo(380+320*cross,470);x.stroke()}x.restore()}
+    label('PROTECTING',540,470,100,C.key2,t,0.52*d)},'#141e40');
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+</script></body></html>

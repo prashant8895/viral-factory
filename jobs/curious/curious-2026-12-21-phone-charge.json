@@ -1,0 +1,200 @@
+{
+ "id": "curious-2026-12-21-phone-charge",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-21",
+ "slot": "23:30",
+ "bucket": "how it works",
+ "hook_style": "impossible-claim",
+ "picture_style": "motion-graphics",
+ "seed": 12212,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "SLOW ON *PURPOSE*",
+ "keywords": [
+  "why does my phone charge slower after 80",
+  "phone charging slow after 80 percent",
+  "optimized battery charging"
+ ],
+ "sources": [
+  "https://www.apple.com/batteries/why-lithium-ion/",
+  "https://support.apple.com/108055",
+  "https://batteryuniversity.com/article/bu-409-charging-lithium-ion",
+  "https://www.slashgear.com/2125532/why-battery-charge-slower-last-20-percent",
+  "https://support.google.com/pixelphone/answer/6090612"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Your phone crawls from eighty to a hundred percent. On *purpose*.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "loop",
+   "delivery": "warm",
+   "narration": "Charging has two gears. First, your charger *floods* the battery, fast.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "flood"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot flood)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "GEAR *ONE*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "That gets you to about eighty. But as it fills, its *voltage* climbs.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "voltage"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot voltage)",
+   "motion": "push",
+   "sfx": "bubble",
+   "headline": "STEP 1/3: *FILL*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "serious",
+   "narration": "Near full, it hits a *safe limit*. Push past that, and the battery heats up and wears.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "limit"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot limit)",
+   "motion": "push",
+   "sfx": "thump",
+   "headline": "THE *LIMIT*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "curious",
+   "narration": "But here's the catch. The last twenty percent can't be *rushed*.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "risky"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot risky)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE LAST *20%*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "So the charger holds the voltage steady, and the current *trickles* in.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "trickle"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot trickle)",
+   "motion": "push",
+   "sfx": "chime",
+   "headline": "STEP 2/3: *TRICKLE*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Like filling a glass. Fast at first, then *slow* at the brim.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "glass"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot glass)",
+   "motion": "push",
+   "sfx": "bubble",
+   "headline": "LIKE A *GLASS*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "Some phones even wait at eighty overnight. Sitting full for hours *strains* a battery.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "night"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot night)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "STEP 3/3: *WAIT*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So that crawl isn't your charger failing. It's your phone *protecting* its battery.",
+   "anim": "anims/phone-charge-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/phone-charge-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Good to know, right? Hit like, send it to the friend who won't leave home below a hundred, and subscribe for a new *why* every day.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "How your lighter sparks with no battery"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "chime",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why does my phone charge slower after 80? #shorts",
+  "description": "Phones charge in two stages. First the charger pushes in as much current as it safely can, which gets you to about 80% fast. As the battery fills, its voltage climbs; near full it reaches a safe limit, and pushing harder there heats the battery and wears it out. So the charger switches: it holds the voltage steady and lets the current trickle in, like slowing down as you fill a glass to the brim. Many phones also hold at 80% overnight and finish just before you usually unplug, because sitting at 100% for hours strains the battery.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: How your lighter sparks with no battery\n\nSources: Apple, Apple Support, Battery University, SlashGear, Google Pixel Help\nAnimation made in code\n#shorts #battery #howitworks",
+  "tags": [
+   "why does my phone charge slower after 80",
+   "phone charging slow after 80 percent",
+   "optimized battery charging",
+   "adaptive charging",
+   "battery health",
+   "lithium ion charging",
+   "phone tips",
+   "how it works",
+   "did you know",
+   "everyday science",
+   "engineering"
+  ]
+ },
+ "instagram": {
+  "caption": "Why does my phone charge slower after 80%? It crawls to 100% on purpose 🔋\nPhone charging slow after 80 percent is on purpose: near full, the battery's voltage hits a safe limit, so the charger holds it steady and lets the current trickle in. Optimized battery charging even waits at 80% overnight to save the battery.\nSend this to the friend who won't leave home below 100%. Like and follow for a new \"why\" every day.\n\nSources: Apple, Battery University, SlashGear, Google Pixel Help\nAnimation made in code\n#ohthatswhy #battery #phonetips #howitworks #everydayscience\n\nNext video: How your lighter sparks with no battery"
+ },
+ "facebook": {
+  "description": "Why does my phone charge slower after 80%? Phones charge in two stages. First the charger pushes in as much current as it safely can, which gets you to about 80% fast. As the battery fills, its voltage climbs; near full it reaches a safe limit, and pushing harder there heats the battery and wears it out. So the charger switches: it holds the voltage steady and lets the current trickle in, like slowing down as you fill a glass to the brim. Many phones also hold at 80% overnight and finish just before you usually unplug, because sitting at 100% for hours strains the battery. Send this to the friend who won't leave home below 100%. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: How your lighter sparks with no battery"
+ },
+ "next": {
+  "topic": "how a click lighter or stove lighter sparks with no battery (spring-loaded hammer strikes a piezoelectric crystal, a few thousand volts jump the gap as a spark)",
+  "title": "How your lighter sparks with no battery",
+  "pitch": "curious-2026-12-21#1"
+ }
+}

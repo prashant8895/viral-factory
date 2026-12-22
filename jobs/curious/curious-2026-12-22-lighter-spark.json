@@ -1,0 +1,200 @@
+{
+ "id": "curious-2026-12-22-lighter-spark",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-22",
+ "slot": "23:30",
+ "bucket": "how it works",
+ "hook_style": "dare",
+ "picture_style": "motion-graphics",
+ "seed": 12222,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "NO *BATTERY*?",
+ "keywords": [
+  "how does a lighter spark",
+  "piezo lighter how it works",
+  "how does a gas lighter work without battery"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Piezo_ignition",
+  "https://home.howstuffworks.com/question383.htm",
+  "https://en.wikipedia.org/wiki/Gas_lighter",
+  "https://www.engineering.com/why-barbecue-lighters-dont-work/",
+  "https://patents.google.com/patent/US3576383A"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Bet you can't say how your lighter sparks with *no* battery.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "loop",
+   "delivery": "warm",
+   "narration": "Press the button, and you're not closing a circuit. You're loading a *spring*.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "press"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot press)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "STEP 1: *SPRING*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Push far enough, and the spring lets go. It fires a tiny *hammer*.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "release"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot release)",
+   "motion": "push",
+   "sfx": "boing",
+   "headline": "STEP 2: *HAMMER*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "The hammer smacks a small ceramic *crystal*. And this crystal is special.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "crystal"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot crystal)",
+   "motion": "push",
+   "sfx": "pop",
+   "headline": "STEP 3: *CRYSTAL*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "serious",
+   "narration": "But here's the twist. Squeeze this crystal, and it makes *electricity*.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "squeeze"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot squeeze)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *TWIST*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Squashed, its atoms shift. One face goes plus, the other goes minus. That's *thousands* of volts.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "charges"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot charges)",
+   "motion": "push",
+   "sfx": "shimmer",
+   "headline": "STEP 4: *VOLTS*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "Wires carry that to two metal tips, with a *tiny* gap between them.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "wires"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot wires)",
+   "motion": "push",
+   "sfx": "tick",
+   "headline": "STEP 5: *THE GAP*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "The voltage jumps the gap as a *spark*. Like the zap off a doorknob, aimed at gas.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "spark"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot spark)",
+   "motion": "push",
+   "sfx": "zap",
+   "headline": "*ZAP*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So there's no battery at all. Your thumb's push becomes the *spark*.",
+   "anim": "anims/lighter-spark-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lighter-spark-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "If that clicked, leave a like, share it with your friend on barbecue duty, and subscribe for tomorrow's *why*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your toaster lever won't stay down"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "ding",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "How does a lighter spark with no battery? #shorts",
+  "description": "A click lighter has no battery. Pressing the button loads a spring; at a set point the spring lets go and fires a tiny hammer into a small ceramic crystal (usually lead zirconate titanate, PZT). This crystal is piezoelectric: squeeze it suddenly and its atoms shift, so one face turns positive and the other negative, which is thousands of volts. Wires carry that to two metal tips with a tiny gap; the voltage jumps the gap as a spark, like the zap off a doorknob, and lights the gas.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your toaster lever won't stay down\n\nSources: Wikipedia (Piezo ignition, Gas lighter), HowStuffWorks, Engineering.com, US patent 3576383\nAnimation made in code\n#shorts #lighter #howitworks",
+  "tags": [
+   "how does a lighter spark",
+   "piezo lighter how it works",
+   "how does a gas lighter work without battery",
+   "piezoelectric",
+   "piezo igniter",
+   "gas stove lighter",
+   "bbq lighter",
+   "how it works",
+   "did you know",
+   "everyday science",
+   "engineering"
+  ]
+ },
+ "instagram": {
+  "caption": "How does a lighter spark with no battery? Your thumb does all the work ⚡\nPiezo lighter, how it works: the button loads a spring that fires a tiny hammer into a ceramic crystal, and squeezing that crystal makes thousands of volts. That's how a gas lighter works without a battery: the voltage jumps a tiny gap as a spark.\nSend this to your friend on barbecue duty. Like and follow for a new \"why\" every day.\n\nSources: Wikipedia, HowStuffWorks, Engineering.com\nAnimation made in code\n#ohthatswhy #lighter #piezoelectric #howitworks #everydayscience\n\nNext video: Why your toaster lever won't stay down"
+ },
+ "facebook": {
+  "description": "How does a lighter spark with no battery? A click lighter has no battery. Pressing the button loads a spring; at a set point the spring lets go and fires a tiny hammer into a small ceramic crystal (usually lead zirconate titanate, PZT). This crystal is piezoelectric: squeeze it suddenly and its atoms shift, so one face turns positive and the other negative, which is thousands of volts. Wires carry that to two metal tips with a tiny gap; the voltage jumps the gap as a spark, like the zap off a doorknob, and lights the gas. Send this to your friend on barbecue duty. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your toaster lever won't stay down"
+ },
+ "next": {
+  "topic": "why a pop-up toaster lever won't stay down when it's unplugged (pushing the lever powers a small electromagnet that holds the carriage; a timer cuts the power, the magnet lets go and a spring pops the toast up)",
+  "title": "Why your toaster lever won't stay down",
+  "pitch": "curious-2026-12-22#1"
+ }
+}

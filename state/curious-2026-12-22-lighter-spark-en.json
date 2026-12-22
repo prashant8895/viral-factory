@@ -1,0 +1,22 @@
+{
+  "id": "curious-2026-12-22-lighter-spark-en",
+  "channel": "curious-en",
+  "date": "2026-12-22",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "NO *BATTERY*?",
+  "hook_style": "dare",
+  "release": "job-curious-2026-12-22-lighter-spark-en",
+  "duration": 45.8,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "motion-graphics",
+  "voice": "clone"
+}

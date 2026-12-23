@@ -1,0 +1,201 @@
+{
+ "id": "curious-2026-12-23-toaster-lever",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-23",
+ "slot": "23:30",
+ "bucket": "how it works",
+ "hook_style": "contradiction",
+ "picture_style": "motion-graphics",
+ "seed": 12232,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "LEVER *WON'T* STAY?",
+ "keywords": [
+  "why toaster lever won't stay down",
+  "how does a toaster work",
+  "toaster electromagnet"
+ ],
+ "sources": [
+  "https://electronics.howstuffworks.com/toaster4.htm",
+  "https://home.howstuffworks.com/toaster3.htm",
+  "https://www.explainthatstuff.com/electrictoasters.html",
+  "https://www.ifixit.com/Wiki/Toaster_Will_Not_Stay_Down",
+  "https://delonghi.com/en-us/faqs/Why-does-the-lever-not-lock-down-into-position-on-my-toaster/a/17273",
+  "https://producthelp.kitchenaid.com/Countertop_Appliances/Other_Countertop_Appliances/Toasters/2_and_4_Slice_Toaster/Operation/Lift_Lever_Will_not_Stay_Down_-_Toaster"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Unplug your toaster, and the lever just *won't* stay down. Why?",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "loop",
+   "delivery": "warm",
+   "narration": "Because in many toasters, no latch holds it. A hidden *magnet* does.",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "magnet"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot magnet)",
+   "motion": "push",
+   "sfx": "shimmer",
+   "headline": "NOT A *LATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Push the lever down, and it presses a pair of metal *contacts*.",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "contacts"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot contacts)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "STEP 1: *CONTACTS*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "That sends power to the heating wires, and to the *magnet*. Now it grabs the lever.",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "power"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot power)",
+   "motion": "push",
+   "sfx": "bubble",
+   "headline": "STEP 2: *GRAB*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "serious",
+   "narration": "But here's the catch. This magnet only works while current *flows*. No plug, no grip.",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "catch"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot catch)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Meanwhile, a little timer circuit is *counting*, like sand running through an hourglass.",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "timer"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot timer)",
+   "motion": "push",
+   "sfx": "tick",
+   "headline": "STEP 3: *TIMER*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Time's up? The timer cuts the magnet's power. And the magnet simply *lets go*.",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "letgo"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot letgo)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "STEP 4: *LET GO*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "A spring was pulling the whole time. *Pop*. Up comes your toast.",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "pop"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot pop)",
+   "motion": "push",
+   "sfx": "boing",
+   "headline": "*POP*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So the lever isn't stuck down. It's held by electricity. Unplugged, there's *nothing* to hold it.",
+   "anim": "anims/toaster-lever-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/toaster-lever-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Toast makes sense now? Tap like, send this to whoever makes breakfast in your house, and subscribe for more *whys*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your fuse box switch flips off"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "ding",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why toaster lever won't stay down unplugged #shorts",
+  "description": "In many pop-up toasters there's no mechanical latch holding the lever down. Pushing the lever presses a pair of metal contacts, which sends power to the nichrome heating wires and to a small electromagnet. The electromagnet holds a metal plate on the carriage, so the lever stays down. An electromagnet only works while current flows, so with the toaster unplugged there's nothing to hold it, and the lever pops straight back up. While the bread toasts, a timer circuit counts; when time's up it cuts the magnet's power, the magnet lets go, and a spring pops the toast up. (Some toasters use a spring latch instead.)\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your fuse box switch flips off\n\nSources: HowStuffWorks (How Toasters Work), Explain that Stuff, iFixit, De'Longhi FAQ, KitchenAid product help\nAnimation made in code\n#shorts #toaster #howitworks",
+  "tags": [
+   "why toaster lever won't stay down",
+   "how does a toaster work",
+   "toaster electromagnet",
+   "toaster lever",
+   "pop up toaster",
+   "toaster unplugged",
+   "electromagnet",
+   "how it works",
+   "did you know",
+   "everyday science",
+   "engineering"
+  ]
+ },
+ "instagram": {
+  "caption": "Unplug your toaster and the lever won't stay down. Why? 🍞\nWhy the toaster lever won't stay down: in many toasters a small electromagnet holds it: no current, no grip. So how does a toaster work? When the timer's done, the toaster electromagnet lets go and a spring pops your toast up.\nSend this to whoever makes breakfast in your house. Like and follow for a new \"why\" every day.\n\nSources: HowStuffWorks, Explain that Stuff, iFixit, De'Longhi, KitchenAid\nAnimation made in code\n#ohthatswhy #toaster #kitchenscience #howitworks #everydayscience\n\nNext video: Why your fuse box switch flips off"
+ },
+ "facebook": {
+  "description": "Why won't your toaster lever stay down when it's unplugged? In many pop-up toasters there's no mechanical latch holding the lever down. Pushing the lever presses a pair of metal contacts, which sends power to the nichrome heating wires and to a small electromagnet. The electromagnet holds a metal plate on the carriage, so the lever stays down. An electromagnet only works while current flows, so with the toaster unplugged there's nothing to hold it, and the lever pops straight back up. While the bread toasts, a timer circuit counts; when time's up it cuts the magnet's power, the magnet lets go, and a spring pops the toast up. (Some toasters use a spring latch instead.) Send this to whoever makes breakfast in your house. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your fuse box switch flips off"
+ },
+ "next": {
+  "topic": "why a switch in your fuse box (circuit breaker / MCB) flips off by itself: a bimetal strip bends on a slow overload, a coil electromagnet yanks the latch on a short circuit, a spring snaps the switch off",
+  "title": "Why your fuse box switch flips off",
+  "pitch": "curious-2026-12-23#1"
+ }
+}

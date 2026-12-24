@@ -1,0 +1,200 @@
+{
+ "id": "curious-2026-12-24-fuse-box",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-24",
+ "slot": "23:30",
+ "bucket": "how it works",
+ "hook_style": "hidden-detail",
+ "picture_style": "motion-graphics",
+ "seed": 12242,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "YOUR FUSE BOX IS A *TRAP*",
+ "keywords": [
+  "why does my breaker trip",
+  "how does a circuit breaker work",
+  "mcb tripping"
+ ],
+ "sources": [
+  "https://forum.digikey.com/t/what-s-inside-a-circuit-breaker-an-introduction-to-the-thermal-and-magnetic-trip/52200",
+  "https://www.electronicsforu.com/resources/learn-electronics/miniature-circuit-board-mcb",
+  "https://www.voltimum.co.uk/articles/diving-deep-mcbs",
+  "https://library.e.abb.com/public/b5acf03b2a1f42e3b08ed2fc27672c30/What%20you%20need%20to%20know%20about%20MCB%20trip%20curves.pdf",
+  "https://viox.com/how-does-an-mcb-work/"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Your fuse box switch is a loaded trap with two *hidden* triggers.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "loop",
+   "delivery": "warm",
+   "narration": "Inside, a *spring* pulls the contacts apart. A tiny latch holds them, like a set mousetrap.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "trap"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot trap)",
+   "motion": "push",
+   "sfx": "thump",
+   "headline": "A SET *TRAP*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "Trigger one is for *slow* trouble. Too much current warms a metal strip.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "slow"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot slow)",
+   "motion": "push",
+   "sfx": "shimmer",
+   "headline": "TRIGGER 1: *HEAT*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Two metals, stuck together. One grows more when hot, so it *bends* into the latch.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "bend"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot bend)",
+   "motion": "push",
+   "sfx": "pop",
+   "headline": "IT *BENDS*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "serious",
+   "narration": "But there's a catch. A short circuit is a *huge* surge, and heat's way too slow.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "catch"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot catch)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "lean-in",
+   "narration": "So trigger two is a coil. The surge makes it a *magnet*, and it yanks a pin.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "coil"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot coil)",
+   "motion": "push",
+   "sfx": "zap",
+   "headline": "TRIGGER 2: *MAGNET*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "The pin hits the latch in *milliseconds*.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "ms"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot ms)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "*FAST*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Latch gone, the spring *snaps* the contacts open, and your switch drops.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "snap"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot snap)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "*SNAP*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So nothing broke. It cut the power on *purpose*, to protect your wiring.",
+   "anim": "anims/fuse-box-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fuse-box-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Mystery solved? Like it, send it to whoever always flips it back on, and subscribe for a new *why*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your fridge magnet only sticks on one side"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "chime",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why does my breaker trip? How a breaker works #shorts",
+  "description": "A circuit breaker (MCB) in your fuse box is like a set mousetrap: a spring is always trying to pull its contacts apart, and a small latch holds them shut. It has two triggers. On a slow overload (too much current for a while), the current heats a bimetallic strip: two metals bonded together that expand by different amounts, so the strip bends and trips the latch. Heat is too slow for a short circuit, so the second trigger is a coil: the huge surge turns it into an electromagnet that yanks a plunger into the latch within milliseconds. Either way the latch lets go, the spring snaps the contacts open, an arc chute breaks up the spark, and the switch drops. It cut the power on purpose, to protect your wiring.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your fridge magnet only sticks on one side\n\nSources: DigiKey (What's inside a circuit breaker), Electronics For You (MCB), Voltimum / ABB (Diving deep: MCBs), ABB (MCB trip curves), VIOX (How does an MCB work)\nAnimation made in code\n#shorts #circuitbreaker #howitworks",
+  "tags": [
+   "why does my breaker trip",
+   "how does a circuit breaker work",
+   "mcb tripping",
+   "circuit breaker",
+   "fuse box",
+   "mcb",
+   "bimetallic strip",
+   "electromagnet",
+   "how it works",
+   "everyday science",
+   "engineering"
+  ]
+ },
+ "instagram": {
+  "caption": "Why does my breaker trip? Your fuse box switch is a loaded trap with two hidden triggers. ⚡\nHow does a circuit breaker work: a spring wants the contacts open and a latch holds them. Slow overload heats a bimetal strip that bends into the latch; a short circuit turns a coil into a magnet that yanks it in milliseconds. That's MCB tripping: on purpose, to protect your wiring.\nSend this to whoever always flips it back on. Like and follow for a new \"why\" every day.\n\nSources: DigiKey, Electronics For You, Voltimum/ABB, ABB, VIOX\nAnimation made in code\n#ohthatswhy #circuitbreaker #electricity #howitworks #everydayscience\n\nNext video: Why your fridge magnet only sticks on one side"
+ },
+ "facebook": {
+  "description": "Why does my breaker trip? A circuit breaker (MCB) in your fuse box is like a set mousetrap: a spring is always trying to pull its contacts apart, and a small latch holds them shut. It has two triggers. On a slow overload (too much current for a while), the current heats a bimetallic strip: two metals bonded together that expand by different amounts, so the strip bends and trips the latch. Heat is too slow for a short circuit, so the second trigger is a coil: the huge surge turns it into an electromagnet that yanks a plunger into the latch within milliseconds. Either way the latch lets go, the spring snaps the contacts open, an arc chute breaks up the spark, and the switch drops. It cut the power on purpose, to protect your wiring. Send this to whoever always flips it back on. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your fridge magnet only sticks on one side"
+ },
+ "next": {
+  "topic": "why a fridge magnet only sticks on one side: the sheet is printed with thin alternating north/south stripes (a Halbach-like pattern) so the pull bunches on the front and mostly cancels on the back; rub two back to back and they click",
+  "title": "Why your fridge magnet only sticks on one side",
+  "pitch": "curious-2026-12-24#1"
+ }
+}

@@ -1,0 +1,284 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Why the switch in your fuse box (a circuit breaker / MCB) flips off by itself. params.shot:
+//  "hook"    a row of four shaded breakers BIG on a panel, camera pushing in; the middle one's toggle snaps
+//            down with a flash and a spark ring, it turns see-through and two triggers glow inside: TRIGGERS 2
+//  "trap"    cutaway of one breaker: a spring (glowing orange) strains to pull the contact arm open, the latch
+//            tooth holds it; the arm quivers; SPRING PULL bar full; camera pushes from the whole breaker to the latch
+//  "slow"    current pulses flow through the breaker; CURRENT counter climbs past the rating (16 A -> 22 A), the
+//            bimetal strip warms from steel to orange; HEAT bar fills; camera pans down onto the strip
+//  "bend"    close-up of the strip: two coloured layers, the top one stretches (GROWS MORE), the strip curls and
+//            its tip pushes the latch's lower arm: the latch tilts; BEND counter
+//  "catch"   two bare wires touch: a big spark; CURRENT bar shoots off the scale (red) while the HEAT bar
+//            barely creeps (cool blue): TOO SLOW
+//  "coil"    camera on the coil: the surge runs through its windings, magnetic field rings swell, the plunger
+//            shoots out of the coil; FIELD bar
+//  "ms"      slow-motion: the plunger strikes the latch's upper arm, the latch flips, a millisecond stopwatch
+//            ticks; impact flash
+//  "snap"    the latch is gone: the spring snaps the arm open, an arc stretches between the contacts and dies in
+//            the arc plates, the toggle swings down to OFF; GAP bar opens
+//  "payoff"  pull back to the whole breaker: an orange wave runs SPRING > LATCH > HEAT / MAGNET > OFF; the house
+//            wiring beside it cools from red to calm blue: ON PURPOSE
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,drawArrow,shade,clamp,rnd}=K;
+const TAU=Math.PI*2;
+
+// ---------- helpers ----------
+function pop(str,px,py,size,col,k){ if(k<0||k>1)return;const s=back(clamp(k*3.2));
+  x.save();x.globalAlpha=1-Math.pow(k,2);x.translate(px,py);x.scale(s,s);
+  x.font=`${size}px Anton, Impact, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.lineWidth=size*0.12;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,0.6)';x.strokeText(str,0,0);
+  glow(col,24,()=>{x.fillStyle=col;x.fillText(str,0,0)});x.restore();}
+function rings(px,py,r0,k,col,n){if(k<0||k>1)return;x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<(n||3);i++){const kk=clamp(k*1.4-i*0.15);if(kk<=0)continue;x.strokeStyle=col;x.globalAlpha=(1-kk)*0.8;x.lineWidth=8;
+    x.beginPath();x.arc(px,py,r0+kk*r0*1.6,0,TAU);x.stroke()}x.restore()}
+function hbar(px,py,w,k,col,cap,t,at){x.fillStyle='rgba(7,11,22,0.78)';x.beginPath();x.roundRect(px-24,py-(cap?92:34),w+48,cap?126:68,30);x.fill();if(cap)label(cap,px+w/2,py-55,46,C.dim,t,at);
+  x.fillStyle='rgba(255,255,255,0.1)';x.beginPath();x.roundRect(px,py-22,w,44,22);x.fill();
+  glow(col,30,()=>{x.fillStyle=col;x.beginPath();x.roundRect(px,py-22,w*Math.max(0.06,clamp(k)),44,22);x.fill()})}
+function steel(y0,y1,base){const g=x.createLinearGradient(0,y0,0,y1);base=base||'#8a97ba';
+  g.addColorStop(0,shade(base,0.6));g.addColorStop(0.3,base);g.addColorStop(0.75,shade(base,-0.45));g.addColorStop(1,shade(base,-0.7));return g}
+function zap(ax,ay,bx,by,t,k,w){if(k<=0)return;const r=rnd(1+Math.floor(t*25));
+  const n=7,pts=[];for(let i=0;i<=n;i++){const u=i/n,j=(i==0||i==n)?0:(r()-0.5)*Math.hypot(bx-ax,by-ay)*0.5;
+    const nx=-(by-ay),ny=bx-ax,L=Math.hypot(nx,ny)||1;pts.push([lerp(ax,bx,u)+nx/L*j,lerp(ay,by,u)+ny/L*j])}
+  x.save();x.globalCompositeOperation='lighter';x.lineCap='round';x.lineJoin='round';
+  [[w*4,`rgba(255,155,47,${0.4*k})`,40],[w*1.6,`rgba(255,235,190,${0.95*k})`,20]].forEach(([lw,col,bl])=>{
+    x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=bl;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke()});
+  x.restore()}
+function sparks(px,py,t,k,n){if(k<=0)return;const r=rnd(5);x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<(n||18);i++){const a=r()*TAU,v=120+r()*260,life=(t*1.3+r())%1,d=v*life;
+    x.strokeStyle=`rgba(255,${180+r()*60|0},90,${k*(1-life)})`;x.lineWidth=5;x.beginPath();
+    x.moveTo(px+Math.cos(a)*d,py+Math.sin(a)*d+life*life*90);x.lineTo(px+Math.cos(a)*(d+28),py+Math.sin(a)*(d+28)+life*life*90);x.stroke()}
+  x.restore()}
+function topFade(){const g=x.createLinearGradient(0,0,0,430);g.addColorStop(0,'rgba(7,11,22,0.95)');g.addColorStop(0.75,'rgba(7,11,22,0.75)');g.addColorStop(1,'rgba(7,11,22,0)');x.fillStyle=g;x.fillRect(0,0,W,430)}
+function capFade(){const g=x.createLinearGradient(0,1300,0,1680);g.addColorStop(0,'rgba(7,11,22,0)');g.addColorStop(0.15,'rgba(7,11,22,0.82)');g.addColorStop(0.85,'rgba(7,11,22,0.82)');g.addColorStop(1,'rgba(7,11,22,0)');x.fillStyle=g;x.fillRect(0,1300,W,380)}
+function flash(k,px,py){if(k<=0)return;x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='lighter';px=px||540;py=py||880;
+  const g=x.createRadialGradient(px,py,0,px,py,620);g.addColorStop(0,`rgba(255,240,220,${0.55*k})`);g.addColorStop(0.35,`rgba(255,160,60,${0.25*k})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);x.restore()}
+function plab(str,px,py,size,col,t,at){label(str,px,py,size,col,t,at,'rgba(7,11,22,0.8)')}
+function mousetrap(px,py,s,t,k){if(k<=0)return;x.save();x.translate(px,py);x.scale(s*back(k),s*back(k));
+  x.fillStyle='rgba(7,11,22,0.8)';x.beginPath();x.roundRect(-170,-120,340,200,30);x.fill();
+  shadow(()=>{const g=x.createLinearGradient(0,10,0,60);g.addColorStop(0,'#d9a066');g.addColorStop(1,'#7a4a24');x.fillStyle=g;x.beginPath();x.roundRect(-140,10,280,46,10);x.fill()},16,8);
+  const q=Math.sin(t*30)*0.03;x.strokeStyle='#e8ecf6';x.lineWidth=8;x.lineCap='round';
+  x.save();x.translate(-10,14);x.rotate(-2.6+q);x.beginPath();x.moveTo(0,0);x.lineTo(120,0);x.lineTo(120,-70);x.lineTo(0,-70);x.stroke();x.restore();
+  glow(C.key,24,()=>{x.strokeStyle=C.key;x.lineWidth=7;x.beginPath();x.arc(-10,14,18,0,TAU);x.stroke()});
+  x.fillStyle=C.key2;x.fillRect(40,2,50,10);x.restore()}
+function hud(fn){return()=>{topFade();capFade();fn&&fn()}}
+// point along a polyline at u (0..1)
+function along(pts,u){let L=0;const seg=[];for(let i=0;i<pts.length-1;i++){const l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);L+=l}
+  let d=u*L;for(let i=0;i<seg.length;i++){if(d<=seg[i]){const k=d/seg[i];return[lerp(pts[i][0],pts[i+1][0],k),lerp(pts[i][1],pts[i+1][1],k)]}d-=seg[i]}return pts[pts.length-1]}
+
+// ---------- the panel (front view): a DIN rail of breakers ----------
+// one breaker module front, centred at (px,py), s scale; off 0..1 toggles down; hot = orange glow
+function moduleFront(px,py,s,off,hot,lbl){x.save();x.translate(px,py);x.scale(s,s);
+  shadow(()=>{const g=x.createLinearGradient(-90,0,90,0);g.addColorStop(0,'#9aa3b8');g.addColorStop(0.25,'#f1f3f8');g.addColorStop(0.7,'#d5dae6');g.addColorStop(1,'#7d869c');
+    x.fillStyle=g;x.beginPath();x.roundRect(-90,-260,180,520,18);x.fill()},40,22);
+  x.fillStyle='rgba(0,0,0,0.18)';x.fillRect(-90,-110,180,6);x.fillRect(-90,104,180,6);
+  // toggle window
+  x.fillStyle='#1a1e2e';x.beginPath();x.roundRect(-46,-90,92,180,14);x.fill();
+  const ty=lerp(-38,38,ease(off));
+  const tog=()=>{const g=x.createLinearGradient(-40,0,40,0);const b=hot?C.key:'#3d4560';g.addColorStop(0,shade(b,-0.4));g.addColorStop(0.5,shade(b,0.25));g.addColorStop(1,shade(b,-0.5));
+    x.fillStyle=g;x.beginPath();x.roundRect(-38,ty-44,76,88,12);x.fill();x.fillStyle='rgba(255,255,255,0.25)';x.fillRect(-30,ty-38,60,8)};
+  hot?glow(C.key,50,tog):tog();
+  // ON/OFF indicator strip
+  x.fillStyle=off>0.5?'#2fbf71':'#e0414f';x.beginPath();x.roundRect(-34,-200,68,30,6);x.fill();
+  x.font='38px Anton, Impact, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#4a5168';x.fillText(lbl||'B16',0,170);
+  x.fillStyle='#9aa3b8';x.beginPath();x.arc(0,225,14,0,TAU);x.fill();x.restore()}
+function panelBack(y0,y1){shadow(()=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#3a4566');g.addColorStop(1,'#151b30');
+  x.fillStyle=g;x.beginPath();x.roundRect(-200,y0,1480,y1-y0,40);x.fill()},60,30);
+  x.fillStyle=steel(-14,14,'#8a97ba');x.save();x.translate(0,(y0+y1)/2);x.fillStyle=steel(-20,20,'#8a97ba');x.fillRect(-200,-20,1480,40);x.restore()}
+
+// ---------- the breaker cutaway (local coords: body -300..300 x -380..390) ----------
+// o: open 0..1 (contact arm), handle 0..1 (0 = ON up, 1 = OFF down), trip 0..1 (latch rotation), bend 0..1,
+//    heat 0..1, coil 0..1 (glow), plunger 0..1 (travel), flow 0..1 (current pulses), fast (pulse speed),
+//    arc 0..1, sGlow (spring glow), quiver, t
+const ARMP=[60,120];               // contact arm pivot
+const LATCH=[232,-60];              // latch pivot: a leg to the left (the plunger hits it), a leg hanging down with the tooth
+const PATH=[[-330,350],[-150,330],[-150,262],[60,120],[60,-120],[85,-215],[195,-215],[255,-215],[255,130],[176,165],[176,330],[330,355]];
+function breaker(o){const t=o.t||0,open=o.open||0,trip=o.trip||0,bend=o.bend||0,heat=o.heat||0,coil=o.coil||0,pl=o.plunger||0;
+  x.save();x.fillStyle='rgba(0,0,0,0.5)';x.filter='blur(20px)';x.beginPath();x.ellipse(0,410,340,30,0,0,TAU);x.fill();x.restore();
+  shadow(()=>{const g=x.createLinearGradient(-300,0,300,0);g.addColorStop(0,'#8e97ad');g.addColorStop(0.2,'#e8ebf2');g.addColorStop(0.75,'#c3c9d6');g.addColorStop(1,'#6d768c');
+    x.fillStyle=g;x.beginPath();x.roundRect(-300,-380,600,770,40);x.fill()},60,30);
+  x.fillStyle='#0b0f1d';x.beginPath();x.roundRect(-270,-345,540,705,28);x.fill();
+  const ig=x.createRadialGradient(0,0,40,0,0,520);ig.addColorStop(0,'rgba(60,80,140,0.35)');ig.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=ig;x.fillRect(-270,-345,540,705);
+  x.save();x.beginPath();x.roundRect(-270,-345,540,705,28);x.clip();
+  // copper wiring
+  const wire=(pts,dash)=>{x.strokeStyle=dash?'#a0703a':'#7a4a24';x.lineWidth=dash?10:14;x.lineJoin='round';x.lineCap='round';if(dash)x.setLineDash([12,9]);
+    x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();x.setLineDash([])};
+  wire([[-330,350],[-150,330],[-150,290]]);wire([[60,120],[60,-120],[85,-215]],1);wire([[195,-215],[255,-215],[255,130],[176,165]],1);wire([[176,330],[330,355]]);
+  // arc plates
+  for(let i=0;i<6;i++){x.fillStyle=steel(-5,5,'#6d7aa0');x.save();x.translate(-228,140+i*26);x.rotate(-0.25);x.fillRect(-32,-5,70,10);x.restore()}
+  // fixed contact
+  x.fillStyle=steel(262,302,'#c48a4a');x.beginPath();x.roundRect(-185,262,70,40,8);x.fill();
+  x.fillStyle='#e8e0d0';x.beginPath();x.arc(-150,260,13,0,TAU);x.fill();
+  // contact arm: closed angle points left-down to the fixed contact; open swings the tip up
+  const ang=2.605+open*0.62+(o.quiver?Math.sin(t*40)*0.01*o.quiver:0);
+  const tip=[ARMP[0]+Math.cos(ang)*240,ARMP[1]+Math.sin(ang)*240], tail=[ARMP[0]-Math.cos(ang)*110,ARMP[1]-Math.sin(ang)*110];
+  // spring: anchor top-left, hooked onto the arm, pulls it open
+  const sa=[-205,-60], sp=[lerp(ARMP[0],tip[0],0.45),lerp(ARMP[1],tip[1],0.45)];
+  const sg=o.sGlow||0;x.save();x.lineWidth=8;x.lineCap='round';x.lineJoin='round';if(sg>0){x.shadowColor=C.key;x.shadowBlur=36*sg}
+  x.strokeStyle=sg>0?`rgb(255,${lerp(215,155,sg)|0},${lerp(234,60,sg)|0})`:'#c4d0ea';x.beginPath();x.moveTo(...sa);
+  const sn=14,dx=sp[0]-sa[0],dy=sp[1]-sa[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+  for(let i=1;i<sn;i++){const u=i/sn,w=(i%2?1:-1)*24;x.lineTo(sa[0]+dx*u+nx*w,sa[1]+dy*u+ny*w)}x.lineTo(...sp);x.stroke();x.restore();
+  x.fillStyle=steel(sa[1]-24,sa[1]+24,'#8a97ba');x.beginPath();x.roundRect(sa[0]-24,sa[1]-24,48,48,8);x.fill();
+  x.save();x.lineCap='round';x.strokeStyle=steel(60,180,'#c4d0ea');x.lineWidth=26;x.beginPath();x.moveTo(...tail);x.lineTo(...tip);x.stroke();x.restore();
+  x.fillStyle='#e8e0d0';x.beginPath();x.arc(tip[0],tip[1],14,0,TAU);x.fill();
+  x.fillStyle=steel(100,140,'#5a6c96');x.beginPath();x.arc(...ARMP,20,0,TAU);x.fill();
+  if(o.arc>0){zap(tip[0],tip[1],-150,256,t,o.arc,6);zap(-150,256,-225,190,t,o.arc*0.7,4)}
+  // latch: rotates the other way on a trip, its hanging foot swings right and the tooth slides out from under the arm's tail
+  const la=-trip*0.35;x.save();x.translate(...LATCH);x.rotate(la);
+  const lc=o.latchHot?C.key:'#9aa6c6';const lat=()=>{x.fillStyle=steel(-20,230,lc);
+    x.beginPath();x.roundRect(-128,-13,140,26,10);x.fill();            // leg to the left
+    x.beginPath();x.roundRect(-13,-10,26,236,10);x.fill();             // hanging leg
+    x.beginPath();x.roundRect(-96,138,96,24,6);x.fill()};               // tooth under the arm's tail
+  o.latchHot?glow(C.key,40,lat):lat();x.fillStyle='#2a3555';x.beginPath();x.arc(0,0,11,0,TAU);x.fill();x.restore();
+  const rot=(px,py)=>[LATCH[0]+px*Math.cos(la)-py*Math.sin(la),LATCH[1]+px*Math.sin(la)+py*Math.cos(la)];
+  // bimetal strip: fixed at the bottom, its tip bends right into the latch's hanging foot
+  const bpts=[];for(let i=0;i<=20;i++){const u=i/20;bpts.push([176+bend*58*u*u,330-u*170])}
+  const hc=heat>0?`rgb(${lerp(150,255,heat)|0},${lerp(160,120,heat)|0},${lerp(190,40,heat)|0})`:'#96a0be';
+  const bdraw=(off,col)=>{x.strokeStyle=col;x.lineWidth=12;x.lineCap='round';x.beginPath();bpts.forEach((p,i)=>i?x.lineTo(p[0]+off,p[1]):x.moveTo(p[0]+off,p[1]));x.stroke()};
+  const bm=()=>{bdraw(-7,o.layers?C.key:hc);bdraw(7,o.layers?C.cool:shade(heat>0?hc:'#96a0be',-0.3))};
+  heat>0.3?glow('#ff6a20',40*heat,bm):bm();
+  x.fillStyle=steel(320,350,'#5a6c96');x.fillRect(150,325,60,24);
+  // solenoid coil (vertical, top), its plunger drives DOWN onto the latch's left leg
+  const ccx=140,cy0=-300,cy1=-130,pY=lerp(-150,-95,pl);
+  x.fillStyle=steel(0,1,'#c4d0ea');const pg=x.createLinearGradient(ccx-16,0,ccx+16,0);pg.addColorStop(0,'#5a6c96');pg.addColorStop(0.5,'#e8ecf6');pg.addColorStop(1,'#3a4566');
+  x.fillStyle=pg;x.beginPath();x.roundRect(ccx-16,pY-150,32,150,8);x.fill();
+  if(o.plHot)glow(C.key,40,()=>{x.fillStyle=C.key;x.beginPath();x.roundRect(ccx-16,pY-26,32,26,8);x.fill()});
+  const cc=coil>0?C.key:'#b06a3a';const cdraw=()=>{const g=x.createLinearGradient(ccx-55,0,ccx+55,0);g.addColorStop(0,shade(cc,-0.55));g.addColorStop(0.35,shade(cc,0.45));g.addColorStop(0.6,cc);g.addColorStop(1,shade(cc,-0.6));
+    x.fillStyle=g;x.beginPath();x.roundRect(ccx-55,cy0,110,cy1-cy0-20,14);x.fill();x.strokeStyle='rgba(0,0,0,0.35)';x.lineWidth=3;
+    for(let i=0;i<13;i++){x.beginPath();x.moveTo(ccx-53,cy0+6+i*11);x.lineTo(ccx+53,cy0+12+i*11);x.stroke()}};
+  coil>0?glow(C.key,70*coil,cdraw):cdraw();
+  if(o.flow>0){const n=o.fast?16:9;for(let i=0;i<n;i++){const u=((t*(o.fast?0.9:0.3))+i/n)%1;const p=along(PATH,u);
+    glow(o.fast?C.bad:C.key,26,()=>{x.fillStyle=o.fast?`rgba(255,130,130,${o.flow})`:`rgba(255,207,90,${o.flow})`;x.beginPath();x.arc(p[0],p[1],o.fast?15:12,0,TAU);x.fill()})}}
+  x.restore();
+  // toggle handle on top
+  const ha=lerp(-0.45,0.45,ease(o.handle||0));x.save();x.translate(0,-372);x.rotate(ha);
+  const hd=()=>{const g=x.createLinearGradient(-30,0,30,0);g.addColorStop(0,'#2a3555');g.addColorStop(0.5,o.hHot?C.key:'#5a6c96');g.addColorStop(1,'#141a30');x.fillStyle=g;x.beginPath();x.roundRect(-30,-90,60,100,16);x.fill()};
+  o.hHot?glow(C.key,40,hd):hd();x.restore();
+  x.fillStyle=steel(-392,-360,'#8a97ba');x.beginPath();x.roundRect(-60,-392,120,30,10);x.fill();
+  return {tip,tail,latchTop:rot(-100,0),latchLow:rot(0,215),bimetalTip:bpts[20],coil:[ccx,(cy0+cy1)/2],plunger:[ccx,pY],spring:sp,contact:[-150,258]};
+}
+const TX=540,TY=885,BS=1.1;
+const SHOTS={
+hook(t,d){
+  const sn=ease(prog(t,0,0.1*d)), see=ease(prog(t,0.36*d,0.58*d)), trg=prog(t,0.58*d,0.98*d), jig=t<0.25*d?Math.sin(t*55)*7*(1-t/(0.25*d)):0;
+  frame(t,[{t:0,x:540,y:885,z:1.3},{t:0.3*d,x:540,y:885,z:1.18},{t:0.6*d,x:540,y:885,z:1.0},{t:d,x:550,y:885,z:1.06}],()=>{
+    panelBack(420,1340);
+    x.save();x.globalAlpha=1-0.75*see;[-40,240,840,1120].forEach((mx,i)=>moduleFront(mx,885,1.7,0,false,['B10','B20','B16','B32'][i]));x.restore();
+    if(see<1){x.save();x.globalAlpha=1-see;moduleFront(540+jig,885,1.7,0.35+0.65*sn,true,'B16');x.restore();
+      if(t<0.3*d){sparks(540,820,t,1-prog(t,0,0.3*d),26);rings(540,885,150,prog(t,0,0.3*d),C.key,3)}}
+    if(see>0){x.save();x.globalAlpha=see;x.translate(540,885);const sc=lerp(0.6,1.05,see);x.scale(sc,sc);
+      const r=breaker({t,open:1,handle:1,heat:trg>0.05?0.9:0,coil:trg>0.4?1:0,sGlow:0.4,latchHot:trg>0.05});
+      if(trg>0.05)rings(r.bimetalTip[0],r.bimetalTip[1]+60,50,(trg*2)%1,C.key2,2);
+      if(trg>0.4)rings(r.coil[0],r.coil[1],80,((trg-0.4)*2)%1,C.key2,2);
+      x.restore()}
+  },hud(()=>{flash(t<0.05*d?0:1-prog(t,0.05*d,0.25*d),540,820);
+    if(trg>0.05){plab('TRIGGER 1: HEAT',300,1290,56,C.key2,t,0.6*d);if(trg>0.4)plab('TRIGGER 2',800,1290,56,C.key2,t,0.78*d)}
+    else plab('TRIPPED!',540,1290,100,C.key,t,0.02*d)}),'#22283e');
+},
+trap(t,d){
+  const q=0.6+0.4*Math.sin(t*3);
+  frame(t,[{t:0,x:540,y:885,z:0.98},{t:0.55*d,x:580,y:900,z:1.15},{t:d,x:650,y:910,z:1.35}],()=>{
+    x.save();x.translate(TX,TY);x.scale(BS,BS);const r=breaker({t,quiver:1,sGlow:q,latchHot:t>0.5*d,flow:0});
+    // spring pull arrow
+    drawArrow(r.spring[0],r.spring[1],r.spring[0]-90,r.spring[1]-150,t,0.08*d,0.35*d,C.key,10);
+    if(t>0.5*d)pulseRing(LATCH[0]-48,LATCH[1]+150,40,t,C.key);
+    x.restore();
+  },hud(()=>{hbar(120,1250,420,0.95+0.05*Math.sin(t*9),C.key,'SPRING PULL',t,0.05*d);
+    plab('LATCH HOLDS',780,1250,72,C.key,t,0.55*d);plab('PULLS OPEN',270,470,66,C.key2,t,0.2*d);mousetrap(780,560,1.45,t,prog(t,0.6*d,0.8*d))}),'#2b2236');
+},
+slow(t,d){
+  const k=ease(prog(t,0.1*d,0.85*d)),amps=Math.round(lerp(16,22,k));
+  frame(t,[{t:0,x:540,y:860,z:1.0},{t:d,x:700,y:1000,z:1.3}],()=>{
+    x.save();x.translate(TX,TY);x.scale(BS,BS);const r=breaker({t,flow:0.9,heat:k*0.85,sGlow:0.3});
+    if(k>0.6)pulseRing(r.bimetalTip[0],r.bimetalTip[1]+80,60,t,C.key);
+    x.restore();
+  },hud(()=>{plab(amps+' A',270,500,110,amps>16?C.key:C.ink,t,0);
+    plab('RATED 16 A',780,500,58,C.cool,t,0.1*d);
+    hbar(560,1250,400,k*0.85,k>0.5?C.key:C.cool,'STRIP HEAT',t,0.15*d);plab('TOO MUCH',260,1250,72,C.key,t,0.45*d)}),'#2e2322');
+},
+bend(t,d){
+  const b=ease(prog(t,0.25*d,0.8*d));
+  frame(t,[{t:0,x:720,y:1100,z:1.5},{t:0.5*d,x:720,y:1070,z:1.6},{t:d,x:700,y:1030,z:1.45}],()=>{
+    x.save();x.translate(TX,TY);x.scale(BS,BS);const r=breaker({t,heat:0.9,bend:b,layers:true,trip:b>0.75?prog(b,0.75,1)*0.5:0,latchHot:b>0.75,sGlow:0.3});
+    if(b>0.7)rings(r.latchLow[0],r.latchLow[1],34,prog(t,0.6*d,0.95*d),C.key2,2);
+    x.restore();
+  },hud(()=>{plab('GROWS MORE',270,470,62,C.key,t,0.05*d);plab('GROWS LESS',790,470,62,C.cool,t,0.15*d);
+    plab('BEND '+Math.round(b*30)+'°',420,1250,84,C.key,t,0.25*d);
+    if(b>0.75)plab('NUDGE!',840,1250,84,C.key2,t,0.7*d)}),'#2e2a22');
+},
+catch(t,d){
+  const touch=prog(t,0,0.06*d),surge=ease(prog(t,0.16*d,0.4*d)),heatK=prog(t,0.2*d,d),pull=ease(prog(t,0.35*d,0.75*d));
+  const sh=touch>=1?Math.sin(t*50)*4*(1-pull):0;
+  frame(t,[{t:0,x:760,y:900,z:1.9},{t:0.3*d,x:760+sh,y:900,z:2.0},{t:0.75*d,x:560,y:880,z:1.0},{t:d,x:540,y:870,z:0.94}],()=>{
+    // the breaker on the left, the short at the right end of its outgoing wire
+    x.save();x.translate(330,870);x.scale(0.6,0.6);breaker({t,flow:touch>=1?1:0.6,fast:touch>=1,heat:heatK*0.08,sGlow:0.3});x.restore();
+    const gx=lerp(90,0,ease(touch));
+    x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='#2a2f48';x.lineWidth=40;
+    x.beginPath();x.moveTo(330+198,870+213);x.lineTo(660,1060);x.lineTo(760-gx-60,900);x.stroke();
+    x.beginPath();x.moveTo(1300,820);x.lineTo(760+gx+60,900);x.stroke();
+    x.strokeStyle=steel(880,920,'#d38a4a');x.lineWidth=20;
+    x.beginPath();x.moveTo(760-gx-60,900);x.lineTo(760-gx,900);x.stroke();x.beginPath();x.moveTo(760+gx+60,900);x.lineTo(760+gx,900);x.stroke();
+    if(touch>0){const path=[[330+198,1083],[660,1060],[760-gx-60,900],[760,900]];for(let i=0;i<8;i++){const pp=along(path,(t*(touch>=1?1.6:0.4)+i/8)%1);
+      glow(C.bad,24,()=>{x.fillStyle='rgba(255,140,140,0.95)';x.beginPath();x.arc(pp[0],pp[1],13,0,TAU);x.fill()})}}
+    x.restore();
+    if(touch>=1){glow('#fff1c0',90,()=>{x.fillStyle='#fff6dd';x.beginPath();x.arc(760,900,34+12*Math.sin(t*30),0,TAU);x.fill()});sparks(760,900,t,1,34);
+      zap(740,900,700,780,t,0.8,5);zap(780,900,840,800,t,0.7,4)}
+    if(pull>0.3){x.save();x.globalAlpha=pull;x.translate(330,870);x.scale(0.6,0.6);rings(176+30,250,60,(t*0.8)%1,C.cool,2);x.restore()}
+  },hud(()=>{flash(touch>=1?1-prog(t,0.06*d,0.25*d):0,540,960);
+    plab('SHORT CIRCUIT',540,470,88,C.bad,t,0.18*d);
+    hbar(120,1180,840,surge,C.bad,'CURRENT',t,0.16*d);
+    plab('HEAT '+Math.round(heatK*3)+'%: TOO SLOW',540,1290,60,C.cool,t,0.45*d)}),'#331f26');
+},
+coil(t,d){
+  const f=ease(prog(t,0.15*d,0.55*d)),yank=back(prog(t,0.55*d,0.8*d));
+  frame(t,[{t:0,x:620,y:830,z:1.35},{t:0.5*d,x:680,y:770,z:1.7},{t:d,x:690,y:810,z:1.55}],()=>{
+    x.save();x.translate(TX,TY);x.scale(BS,BS);const r=breaker({t,flow:1,fast:true,coil:f,plunger:yank,plHot:yank>0.1,sGlow:0.3});
+    if(f>0){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const kk=((t*0.8+i/4)%1);x.strokeStyle=`rgba(255,180,80,${(1-kk)*0.6*f})`;x.lineWidth=5;
+      x.beginPath();x.ellipse(r.coil[0],r.coil[1],80+kk*120,120+kk*190,0,0,TAU);x.stroke()}x.restore()}
+    if(yank>0.1)drawArrow(r.plunger[0]-90,r.plunger[1]-120,r.plunger[0]-90,r.plunger[1]+10,t,0.56*d,0.7*d,C.key,9);
+    x.restore();
+  },hud(()=>{hbar(120,1250,400,f,C.key,'MAGNET',t,0.1*d);plab('SURGE',290,470,70,C.bad,t,0);
+    if(yank>0.1)plab('YANK!',800,1250,100,C.key,t,0.58*d);plab('COIL',800,470,70,C.key2,t,0.15*d)}),'#2a1f33');
+},
+ms(t,d){
+  const hit=prog(t,0.15*d,0.3*d),flip=ease(prog(t,0.28*d,0.55*d)),ms=Math.min(9,Math.floor(prog(t,0.1*d,0.6*d)*10));
+  frame(t,[{t:0,x:690,y:850,z:1.75},{t:0.35*d,x:700,y:870,z:1.9},{t:d,x:670,y:890,z:1.5}],()=>{
+    x.save();x.translate(TX,TY);x.scale(BS,BS);const r=breaker({t,coil:1,plunger:0.6+hit*0.4,plHot:true,trip:flip,latchHot:true,sGlow:0.5});
+    if(hit>=1&&flip<1){rings(r.latchTop[0],r.latchTop[1],40,prog(t,0.3*d,0.6*d),C.key2,3);sparks(r.latchTop[0],r.latchTop[1],t,1-flip,14)}
+    x.restore();
+  },hud(()=>{flash(hit>=1?1-prog(t,0.3*d,0.4*d):0);
+    plab(ms+' ms',300,500,110,C.key,t,0);
+    plab('LATCH FLIPS',760,1250,80,C.key,t,0.4*d)}),'#2c2438');
+},
+snap(t,d){
+  const o=ease(prog(t,0.12*d,0.32*d)),arc=t>0.14*d?clamp(1-prog(t,0.18*d,0.55*d)):0,h=ease(prog(t,0.35*d,0.6*d));
+  frame(t,[{t:0,x:440,y:1080,z:1.35},{t:0.35*d,x:500,y:760,z:1.2},{t:d,x:540,y:600,z:1.55}],()=>{
+    x.save();x.translate(TX,TY);x.scale(BS,BS);const r=breaker({t,open:o,trip:1,arc:arc*(o>0?1:0),handle:h,hHot:h>0.1,sGlow:1-o*0.7});
+    if(o>0&&o<1)rings(r.tip[0],r.tip[1],50,o,C.key2,3);
+    if(h>0.1&&h<1)rings(0,-420,70,h,C.key,3);
+    x.restore();
+  },hud(()=>{hbar(120,1250,380,o,C.key,'GAP',t,0.1*d);if(h>0.5)plab('OFF',800,1250,120,C.key,t,0.5*d);if(h>0.3)drawArrow(700,560,700,780,t,0.4*d,0.6*d,C.key,12);
+    if(arc>0.2)plab('ARC DIES',300,470,66,C.key2,t,0.2*d)}),'#2e2a22');
+},
+payoff(t,d){
+  const wave=prog(t,0.03*d,0.6*d),cool=ease(prog(t,0.55*d,0.85*d));
+  const steps=[['SPRING',0.0],['LATCH',0.2],['HEAT',0.4],['MAGNET',0.4],['OFF',0.7]];
+  frame(t,[{t:0,x:600,y:900,z:1.12},{t:0.6*d,x:600,y:885,z:1.0},{t:d,x:620,y:885,z:0.94}],()=>{
+    // house wiring to the right: glowing red, cooling to calm blue
+    const wc=cool<1?`rgb(${lerp(255,95,cool)|0},${lerp(84,211,cool)|0},${lerp(60,255,cool)|0})`:C.cool;
+    glow(wc,30*(1-cool)+8,()=>{x.strokeStyle=wc;x.lineWidth=14;x.lineCap='round';x.beginPath();x.moveTo(900,1270);x.lineTo(990,1270);x.lineTo(990,700);x.stroke();
+      const lk=1-cool;x.fillStyle=lk>0.05?`rgba(255,${190+40*lk|0},110,${0.25+0.75*lk})`:'#2a3040';x.beginPath();x.arc(990,660,44,0,TAU);x.fill();x.fillStyle='#2a3555';x.fillRect(970,698,40,26)});
+    x.save();x.translate(TX,TY);x.scale(BS,BS);const r=breaker({t,open:1,trip:1,handle:1,sGlow:prog(wave,0,0.2),latchHot:wave>0.2&&wave<0.6,heat:prog(wave,0.4,0.6)*(1-cool),coil:prog(wave,0.4,0.6)*(1-cool),bend:0.3,hHot:wave>0.7});
+    const pts=[r.spring,[LATCH[0]-40,LATCH[1]+150],r.bimetalTip,r.coil,[0,-430]];
+    steps.forEach(([n,a],i)=>{const k=prog(wave,a,a+0.2);if(k>0&&k<1)rings(pts[i][0],pts[i][1],34,k,C.key2,2)});
+    x.restore();
+  },hud(()=>{x.fillStyle='rgba(7,11,22,0.8)';x.beginPath();x.roundRect(40,405,1000,90,45);x.fill();
+    const pos=[[150,450],[355,450],[560,450],[770,450],[960,450]];
+    steps.forEach(([n,a],i)=>{label(n,pos[i][0],pos[i][1],i==4?70:54,wave>=a?(i==4?C.key:C.key2):C.dim,t,-1)});
+    if(cool>0.4)plab('ON PURPOSE',540,1250,110,C.key,t,0.62*d);if(cool>0.1)plab('WIRING SAFE',540,1150,52,C.cool,t,0.58*d)}),'#2a2a2e');
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+</script></body></html>

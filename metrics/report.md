@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 24 Dec 2026, 06:42 IST. English page, 45 videos, 70,172 views in total (YouTube 25,877, Instagram 21,721, Facebook 22,574). Median watch 20% (12 s on Instagram, 22 s on YouTube), median shares 0 per 1k views.
+Updated 24 Dec 2026, 12:19 IST. English page, 45 videos, 70,309 views in total (YouTube 25,984, Instagram 21,751, Facebook 22,574). Median watch 20% (12 s on Instagram, 22 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,8 +10,8 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 45 | 25,877 | 476 | 616 / 315 | 22 s | 40% |
-| Instagram | 45 | 21,721 | 168 | 1,203 / 154 | 12 s | 21% |
+| YouTube | 45 | 25,984 | 476 | 616 / 315 | 22 s | 40% |
+| Instagram | 45 | 21,751 | 168 | 1,203 / 154 | 12 s | 21% |
 | Facebook | 45 | 22,574 | 228 | 229 / 231 | 5.2 s | 9% |
 
 ### YouTube
@@ -45,7 +45,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 ### Instagram
 
 - Instagram is UP: last 5 videos median 1,203 views vs 154 for the 7 before them.
-- bucket: 'seen-but-missed' beats 'how it works' (402 vs 165 median views, 16 vs 24 videos).
+- bucket: 'seen-but-missed' beats 'how it works' (402 vs 172 median views, 16 vs 24 videos).
 - hook_style: 'question-first' beats 'curiosity' (709 vs 133 median views, 4 vs 27 videos).
 - picture_style: 'motion-graphics' beats 'illustration-bold' (1,167 vs 118 median views, 7 vs 4 videos).
 - length_band: '40-50s' beats '<40s' (602 vs 125 median views, 21 vs 3 videos).
@@ -71,8 +71,8 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - **Recommendation:** Instagram hits share this: under 50 s (73% of hits vs 27% of the rest). Do more of it on Instagram.
 
 - By length band: 40-50s 602 median views, 26% watched (21); 70s+ 144 median views, 13% watched (8); 50-70s 125 median views, 17% watched (13); <40s 125 median views, 23% watched (3)
-- By bucket: seen-but-missed 402 median views, 23% watched (16); careful health 220 median views, 18% watched (1, too few); how it works 165 median views, 23% watched (24); india everyday 145 median views, 23% watched (1, too few); myth busted 114 median views, 12% watched (1, too few); why does it happen 88 median views, 10% watched (2, too few)
-- By cut: full video 172 median views, 24% watched (36); short cut 133 median views, 20% watched (9)
+- By bucket: seen-but-missed 402 median views, 23% watched (16); careful health 220 median views, 18% watched (1, too few); how it works 172 median views, 23% watched (24); india everyday 145 median views, 23% watched (1, too few); myth busted 114 median views, 12% watched (1, too few); why does it happen 88 median views, 10% watched (2, too few)
+- By cut: full video 174 median views, 24% watched (36); short cut 133 median views, 20% watched (9)
 
 ### Facebook
 
@@ -95,10 +95,10 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 ## What to do next
 
-- bucket: 'seen-but-missed' beats 'how it works' (1,636 vs 1,272 median views, 1,950 vs 1,444 average, 16 vs 24 videos). Lean towards 'seen-but-missed'.
-- picture_style: 'motion-graphics' beats 'illustration-bold' (1,742 vs 928 median views, 1,698 vs 906 average, 7 vs 4 videos). Lean towards 'motion-graphics'.
-- voice: 'clone' leads on median views (1,386 vs 974) but not on average (1,579 vs 1,455): it lifts the weak videos, not the hits. No change yet.
-- length_band: '40-50s' beats '70s+' (1,680 vs 1,067 median views, 1,573 vs 1,161 average, 16 vs 8 videos). Lean towards '40-50s'.
+- bucket: 'seen-but-missed' beats 'how it works' (1,636 vs 1,272 median views, 1,950 vs 1,449 average, 16 vs 24 videos). Lean towards 'seen-but-missed'.
+- picture_style: 'motion-graphics' beats 'illustration-bold' (1,752 vs 928 median views, 1,718 vs 906 average, 7 vs 4 videos). Lean towards 'motion-graphics'.
+- voice: 'clone' leads on median views (1,386 vs 974) but not on average (1,582 vs 1,455): it lifts the weak videos, not the hits. No change yet.
+- length_band: '40-50s' beats '70s+' (1,680 vs 1,067 median views, 1,581 vs 1,161 average, 16 vs 8 videos). Lean towards '40-50s'.
 - People watch a median 12 s on Instagram and 22 s on YouTube whatever the video's length. The first real answer must land inside those first 12 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.
 - Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.
 - Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.
@@ -117,7 +117,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - YouTube only: length_band: '40-50s' beats '<40s' (633 vs 318 median views, 22 vs 3 videos).
 - YouTube best: HOW DO SHOP TAGS WORK? (1,312); WHY THIS MESH? (1,289); PLANE WINDOW HOLE? (1,249). Weakest: THE CAN LID GOES IN? (60); WHY ARE FOG LIGHTS SO LOW? (36); WHAT'S THIS LUMP? (21).
 - Instagram only: Instagram is UP: last 5 videos median 1,203 views vs 154 for the 7 before them.
-- Instagram only: bucket: 'seen-but-missed' beats 'how it works' (402 vs 165 median views, 16 vs 24 videos).
+- Instagram only: bucket: 'seen-but-missed' beats 'how it works' (402 vs 172 median views, 16 vs 24 videos).
 - Instagram only: hook_style: 'question-first' beats 'curiosity' (709 vs 133 median views, 4 vs 27 videos).
 - Instagram only: picture_style: 'motion-graphics' beats 'illustration-bold' (1,167 vs 118 median views, 7 vs 4 videos).
 - Instagram only: length_band: '40-50s' beats '<40s' (602 vs 125 median views, 21 vs 3 videos).
@@ -132,8 +132,8 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-23 | LEVER WON'T STAY? | how it works | contradiction | 49s | -2m | – | – | 586 | – / 24% / 6.7% | 12 s / – | 29% | 0 | 0 | 189 | 159 | 238 |
-| 2026-12-22 | NO BATTERY? | how it works | dare | 46s | -2m | 1,735 | – | 1,742 | – / 32% / 11% | 14 s / – | 35% | 0 | 0 | 310 | 1,203 | 229 |
+| 2026-12-23 | LEVER WON'T STAY? | how it works | contradiction | 49s | -2m | 713 | – | 713 | – / 25% / 6.7% | 12 s / – | 30% | 0 | 0 | 286 | 189 | 238 |
+| 2026-12-22 | NO BATTERY? | how it works | dare | 46s | -2m | 1,735 | – | 1,752 | – / 32% / 11% | 14 s / – | 35% | 0 | 0 | 320 | 1,203 | 229 |
 | 2026-12-21 | SLOW ON PURPOSE | how it works | impossible-claim | 47s | -2m | 1,057 | 1,078 | 1,078 | 41% / 24% / 7.7% | 11 s / 19 s | 42% | 0 | 0 | 616 | 232 | 230 |
 | 2026-12-20 | NOTHING CLICKS. SO WHY? | how it works | contradiction | 49s | 15m | 2,300 | 2,310 | 2,310 | 40% / 33% / 13% | 16 s / 20 s | 31% | 0.4 | 0 | 814 | 1,271 | 225 |
 | 2026-12-19 | THE HIDDEN PIN | how it works | hidden-detail | 46s | -2m | 2,253 | 2,383 | 2,385 | 43% / 49% / 8.6% | 22 s / 19 s | 31% | 0.4 | 1 | 822 | 1,335 | 228 |
@@ -209,7 +209,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 |---|---|---|---|---|---|---|---|
 | seen-but-missed | 16 | 1,426 | 1,636 | 1,950 | 23% | 13 s | 0 |
 | myth busted (too few) | 1 | 1,322 | 1,375 | 1,375 | 12% | 8.3 s | 0 |
-| how it works | 24 | 1,263 | 1,272 | 1,444 | 20% | 12 s | 0 |
+| how it works | 24 | 1,160 | 1,272 | 1,449 | 20% | 12 s | 0 |
 | why does it happen (too few) | 2 | 753 | 930 | 930 | 13% | 4.1 s | 0 |
 | careful health (too few) | 1 | 438 | 647 | 647 | 18% | 7.3 s | 0 |
 | india everyday (too few) | 1 | 203 | 441 | 441 | 23% | 9.7 s | 0 |
@@ -221,9 +221,9 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | none (too few) | 1 | 2,206 | 3,427 | 3,427 | 42% | 18 s | 2.6 |
 | hidden-detail (too few) | 1 | 2,253 | 2,385 | 2,385 | 43% | 22 s | 0.4 |
 | statement-gap (too few) | 1 | 2,010 | 2,113 | 2,113 | 39% | 15 s | 0.5 |
-| dare (too few) | 2 | 1,692 | 1,708 | 1,708 | 27% | 14 s | 0 |
+| dare (too few) | 2 | 1,692 | 1,714 | 1,714 | 27% | 14 s | 0 |
+| contradiction (too few) | 2 | 1,506 | 1,512 | 1,512 | 24% | 14 s | 0.2 |
 | question-first | 4 | 1,242 | 1,498 | 1,339 | 39% | 15 s | 0 |
-| contradiction (too few) | 2 | 2,300 | 1,448 | 1,448 | 24% | 14 s | 0.2 |
 | curiosity | 27 | 1,146 | 1,293 | 1,583 | 18% | 11 s | 0 |
 | question | 4 | 1,078 | 1,284 | 1,336 | 23% | 9.5 s | 0 |
 | impossible-claim (too few) | 1 | 1,057 | 1,078 | 1,078 | 24% | 11 s | 0 |
@@ -233,7 +233,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| motion-graphics | 7 | 1,872 | 1,742 | 1,698 | 33% | 14 s | 0 |
+| motion-graphics | 7 | 1,735 | 1,752 | 1,718 | 33% | 14 s | 0 |
 | 3d-render | 4 | 1,242 | 1,498 | 1,339 | 39% | 15 s | 0 |
 | illustration | 23 | 1,263 | 1,375 | 1,701 | 18% | 11 s | 0 |
 | photo | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
@@ -243,14 +243,14 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| clone | 38 | 1,267 | 1,386 | 1,579 | 20% | 12 s | 0 |
+| clone | 38 | 1,265 | 1,386 | 1,582 | 20% | 12 s | 0 |
 | kokoro | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 
 ## By length band
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| 40-50s | 16 | 1,609 | 1,680 | 1,573 | 31% | 14 s | 0 |
+| 40-50s | 16 | 1,479 | 1,680 | 1,581 | 31% | 14 s | 0 |
 | 50-70s | 19 | 1,263 | 1,375 | 1,761 | 18% | 11 s | 0 |
 | <40s (too few) | 2 | 1,085 | 1,133 | 1,133 | 32% | 12 s | 0 |
 | 70s+ | 8 | 671 | 1,067 | 1,161 | 13% | 11 s | 0 |

@@ -147,15 +147,14 @@ function sideTags(t,which){
 const SHOTS={
 hook(t,d){
   const flip=0.35+0.65*ease(prog(t,0,0.22*d)), slide=0.06+0.94*Math.pow(prog(t,0.18*d,d),1.4);
-  const sx=Math.cos(flip*Math.PI), my=840+slide*240, wob=Math.sin(t*7)*0.05*(1-flip)+(slide>0?Math.sin(t*14)*0.02:0);
-  frame(t,[{t:0,x:500,y:900,z:1.15},{t:0.5*d,x:500,y:880,z:1.3},{t:d,x:500,y:1000,z:1.22}],()=>{
+  const sx=Math.cos(flip*Math.PI), my=930+slide*220, wob=Math.sin(t*7)*0.05*(1-flip)+(slide>0?Math.sin(t*14)*0.02:0);
+  frame(t,[{t:0,x:470,y:900,z:1.15},{t:0.5*d,x:460,y:890,z:1.3},{t:d,x:450,y:930,z:1.2}],()=>{
     door(t);
-    magnet(480,my,700,500,sx,{t,rot:wob});
+    magnet(400,my,620,450,sx,{t,rot:wob});
     if(slide>0.05)for(let i=0;i<3;i++){x.strokeStyle=`rgba(95,211,255,${0.3+0.5*slide})`;x.lineWidth=8;x.lineCap='round';
-      const lx=260+i*220;x.beginPath();x.moveTo(lx,my-290-i*10);x.lineTo(lx,my-390-80*slide);x.stroke()}
+      const lx=220+i*180;x.beginPath();x.moveTo(lx,my-290-i*10);x.lineTo(lx,my-390-80*slide);x.stroke()}
   },()=>{
-    const g=1-0.9*slide;bigBar('GRIP',g,540,500,t);
-    label('SLIDING',540,630,90,C.bad,t,-1);
+    
   });
 },
 stripes(t,d){

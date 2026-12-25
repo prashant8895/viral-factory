@@ -1,18 +1,19 @@
 {
-  "updated": "2026-12-24T01:12+00:00",
+  "updated": "2026-12-25T01:14+00:00",
   "searches": {
     "en": [
       "why don't we",
       "why do you keep remembering",
       "why do fools fall in love",
-      "why do birds suddenly appear",
-      "why do we fall",
       "why don't you spend the night",
+      "why do we fall",
       "why don't we just dance",
+      "why do birds suddenly appear",
       "why don't you get a job",
       "why don't you love me",
       "why do hotdogs come in a pack of 12",
       "why do cats make biscuits",
+      "why do we celebrate christmas",
       "why do cats purr",
       "why do dogs eat grass",
       "why do dogs lick you",
@@ -20,30 +21,29 @@
       "why do hiccups happen",
       "why does my stomach hurt",
       "why do men have nipples",
-      "why do we celebrate christmas",
       "why do dogs eat poop",
       "why does it always rain on me",
+      "why do hotdogs come in packs of 12 song",
+      "why does my heart feel so bad",
       "why don't you",
       "why does it feel so good",
-      "why do i hear boss music",
       "why does your love hurt so much",
-      "why does my heart go on beating",
-      "why does my throat hurt when i swallow",
       "why do i sweat so much",
+      "why do dogs howl",
+      "why do some people just look so good",
       "why do i",
       "why don't we try",
-      "why do some people just look so good",
+      "why do we fall ill class 9",
       "why does the sun go on shining",
       "why do kittens meow",
-      "why do we fall ill class 9",
       "why does nobody remember me in this world",
+      "why do we celebrate christmas day",
       "why do we get hiccups",
       "why do we need food",
       "why do stars twinkle",
       "why do we celebrate diwali",
+      "why do people celebrate christmas",
       "why do we need a house",
-      "why do we need a constitution",
-      "why dogs cry at night",
       "why is there a red heart next to her name",
       "why is there a 800 000 charge on my credit card",
       "why is there a picture of me on instagram",
@@ -55,15 +55,15 @@
       "why is there a report card on the ceiling",
       "why is there a ram shortage",
       "why is there a new donna on gh",
+      "why is there a christmas eve",
       "why is there a new harry potter",
       "why is there an estrogen patch shortage",
-      "why is there a new donna on gh today",
       "why is there a leap year",
       "why is there a shortage of estradiol patches",
       "why is there a line at target today",
+      "why is there a blackout in seattle",
+      "why is there a santa tracker",
       "why is there a measles outbreak",
-      "why is there a bump on my lip",
-      "why is there a chg shortage",
       "why is there antimatter",
       "why is there anything at all",
       "why is there a headphone icon on my phone",
@@ -71,6 +71,7 @@
       "why is there a helium shortage",
       "why is there a lump in my armpit",
       "why is there a worm in tequila",
+      "why is there a bump on my lip",
       "why is there a pregnant man emoji",
       "why is there a protest in delhi",
       "why is there a chip shortage",
@@ -82,6 +83,7 @@
       "why is there a holiday tomorrow",
       "why is there a shortage of amul butter",
       "why is there a holiday today",
+      "why is there a cash shortage in india",
       "why is there a protest in jantar mantar",
       "why is there a protest against gyanesh kumar",
       "why is there a butter shortage",
@@ -89,27 +91,26 @@
       "why are you blue",
       "why are you so obsessed with me",
       "why aren't you at school",
+      "why are we still here just to suffer",
       "why are you so obsessed with halloween",
       "why are you blinking so much",
       "why are you still holding back",
       "why are you crying",
-      "why are sundays so depressing the strokes",
-      "why are you running meme",
+      "why are you buying clothes at the soup store",
       "why are the flags at half mast",
       "why are there protests in france",
       "why are they rioting in france",
       "why are flamingos pink",
       "why are you gay",
       "why are stocks down today",
-      "why are my cookies flat",
       "why are data centers bad",
       "why are people protesting in france",
       "why are yawns contagious",
-      "why are you getting out from there react to mi-noo as",
+      "why are my cookies flat",
       "why are you coming fast",
       "why are you",
-      "why are sundays so depressing",
-      "why are you whispering",
+      "why are you my remedy",
+      "why are you running meme",
       "why are the flags at half mast today",
       "why are there fireworks tonight",
       "why are you gay meme",
@@ -120,8 +121,7 @@
       "why are two cinema",
       "why are two",
       "why are you so sexy",
-      "why are gold prices falling",
-      "why are you interested in this program in hindi"
+      "why are gold prices falling"
     ],
     "hi": [
       "kyu hota hai pyar",
@@ -161,16 +161,16 @@
       "क्या होता है",
       "kya hota hai pyar",
       "kya hota hai paisa paise ki laga do dairy",
-      "kya hota hai jab chemistry class 12 reaction",
       "क्या होता है प्यार बता दिलबर",
       "क्या होता है दर्द मोहब्बत का",
       "क्या होता है पैसे का पैसे की लगा दूं ढेरी",
+      "kya hota hai pyar bata dilbar",
       "kya hota hai hindi mein",
       "kya hota hai bataiye",
       "kya hota hai google",
-      "kya hota hai dbt",
       "kya hota hai in hindi",
       "kya hota hai in english",
+      "kya hota hai dbt",
       "kya hota hai jab",
       "kya hota hai hindi mein bataiye",
       "sahayika ka kya kaam hai",
@@ -249,35 +249,31 @@
   "daily": {
     "US": [
       {
-        "title": "joe brady",
-        "traffic": "2000+"
+        "title": "al michaels",
+        "traffic": "1000+"
       },
       {
-        "title": "seton hall basketball",
-        "traffic": "500+"
-      },
-      {
-        "title": "bing crosby",
-        "traffic": "500+"
-      },
-      {
-        "title": "oregon football",
+        "title": "dennis rodman",
         "traffic": "200+"
       },
       {
-        "title": "jalen suggs",
+        "title": "lincoln financial field",
         "traffic": "200+"
       },
       {
-        "title": "coby white",
-        "traffic": "200+"
+        "title": "harry potter cast",
+        "traffic": "1000+"
       },
       {
-        "title": "harry potter and the philosopher's stone",
+        "title": "ryan fitzpatrick",
         "traffic": "500+"
       },
       {
-        "title": "best movies to stream right now",
+        "title": "richard sherman",
+        "traffic": "500+"
+      },
+      {
+        "title": "falkland islands",
         "traffic": "200+"
       },
       {
@@ -285,92 +281,96 @@
         "traffic": "2000+"
       },
       {
-        "title": "will ferrell",
-        "traffic": "1000+"
+        "title": "givespree lucy guo",
+        "traffic": "500+"
+      },
+      {
+        "title": "are the texans eliminated from the playoffs",
+        "traffic": "200+"
       }
     ],
     "GB": [
       {
-        "title": "76ers vs rockets",
+        "title": "playstation",
         "traffic": "100+"
       },
       {
-        "title": "celtics vs trail blazers",
-        "traffic": "200+"
+        "title": "christmas tv christmas eve",
+        "traffic": "2000+"
       },
       {
-        "title": "nets vs spurs",
-        "traffic": "200+"
-      },
-      {
-        "title": "kate moss",
-        "traffic": "100+"
-      },
-      {
-        "title": "covid 19 vaccine",
+        "title": "eagles vs texans",
         "traffic": "1000+"
       },
       {
-        "title": "jonathan majors",
+        "title": "christmas tree",
         "traffic": "200+"
       },
       {
-        "title": "kourtney kardashian",
+        "title": "bbc christmas eve tv",
+        "traffic": "5000+"
+      },
+      {
+        "title": "christmas",
+        "traffic": "1000+"
+      },
+      {
+        "title": "khabib nurmagomedov",
         "traffic": "100+"
       },
       {
-        "title": "marine le pen",
+        "title": "denise richards",
         "traffic": "100+"
       },
       {
-        "title": "facundo herrera",
+        "title": "emma watson",
         "traffic": "100+"
       },
       {
-        "title": "paul giamatti",
-        "traffic": "200+"
+        "title": "christmas 2026 eve",
+        "traffic": "1000+"
       }
     ],
     "IN": [
       {
-        "title": "బ్యాంకు",
+        "title": "ਮੌਸਮ",
+        "traffic": "1000+"
+      },
+      {
+        "title": "5ജി",
         "traffic": "200+"
       },
       {
-        "title": "இருபது20",
+        "title": "అజిత్ అగార్కర్",
+        "traffic": "100+"
+      },
+      {
+        "title": "ভারত জাতীয় ক্রিকেট দল বনাম শ্রীলঙ্কা জাতীয় ক্রিকেট দল",
+        "traffic": "1000+"
+      },
+      {
+        "title": "சம்பளம்",
         "traffic": "500+"
       },
       {
-        "title": "தங்கம்",
-        "traffic": "2000+"
-      },
-      {
-        "title": "pmf",
+        "title": "स्कूटर",
         "traffic": "100+"
       },
       {
-        "title": "आधार",
-        "traffic": "500+"
-      },
-      {
-        "title": "சொத்து",
+        "title": "असम",
         "traffic": "200+"
       },
       {
-        "title": "gabit band",
+        "title": "दैनिक जागरण",
         "traffic": "100+"
       },
       {
-        "title": "అక్షర్ పటేల్",
+        "title": "ಯಶಸ್ವಿ ಜೈಸ್ವಾಲ್",
         "traffic": "200+"
       },
       {
-        "title": "xc",
-        "traffic": "100+"
-      },
-      {
-        "title": "sydney sweeney",
-        "traffic": "100+"
+        "title": "ఇషాన్ కిషన్",
+        "traffic": "1000+"
       }
     ]
   },
@@ -381,17 +381,8 @@
       "region": "US",
       "title": "Why Cutting a Starfish in Half Creates Two Starfish 😮🪸",
       "channel": "SKELEVISION",
-      "views": 21759555,
+      "views": 23307336,
       "id": "KoPGB9jSkJo"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "US",
-      "title": "Why Can't This Fox Reach the Baby Rabbits? 🦊🐰",
-      "channel": "shirusekaii",
-      "views": 17567211,
-      "id": "YvYVW94Y8NI"
     },
     {
       "lang": "en",
@@ -399,17 +390,26 @@
       "region": "US",
       "title": "Why Only Red Ant Bite 😱",
       "channel": "FactoHolic",
-      "views": 15272183,
+      "views": 16430362,
       "id": "QmfgRM9ibcs"
     },
     {
       "lang": "en",
       "query": "why",
+      "region": "IN",
+      "title": "Why does this taste so weird?",
+      "channel": "昕昕",
+      "views": 11990932,
+      "id": "_HLH2oxv1NY"
+    },
+    {
+      "lang": "en",
+      "query": "why",
       "region": "US",
-      "title": "Why did he add SO MUCH Wasabi?!! 🥵🔥 #6ways #yinrunandluke #wasabi #spicy #foodie",
-      "channel": "Yinrun's World",
-      "views": 9411051,
-      "id": "OXR5MDaoK9o"
+      "title": "Why have people become so irrational?         #beadedbag #craft #handmade #diy #bag",
+      "channel": "Melania Beadedbag",
+      "views": 11355272,
+      "id": "s4PVN7IFulo"
     },
     {
       "lang": "en",
@@ -417,8 +417,26 @@
       "region": "US",
       "title": "Why Did Soda Cans Need Two Holes?",
       "channel": "Foundry Atlas",
-      "views": 9195242,
+      "views": 10835745,
       "id": "Is3NZab201Y"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "GB",
+      "title": "Why did he add SO MUCH Wasabi?!! 🥵🔥 #6ways #yinrunandluke #wasabi #spicy #foodie",
+      "channel": "Yinrun's World",
+      "views": 9910844,
+      "id": "OXR5MDaoK9o"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "US",
+      "title": "Why He Painted Rust on His New Car",
+      "channel": "Tinker & Boss",
+      "views": 9860505,
+      "id": "jAH4T60cjOs"
     },
     {
       "lang": "en",
@@ -426,17 +444,53 @@
       "region": "US",
       "title": "Why Does Smarties Say “Eat the Red Ones Last”? The Strange Theory Explained!",
       "channel": "Molly McCarthy",
-      "views": 7961577,
+      "views": 9579518,
       "id": "gc4lCHZm4eU"
     },
     {
       "lang": "en",
       "query": "why",
       "region": "US",
-      "title": "Why This Soldier Keeps Kicking His Driver",
-      "channel": "Scale & Reason",
-      "views": 7936798,
-      "id": "czgg0lQRY1k"
+      "title": "Why Santa Stopped Eating Cookies 🤔",
+      "channel": "Zack D. Films",
+      "views": 9465254,
+      "id": "ku7gilLtrM8"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "IN",
+      "title": "Why is my nose so red? How to create a sensitive-skin effect? 🔥🤯👆",
+      "channel": "Blush Squad",
+      "views": 9258653,
+      "id": "zG0GPUsK_zU"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "US",
+      "title": "Why would you build 80 backyards on top of a parking garage?",
+      "channel": "SelfBuilt",
+      "views": 9069613,
+      "id": "rhoXNNBKquc"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "US",
+      "title": "(Doomsday Spoilers) Why Did Thor Have to Die in Doomsday #AvengersDoomsday #RuneKingThor #DoctorDoom",
+      "channel": "TechnicallyCanon",
+      "views": 8339820,
+      "id": "pjky6BbcF1o"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "US",
+      "title": "This Is Why Speed Is The GOAT Streamer ❤️ #ishowspeed #edit #wholesome",
+      "channel": "Twitch Clipe",
+      "views": 8037369,
+      "id": "DyenPCKBS6g"
     },
     {
       "lang": "en",
@@ -444,17 +498,8 @@
       "region": "US",
       "title": "딸의 줄이 절대 줄어들지 않는 이유",
       "channel": "봄숏",
-      "views": 7789280,
+      "views": 8000783,
       "id": "lPlPnMXTAm8"
-    },
-    {
-      "lang": "en",
-      "query": "did you know",
-      "region": "US",
-      "title": "How did he know? | Song: ZAZU - Slowed | ib @yhorikedits #patrickjane #thementalist",
-      "channel": "Edits",
-      "views": 7284298,
-      "id": "v5dJQjEnuVE"
     },
     {
       "lang": "en",
@@ -462,7 +507,7 @@
       "region": "US",
       "title": "Why it's never a good idea to ride in an elevator with another dog",
       "channel": "Arthur & Korra",
-      "views": 6922713,
+      "views": 7287634,
       "id": "IwDQ-Yp1pk4"
     },
     {
@@ -471,26 +516,17 @@
       "region": "US",
       "title": "Why People Build Giant Stone Circles in the Ocean! 🤯🐟",
       "channel": "Nexlynn",
-      "views": 6786517,
+      "views": 7088220,
       "id": "CqaQRlanarQ"
     },
     {
       "lang": "en",
       "query": "why",
-      "region": "IN",
-      "title": "Why is my nose so red? How to create a sensitive-skin effect? 🔥🤯👆",
-      "channel": "George Taylor",
-      "views": 6769726,
-      "id": "zG0GPUsK_zU"
-    },
-    {
-      "lang": "en",
-      "query": "why",
       "region": "US",
-      "title": "Why He Painted Wi-Fi on His House",
-      "channel": "Tinker & Boss",
-      "views": 6271211,
-      "id": "pMP3pyO5Stc"
+      "title": "Why are we SCARED of SKINWALKERS?? #roblox #shorts #robloxrant #rblx #relatable #robloxanimation",
+      "channel": "RID",
+      "views": 5988703,
+      "id": "0uVtE_hjIl4"
     },
     {
       "lang": "en",
@@ -498,17 +534,8 @@
       "region": "US",
       "title": "Why Does a Full Pen Stop Writing? 🖊️",
       "channel": "Xerox 3D",
-      "views": 5796498,
+      "views": 5948407,
       "id": "r1z8m18d5Ls"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "US",
-      "title": "Why Can't You Divide by Zero?",
-      "channel": "WIRED",
-      "views": 5652502,
-      "id": "bUxzHxiAvdI"
     },
     {
       "lang": "en",
@@ -516,17 +543,8 @@
       "region": "US",
       "title": "Why Everyone Freezes in This Restaurant 😳",
       "channel": "Shorts guru",
-      "views": 5288435,
+      "views": 5382618,
       "id": "SGPeJnCDsZg"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "GB",
-      "title": "ジャッキー・チェンを愛さずにはいられない理由",
-      "channel": "ただ1分",
-      "views": 5042801,
-      "id": "zR4__ZXjJNA"
     },
     {
       "lang": "en",
@@ -534,26 +552,17 @@
       "region": "US",
       "title": "Why don’t iPhones have reverse wireless charging yet??",
       "channel": "CarterPCs",
-      "views": 5037838,
+      "views": 5365620,
       "id": "zb3XLKSObSU"
     },
     {
       "lang": "en",
-      "query": "did you know",
-      "region": "US",
-      "title": "Did you notice these Easter Eggs in Avengers Doomsday “From Stark Solutions to Red Hulk”",
-      "channel": "Hive Flix",
-      "views": 4969779,
-      "id": "Yn7D96iGL14"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "IN",
-      "title": "WHAT?! WHY IS THERE A SHOVEL HERE?! 😱",
-      "channel": "SandWitch",
-      "views": 4918742,
-      "id": "plPEaqYB3i8"
+      "query": "facts you didn't know",
+      "region": "GB",
+      "title": "We didn't know how good we had it 🥹",
+      "channel": "Verzen",
+      "views": 5044256,
+      "id": "1JHfCJd40uw"
     },
     {
       "lang": "en",
@@ -561,44 +570,8 @@
       "region": "US",
       "title": "Why Was Doctor Doom Crying After Killing Thor #marvel #shorts",
       "channel": "Incursion Saga",
-      "views": 4830616,
+      "views": 4927765,
       "id": "yZyIulNRSZc"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "US",
-      "title": "This Is Why Speed Is The GOAT Streamer ❤️ #ishowspeed #edit #wholesome",
-      "channel": "Twitch Clipe",
-      "views": 4631970,
-      "id": "DyenPCKBS6g"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "US",
-      "title": "Why the B-1 Bomber Flexes Like a Diving Board",
-      "channel": "Kinetic Studios",
-      "views": 4454726,
-      "id": "X5hq5LapYQA"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "US",
-      "title": "농구 레전드 서장훈이 덩크를 못하는 이유",
-      "channel": "하이망탱",
-      "views": 4319263,
-      "id": "tBrbqzg3Gas"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "US",
-      "title": "Why would you build a car wash over a highway?",
-      "channel": "SelfBuilt",
-      "views": 4273769,
-      "id": "dAxbgi3iErg"
     },
     {
       "lang": "en",
@@ -606,26 +579,8 @@
       "region": "US",
       "title": "🐱 Why does your cat choose your closet over its own bed? There’s more to the story!",
       "channel": "NowYouAre",
-      "views": 4250574,
+      "views": 4590297,
       "id": "NfvvEc8HHeU"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "US",
-      "title": "kok ending nya malah gini si... 🥹😭",
-      "channel": "Irene Suwandi",
-      "views": 4139002,
-      "id": "8r5nZ3EkPmQ"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "IN",
-      "title": "Why Spider-Man Still Uses Web-Shooters Explained (Even After Getting Organic Webs)",
-      "channel": "Roy Verse",
-      "views": 4045236,
-      "id": "ZrXBXHJI0ms"
     },
     {
       "lang": "en",
@@ -633,53 +588,116 @@
       "region": "US",
       "title": "Why He Nailed Firewood To The Bottom Of A Space Capsule",
       "channel": "InsanityInteractions",
-      "views": 4000458,
+      "views": 4534673,
       "id": "amxodqKaMUs"
     },
     {
       "lang": "en",
       "query": "why",
       "region": "US",
+      "title": "Why do streamers add mirror to cameras? 🤳🤔 #shorts",
+      "channel": "7Heaven",
+      "views": 4515248,
+      "id": "6ESN6QmzVys"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "GB",
+      "title": "Why F1 Drivers Covered a Hole to Go Faster",
+      "channel": "Neon Blueprint",
+      "views": 4478844,
+      "id": "hTZo0fjAMZw"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "US",
+      "title": "Why Is This Gaming Laptop Charger So Big?",
+      "channel": "BareMetal3D",
+      "views": 4410456,
+      "id": "x_jYHE6b0LE"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "US",
+      "title": "kok ending nya malah gini si... 🥹😭",
+      "channel": "Irene Suwandi",
+      "views": 4375627,
+      "id": "8r5nZ3EkPmQ"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "GB",
       "title": "Why Figure skaters Pull The Arms In when they spin?⛸️",
       "channel": "Luiz Clips",
-      "views": 3995422,
+      "views": 4215643,
       "id": "cWkjCzfAzmA"
     },
     {
       "lang": "en",
       "query": "why",
       "region": "IN",
-      "title": "Why Do Trucks Have Double Rear Wheels?",
-      "channel": "ZS RAKIB KHAN",
-      "views": 3943866,
-      "id": "1IWz_ZogJZs"
+      "title": "Why Spider-Man Still Uses Web-Shooters Explained (Even After Getting Organic Webs)",
+      "channel": "Roy Verse",
+      "views": 4139814,
+      "id": "ZrXBXHJI0ms"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "US",
+      "title": "Why Egyptian Statues Lost Their Noses",
+      "channel": "Wilder Ages",
+      "views": 4028025,
+      "id": "yGyE4vpMaCY"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "IN",
+      "title": "Why Leave the Blanket Out of a Winter Cat Shelter?",
+      "channel": "SelfBuilt",
+      "views": 3905699,
+      "id": "-FsVAMML8Ds"
+    },
+    {
+      "lang": "en",
+      "query": "why",
+      "region": "IN",
+      "title": "Husband Showed His Wife Why This Baby Swing Was Worth Buying",
+      "channel": "Happy L story ",
+      "views": 3685595,
+      "id": "C04Yy8mdTqY"
     },
     {
       "lang": "en",
       "query": "why",
       "region": "GB",
-      "title": "Why Did He Stop an Ambulance at 1 AM? 😨 @GautamUncovers #shorts",
-      "channel": "Gautam Uncovers",
-      "views": 3819453,
-      "id": "btAuIKHKMGs"
-    },
-    {
-      "lang": "en",
-      "query": "why",
-      "region": "GB",
-      "title": "Why Do Workers Make the Gap Between Rails Bigger Just to Close It?#3danimation",
-      "channel": "Audrey Maloy",
-      "views": 3536038,
-      "id": "YgHMteXNimo"
+      "title": "Why Does Your Friend Never Get Fat?",
+      "channel": "MindSparkScience",
+      "views": 3661514,
+      "id": "pRXYNowoTlg"
     },
     {
       "lang": "en",
       "query": "did you know",
       "region": "US",
-      "title": "did you know that ?!🥹 # #catlife #aicat #catmusic # #cat",
-      "channel": "my cats story",
-      "views": 2219476,
-      "id": "C-cVWss-3SU"
+      "title": "Salish did NOT see that coming 🤯💀 Credits : @jordanmatter",
+      "channel": "Trender",
+      "views": 3349112,
+      "id": "U75tCcf5qlk"
+    },
+    {
+      "lang": "en",
+      "query": "did you know",
+      "region": "US",
+      "title": "in GTA 6 Jason and Lucia Are Dead… You're Playing as Their Clones.. 😱 #gta6 #shorts",
+      "channel": "@Real OrVice",
+      "views": 3210322,
+      "id": "V3IgXYfui38"
     },
     {
       "lang": "en",
@@ -687,215 +705,197 @@
       "region": "US",
       "title": "Este perro probó que nunca fue un perdedor#animals #didyouknow #curiosidades #datoscuriosos",
       "channel": "SKBNY FDUAH",
-      "views": 2182447,
+      "views": 2985305,
       "id": "xvA-YD26Ln0"
     },
     {
       "lang": "en",
       "query": "did you know",
       "region": "US",
-      "title": "😱DID YOU KNOW BUYING INDIAN PARROTS IS ILLEGAL?! #fyp #law #animals #birds #yt #ytshorts",
-      "channel": "Kindness with Amy ",
-      "views": 2025650,
-      "id": "EV4iz4J6RqQ"
+      "title": "How did he know? 😭 | Song: ZAZU - Slowed | ib @mario_tt08 #patrickjane #thementalist",
+      "channel": "Edits",
+      "views": 2933433,
+      "id": "ztaXI-Nw5RE"
     },
     {
       "lang": "en",
-      "query": "did you know",
-      "region": "US",
-      "title": "Which one is more powerful 😱😱? #nature #wildlife #facts #didyouknow #mindblowingfacts",
-      "channel": "Explore Knowldge",
-      "views": 1651362,
-      "id": "ExY3wU5Jbb0"
+      "query": "facts you didn't know",
+      "region": "GB",
+      "title": "3 Unique & Useful Stationery Items You Didn't Know Existed! | TIRLA ACADEMY",
+      "channel": "TIRLA ACADEMY",
+      "views": 2757301,
+      "id": "MNmFvp2GGZU"
     },
     {
       "lang": "en",
-      "query": "did you know",
-      "region": "US",
-      "title": "Before You Were Even Born, You Won a Race 🏁",
-      "channel": "cmsy",
-      "views": 1630609,
-      "id": "aYqjR-nNzTc"
-    },
-    {
-      "lang": "en",
-      "query": "did you know",
-      "region": "US",
-      "title": "Did you know Lilo actually abandoned Stitch?😢#shorts #stitch  #disney #animation",
-      "channel": "Animation Intel",
-      "views": 1607606,
-      "id": "BcN0yyWW8_s"
-    },
-    {
-      "lang": "en",
-      "query": "did you know",
-      "region": "US",
-      "title": "3 Hidden Details in Avengers: Doomsday You NEED to Know! #avengersdoomsday  #tonystark",
-      "channel": "The Cinemosis",
-      "views": 1354848,
-      "id": "NgChj0-f9KA"
+      "query": "facts you didn't know",
+      "region": "GB",
+      "title": "TMKOC Facts – Part 1: 😱  #shorts #tmkoc",
+      "channel": "The 4ctual",
+      "views": 2639710,
+      "id": "tW8jkUWebgU"
     }
   ],
   "hashtags": [
     {
       "tag": "#shorts",
-      "weight": 98030638
-    },
-    {
-      "tag": "#3danimation",
-      "weight": 51154828
-    },
-    {
-      "tag": "#howitworks",
-      "weight": 37645624
-    },
-    {
-      "tag": "#engineeringexplained",
-      "weight": 29323462
-    },
-    {
-      "tag": "#facts",
-      "weight": 28891999
+      "weight": 126674381
     },
     {
       "tag": "#ocean",
-      "weight": 28546072
-    },
-    {
-      "tag": "#howthingswork",
-      "weight": 27183162
-    },
-    {
-      "tag": "#wildlife",
-      "weight": 23410917
-    },
-    {
-      "tag": "#biology",
-      "weight": 23390164
-    },
-    {
-      "tag": "#animals",
-      "weight": 22053192
-    },
-    {
-      "tag": "#animalfacts",
-      "weight": 21809455
-    },
-    {
-      "tag": "#seacreatures",
-      "weight": 21759555
-    },
-    {
-      "tag": "#sharkfacts",
-      "weight": 21759555
-    },
-    {
-      "tag": "#animalabilities",
-      "weight": 21759555
-    },
-    {
-      "tag": "#oceanfloor",
-      "weight": 21759555
-    },
-    {
-      "tag": "#starfishmoving",
-      "weight": 21759555
-    },
-    {
-      "tag": "#underwaterbiology",
-      "weight": 21759555
-    },
-    {
-      "tag": "#oceanlife",
-      "weight": 21759555
-    },
-    {
-      "tag": "#animalsuperpowers",
-      "weight": 21759555
-    },
-    {
-      "tag": "#shark",
-      "weight": 21759555
-    },
-    {
-      "tag": "#scienceshorts",
-      "weight": 21759555
-    },
-    {
-      "tag": "#hiddenoceanworld",
-      "weight": 21759555
-    },
-    {
-      "tag": "#seastar",
-      "weight": 21759555
-    },
-    {
-      "tag": "#regeneration",
-      "weight": 21759555
-    },
-    {
-      "tag": "#starfish",
-      "weight": 21759555
-    },
-    {
-      "tag": "#mysteriousocean",
-      "weight": 21759555
-    },
-    {
-      "tag": "#marinelife",
-      "weight": 21759555
-    },
-    {
-      "tag": "#starfishvsshark",
-      "weight": 21759555
-    },
-    {
-      "tag": "#sharkfin",
-      "weight": 21759555
-    },
-    {
-      "tag": "#underwaterworld",
-      "weight": 21759555
-    },
-    {
-      "tag": "#starfishregeneration",
-      "weight": 21759555
-    },
-    {
-      "tag": "#oceananimals",
-      "weight": 21759555
-    },
-    {
-      "tag": "#conservation",
-      "weight": 21759555
-    },
-    {
-      "tag": "#oceanmysteries",
-      "weight": 21759555
-    },
-    {
-      "tag": "#scienceexplained",
-      "weight": 21386664
+      "weight": 30395556
     },
     {
       "tag": "#didyouknow",
-      "weight": 19493238
+      "weight": 27919874
     },
     {
-      "tag": "#interestingfacts",
-      "weight": 17723538
+      "tag": "#facts",
+      "weight": 27643569
     },
     {
-      "tag": "#educationalshorts",
-      "weight": 17567211
+      "tag": "#scienceshorts",
+      "weight": 26968850
     },
     {
-      "tag": "#howisitbuilt",
-      "weight": 17567211
+      "tag": "#biology",
+      "weight": 25056827
     },
     {
-      "tag": "#technologyexplained",
-      "weight": 17567211
+      "tag": "#animalfacts",
+      "weight": 23345795
+    },
+    {
+      "tag": "#hiddenoceanworld",
+      "weight": 23307336
+    },
+    {
+      "tag": "#regeneration",
+      "weight": 23307336
+    },
+    {
+      "tag": "#oceananimals",
+      "weight": 23307336
+    },
+    {
+      "tag": "#oceanlife",
+      "weight": 23307336
+    },
+    {
+      "tag": "#shark",
+      "weight": 23307336
+    },
+    {
+      "tag": "#sharkfin",
+      "weight": 23307336
+    },
+    {
+      "tag": "#sharkfacts",
+      "weight": 23307336
+    },
+    {
+      "tag": "#conservation",
+      "weight": 23307336
+    },
+    {
+      "tag": "#oceanfloor",
+      "weight": 23307336
+    },
+    {
+      "tag": "#seastar",
+      "weight": 23307336
+    },
+    {
+      "tag": "#starfish",
+      "weight": 23307336
+    },
+    {
+      "tag": "#oceanmysteries",
+      "weight": 23307336
+    },
+    {
+      "tag": "#seacreatures",
+      "weight": 23307336
+    },
+    {
+      "tag": "#underwaterbiology",
+      "weight": 23307336
+    },
+    {
+      "tag": "#wildlife",
+      "weight": 23307336
+    },
+    {
+      "tag": "#animalsuperpowers",
+      "weight": 23307336
+    },
+    {
+      "tag": "#starfishvsshark",
+      "weight": 23307336
+    },
+    {
+      "tag": "#starfishmoving",
+      "weight": 23307336
+    },
+    {
+      "tag": "#starfishregeneration",
+      "weight": 23307336
+    },
+    {
+      "tag": "#marinelife",
+      "weight": 23307336
+    },
+    {
+      "tag": "#underwaterworld",
+      "weight": 23307336
+    },
+    {
+      "tag": "#mysteriousocean",
+      "weight": 23307336
+    },
+    {
+      "tag": "#animalabilities",
+      "weight": 23307336
+    },
+    {
+      "tag": "#engineering",
+      "weight": 22656071
+    },
+    {
+      "tag": "#howitworks",
+      "weight": 22652319
+    },
+    {
+      "tag": "#3danimation",
+      "weight": 19854177
+    },
+    {
+      "tag": "#marvel",
+      "weight": 18834339
+    },
+    {
+      "tag": "#trending",
+      "weight": 18825394
+    },
+    {
+      "tag": "#factaholic",
+      "weight": 16430362
+    },
+    {
+      "tag": "#factoholic",
+      "weight": 16430362
+    },
+    {
+      "tag": "#factholic",
+      "weight": 16430362
+    },
+    {
+      "tag": "#facthilic",
+      "weight": 16430362
+    },
+    {
+      "tag": "#funny",
+      "weight": 15534274
     }
   ]
 }

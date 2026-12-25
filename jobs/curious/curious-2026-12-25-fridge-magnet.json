@@ -1,0 +1,186 @@
+{
+ "id": "curious-2026-12-25-fridge-magnet",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-25",
+ "slot": "23:30",
+ "bucket": "seen-but-missed",
+ "hook_style": "impossible-claim",
+ "picture_style": "motion-graphics",
+ "seed": 12252,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "YOUR MAGNET HAS A *WRONG* SIDE",
+ "keywords": [
+  "why do fridge magnets only stick on one side",
+  "how do fridge magnets work",
+  "halbach array"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Halbach_array",
+  "https://van.physics.illinois.edu/ask/listing/363",
+  "https://www.scienceabc.com/innovation/how-does-magnet-paper-work",
+  "https://www.stanfordmagnets.com/the-magnetic-sticker-on-refrigerator-is-single-sided-magnet.html",
+  "https://www.kjmagnetics.com/blog/remagnetizing-flexible-fridge-magnets",
+  "https://site3.auth.aps.commonspotcloud.com/experiment/physicsathome/zipmagnets.cfm"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Flip your fridge magnet over, and it barely holds. That's on *purpose*.",
+   "anim": "anims/fridge-magnet-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fridge-magnet-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "loop",
+   "delivery": "curious",
+   "narration": "Its back isn't one big magnet. It's thin *stripes*. North, south, north, south.",
+   "anim": "anims/fridge-magnet-v2.html",
+   "anim_params": {
+    "shot": "stripes"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fridge-magnet-v2.html, shot stripes)",
+   "motion": "push",
+   "sfx": "sparkle",
+   "headline": "HIDDEN *STRIPES*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "Each stripe's magnetism points a bit further round than the last. Like a wheel *turning*.",
+   "anim": "anims/fridge-magnet-v2.html",
+   "anim_params": {
+    "shot": "roll"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fridge-magnet-v2.html, shot roll)",
+   "motion": "push",
+   "sfx": "bubble",
+   "headline": "IT *TURNS*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "On the front, those stripes' pull lines up and *adds* together.",
+   "anim": "anims/fridge-magnet-v2.html",
+   "anim_params": {
+    "shot": "front"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fridge-magnet-v2.html, shot front)",
+   "motion": "push",
+   "sfx": "ding",
+   "headline": "FRONT: *ADDS UP*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "serious",
+   "narration": "On the back, they fight each other and *cancel* out. Almost nothing's left.",
+   "anim": "anims/fridge-magnet-v2.html",
+   "anim_params": {
+    "shot": "back"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fridge-magnet-v2.html, shot back)",
+   "motion": "push",
+   "sfx": "boing",
+   "headline": "BACK: *CANCELS*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "lean-in",
+   "narration": "But there's a catch. Those stripes are still there, and you can *feel* them.",
+   "anim": "anims/fridge-magnet-v2.html",
+   "anim_params": {
+    "shot": "catch"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fridge-magnet-v2.html, shot catch)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Press two magnets black side to black side, then slide. Grab, let go, grab. *Click, click, click*.",
+   "anim": "anims/fridge-magnet-v2.html",
+   "anim_params": {
+    "shot": "slide"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fridge-magnet-v2.html, shot slide)",
+   "motion": "push",
+   "sfx": "tick",
+   "headline": "TRY *THIS*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So it's not a weak magnet. It puts all its pull on one side, right where your *fridge* is.",
+   "anim": "anims/fridge-magnet-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/fridge-magnet-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Going to try it? Hit like, send it to the friend whose fridge is covered in magnets, and subscribe for a new *why*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your coffee lid has a tiny second hole"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "bubble",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why do fridge magnets only stick on one side? #shorts",
+  "description": "A flexible fridge magnet isn't one big magnet. Its back is magnetized in thin alternating north and south stripes, and the magnetism turns a little from stripe to stripe (a Halbach-type pattern). On one side the stripes' fields add up; on the other they cancel to almost nothing. So the magnet puts nearly all its pull on the side that faces your fridge, and barely holds the other way round. Press two magnets black side to black side and slide them across the stripes: they grab and push, grab and push, and you feel them click.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your coffee lid has a tiny second hole\n\nSources: Wikipedia (Halbach array), Physics Van, University of Illinois (Refrigerator magnets), ScienceABC (How does magnet paper work), Stanford Magnets (single-sided magnet), K&J Magnetics (Remagnetizing flexible fridge magnets), APS Physics at Home (Zip magnets)\nAnimation made in code\n#shorts #fridgemagnet #howitworks",
+  "tags": [
+   "why do fridge magnets only stick on one side",
+   "how do fridge magnets work",
+   "halbach array",
+   "fridge magnet",
+   "refrigerator magnet",
+   "flexible magnet",
+   "magnets",
+   "how it works",
+   "everyday science",
+   "physics"
+  ]
+ },
+ "instagram": {
+  "caption": "Why do fridge magnets only stick on one side? Flip yours over and it barely holds. 🧲\nHow do fridge magnets work: the back is thin north/south stripes whose magnetism turns stripe by stripe, a Halbach array pattern, so the pull adds up on the front and cancels on the back.\nSend this to the friend whose fridge is covered in magnets. Like and follow for a new \"why\" every day.\n\nSources: Wikipedia, Physics Van (Illinois), ScienceABC, Stanford Magnets, K&J Magnetics, APS\nAnimation made in code\n#ohthatswhy #magnets #physics #didyouknow #everydayscience\n\nNext video: Why your coffee lid has a tiny second hole"
+ },
+ "facebook": {
+  "description": "Why do fridge magnets only stick on one side? A flexible fridge magnet isn't one big magnet. Its back is magnetized in thin alternating north and south stripes, and the magnetism turns a little from stripe to stripe (a Halbach-type pattern). On one side the stripes' fields add up; on the other they cancel to almost nothing. So the magnet puts nearly all its pull on the side that faces your fridge, and barely holds the other way round. Press two magnets black side to black side and slide them across the stripes: they grab and push, grab and push, and you feel them click. Send this to the friend whose fridge is covered in magnets. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your coffee lid has a tiny second hole"
+ },
+ "next": {
+  "topic": "why a takeaway coffee lid has a tiny second hole: drinking pulls liquid out, air has to replace it; without the pinhole the cup 'holds its breath', so coffee glugs and splashes; the pinhole lets air in behind each sip (and lets steam out)",
+  "title": "Why your coffee lid has a tiny second hole",
+  "pitch": "curious-2026-12-25#1"
+ }
+}

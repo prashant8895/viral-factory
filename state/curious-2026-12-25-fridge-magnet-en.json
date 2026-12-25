@@ -1,0 +1,22 @@
+{
+  "id": "curious-2026-12-25-fridge-magnet-en",
+  "channel": "curious-en",
+  "date": "2026-12-25",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "seen-but-missed",
+  "episode": null,
+  "hook_text": "YOUR MAGNET HAS A *WRONG* SIDE",
+  "hook_style": "impossible-claim",
+  "release": "job-curious-2026-12-25-fridge-magnet-en",
+  "duration": 42.83,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "motion-graphics",
+  "voice": "clone"
+}

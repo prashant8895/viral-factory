@@ -1,0 +1,22 @@
+{
+  "id": "curious-2026-12-26-coffee-lid-en",
+  "channel": "curious-en",
+  "date": "2026-12-26",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "seen-but-missed",
+  "episode": null,
+  "hook_text": "YOUR LID'S *SECRET* HOLE",
+  "hook_style": "stakes",
+  "release": "job-curious-2026-12-26-coffee-lid-en",
+  "duration": 46.2,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "motion-graphics",
+  "voice": "clone"
+}

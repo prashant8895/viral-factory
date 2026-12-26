@@ -1,0 +1,185 @@
+{
+ "id": "curious-2026-12-26-coffee-lid",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-26",
+ "slot": "23:30",
+ "bucket": "seen-but-missed",
+ "hook_style": "stakes",
+ "picture_style": "motion-graphics",
+ "seed": 12262,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "YOUR LID'S *SECRET* HOLE",
+ "keywords": [
+  "why do coffee lids have a small hole",
+  "coffee cup lid hole",
+  "coffee lid air vent"
+ ],
+ "sources": [
+  "https://www.mentalfloss.com/food/beverages/why-to-go-coffee-cup-lids-tiny-hole",
+  "https://wonderopolis.org/wonder/why-do-drink-lids-have-extra-holes",
+  "https://www.tastingtable.com/2096493/why-to-go-coffee-cups-have-extra-hole",
+  "https://huffingtonpost.co.uk/entry/coffee-cup-tiny-hole-explained_uk_67640168e4b01da64b6fe063",
+  "https://www.chowhound.com/1562384/hole-coffee-lid-science/"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "That tiny hole in your coffee lid? It's the only thing stopping a *splash*.",
+   "anim": "anims/coffee-lid-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/coffee-lid-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "Every sip pulls coffee *out* of the cup. Something has to fill that space. Air.",
+   "anim": "anims/coffee-lid-v2.html",
+   "anim_params": {
+    "shot": "out"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/coffee-lid-v2.html, shot out)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "SOMETHING HAS TO *FILL* IT"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "With one hole, air has to squeeze *in* through the same gap your coffee's leaving.",
+   "anim": "anims/coffee-lid-v2.html",
+   "anim_params": {
+    "shot": "onehole"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/coffee-lid-v2.html, shot onehole)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "ONE *GAP*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "So they take turns. Coffee, then a bubble, then coffee. That's the *glug*.",
+   "anim": "anims/coffee-lid-v2.html",
+   "anim_params": {
+    "shot": "glug"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/coffee-lid-v2.html, shot glug)",
+   "motion": "push",
+   "sfx": "pop",
+   "headline": "THE *GLUG*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "It's like tipping a water bottle upside down. *Glug, glug, splash*.",
+   "anim": "anims/coffee-lid-v2.html",
+   "anim_params": {
+    "shot": "bottle"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/coffee-lid-v2.html, shot bottle)",
+   "motion": "push",
+   "sfx": "thump",
+   "headline": "SAME *GLUG*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "lean-in",
+   "narration": "But there's a catch. Hot coffee's also making *steam*, and steam needs a way out too.",
+   "anim": "anims/coffee-lid-v2.html",
+   "anim_params": {
+    "shot": "steam"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/coffee-lid-v2.html, shot steam)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "serious",
+   "narration": "Trapped, it builds pressure. Enough to warp the lid, or even pop it *off*.",
+   "anim": "anims/coffee-lid-v2.html",
+   "anim_params": {
+    "shot": "pressure"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/coffee-lid-v2.html, shot pressure)",
+   "motion": "push",
+   "sfx": "zap",
+   "headline": "TRAPPED *STEAM*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So that pinhole is a little *back door*. Air slips in, steam slips out, and your sip stays smooth.",
+   "anim": "anims/coffee-lid-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/coffee-lid-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Bet you'll spot it now. Like this, send it to the friend who always spills their coffee, and subscribe for a new *why*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your car's back door has a window that never opens"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "chime",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why do coffee lids have a small hole? #shorts",
+  "description": "Every sip pulls coffee out of the cup, and air has to replace it. With only the sip hole, air has to push in through the same gap the coffee is leaving, so they take turns: coffee, bubble, coffee. That's the glug, the same as tipping a water bottle upside down. The tiny second hole is an air vent: air comes in there instead, so the coffee pours out smoothly. It also lets steam out, so pressure can't build up under the lid and warp it or pop it off.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your car's back door has a window that never opens\n\nSources: Mental Floss (why to-go coffee lids have a tiny hole), Wonderopolis (why do drink lids have extra holes), Tasting Table, HuffPost UK, Chowhound\nAnimation made in code\n#shorts #coffee #howitworks",
+  "tags": [
+   "why do coffee lids have a small hole",
+   "coffee cup lid hole",
+   "coffee lid air vent",
+   "coffee lid",
+   "takeaway coffee",
+   "coffee cup",
+   "air vent",
+   "how it works",
+   "everyday science",
+   "physics"
+  ]
+ },
+ "instagram": {
+  "caption": "Why do coffee lids have a small hole? Block it and your next sip splashes. ☕\nThat coffee lid air vent has a job: every sip needs air to replace the coffee, and with one hole they fight for the same gap, which is why your drink glugs. The coffee cup lid hole also lets steam out.\nSend this to the friend who always spills their coffee. Like and follow for a new \"why\" every day.\n\nSources: Mental Floss, Wonderopolis, Tasting Table, HuffPost UK, Chowhound\nAnimation made in code\n#ohthatswhy #coffee #coffeelover #didyouknow #everydayscience\n\nNext video: Why your car's back door has a window that never opens"
+ },
+ "facebook": {
+  "description": "Why do coffee lids have a small hole? Every sip pulls coffee out of the cup, and air has to replace it. With only the sip hole, air has to push in through the same gap the coffee is leaving, so they take turns: coffee, bubble, coffee. That's the glug, the same as tipping a water bottle upside down. The tiny second hole is an air vent: air comes in there instead, so the coffee pours out smoothly. It also lets steam out, so pressure can't build up under the lid and warp it or pop it off. Send this to the friend who always spills their coffee. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your car's back door has a window that never opens"
+ },
+ "next": {
+  "topic": "why a car's rear door has a small fixed window that never opens: the rear door is cut around the wheel arch, so the bottom of the door is short at the back; a full window couldn't drop into it, so the glass that rolls down is made narrower and the leftover corner is fixed glass; the metal strip between them is the rail that guides the moving glass",
+  "title": "Why your car's back door has a window that never opens",
+  "pitch": "curious-2026-12-26#1"
+ }
+}

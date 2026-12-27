@@ -1,0 +1,197 @@
+{
+ "id": "curious-2026-12-27-rear-door",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-27",
+ "slot": "23:30",
+ "bucket": "seen-but-missed",
+ "hook_style": "dare",
+ "picture_style": "motion-graphics",
+ "seed": 12272,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "GLASS THAT *NEVER* MOVES",
+ "keywords": [
+  "why rear car windows don't roll down",
+  "car rear door small fixed window",
+  "rear quarter glass"
+ ],
+ "sources": [
+  "https://www.motor1.com/features/803156/why-doesnt-rear-window-roll-down-all-the-way/",
+  "https://www.i86autorepair.com/car_care_tips/rear-window-not-the-movie---why-some-rear-windows-don-t-go-all-the-way-down-",
+  "https://en.wikipedia.org/wiki/Quarter_glass"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Bet you can't say why your car's back door has glass that *never* moves.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "The bottom of that door is cut in a curve, around the back *wheel*.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "arch"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot arch)",
+   "motion": "push",
+   "sfx": "tick",
+   "headline": "THE *CURVE*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "So the door's *shallow* at the back. Less room inside for glass to hide.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "shallow"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot shallow)",
+   "motion": "push",
+   "sfx": "shimmer",
+   "headline": "NO *ROOM*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "One big window would hit that curve on the way down. It'd *jam*.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "jam"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot jam)",
+   "motion": "push",
+   "sfx": "thump",
+   "headline": "THE *PROBLEM*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Like a long tray in a short drawer. The end *sticks out*.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "drawer"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot drawer)",
+   "motion": "push",
+   "sfx": "boing",
+   "headline": "SAME *IDEA*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "So the glass is *split*. A narrow pane that drops all the way, and a fixed piece.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "split"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot split)",
+   "motion": "push",
+   "sfx": "ding",
+   "headline": "THE *FIX*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "lean-in",
+   "narration": "But there's a catch. Plenty of back windows *still* won't go all the way down.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "catch"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot catch)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "serious",
+   "narration": "And no, it's not for *child safety*. It's the same wheel arch, stealing room.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "myth"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot myth)",
+   "motion": "push",
+   "sfx": "pop",
+   "headline": "THE *MYTH*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "That little window isn't decoration. It's glass with *nowhere to go*.",
+   "anim": "anims/rear-door-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/rear-door-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Next car ride, look for it. Like this, send it to your window-seat friend, and subscribe for more *whys*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your trainers have one extra hole you never use"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "bubble",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why rear car windows don't roll down all the way #shorts",
+  "description": "The rear door is cut in a curve around the back wheel, so at the back it's shallow: there's little room inside for the glass to slide down into. One full-width window would hit the wheel arch on the way down and jam. So the glass is split: a narrower pane that fits the deep part of the door and drops, and a small fixed piece over the arch that has nowhere to go. On plenty of cars even the narrow pane still won't go all the way down, and that's the same wheel arch, not a child-safety feature.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your trainers have one extra hole you never use\n\nSources: Motor1 (why your rear windows don't roll all the way down), i86 Auto Repair, Wikipedia (Quarter glass)\nAnimation made in code\n#shorts #cars #howitworks",
+  "tags": [
+   "why rear car windows don't roll down",
+   "car rear door small fixed window",
+   "rear quarter glass",
+   "rear window",
+   "car door",
+   "wheel arch",
+   "car design",
+   "how it works",
+   "everyday science",
+   "engineering"
+  ]
+ },
+ "instagram": {
+  "caption": "Why rear car windows don't roll down all the way: your back door has glass that never moves 🚗\nIt's the wheel arch: the rear door is cut around the back wheel, so there's no room for a full window to drop. That's also why the car rear door has a small fixed window: the rear quarter glass is the piece with nowhere to go.\nSend this to the friend who always grabs the window seat. Like and follow for a new \"why\" every day.\n\nSources: Motor1, i86 Auto Repair, Wikipedia (Quarter glass)\nAnimation made in code\n#ohthatswhy #cars #cardesign #howitworks #engineering\n\nNext video: Why your trainers have one extra hole you never use"
+ },
+ "facebook": {
+  "description": "Why rear car windows don't roll down all the way, and why your back door has glass that never moves: The rear door is cut in a curve around the back wheel, so at the back it's shallow: there's little room inside for the glass to slide down into. One full-width window would hit the wheel arch on the way down and jam. So the glass is split: a narrower pane that fits the deep part of the door and drops, and a small fixed piece over the arch that has nowhere to go. On plenty of cars even the narrow pane still won't go all the way down, and that's the same wheel arch, not a child-safety feature. Send this to the friend who always grabs the window seat. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your trainers have one extra hole you never use"
+ },
+ "next": {
+  "topic": "why trainers have one extra lace hole at the top: when you walk your heel lifts and slides because the laces only squeeze the top of your foot; the extra hole lets you make a loop on each side (heel lock / runner's loop); crossing each lace through the opposite loop works like a pulley, tightening the collar around the ankle without squeezing the toes; heel stops slipping, fewer blisters",
+  "title": "Why your trainers have one extra hole you never use",
+  "pitch": "curious-2026-12-27#1"
+ }
+}

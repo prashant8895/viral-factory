@@ -1,0 +1,22 @@
+{
+  "id": "curious-2026-12-27-rear-door-en",
+  "channel": "curious-en",
+  "date": "2026-12-27",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "seen-but-missed",
+  "episode": null,
+  "hook_text": "GLASS THAT *NEVER* MOVES",
+  "hook_style": "dare",
+  "release": "job-curious-2026-12-27-rear-door-en",
+  "duration": 42.36,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "motion-graphics",
+  "voice": "clone"
+}

@@ -1,0 +1,200 @@
+{
+ "id": "curious-2026-12-28-lace-hole",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-28",
+ "slot": "23:30",
+ "bucket": "seen-but-missed",
+ "hook_style": "hidden-detail",
+ "picture_style": "motion-graphics",
+ "seed": 12282,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "THE HOLE YOU *SKIP*",
+ "keywords": [
+  "extra hole on running shoes",
+  "heel lock lacing",
+  "runner's loop"
+ ],
+ "sources": [
+  "https://www.gearpatrol.com/fitness/extra-lace-eyelet-heel-lock/",
+  "https://www.coachweb.com/gear/running-gear/heel-lock-lacing-how-to-tie-a-runners-knot-to-stop-your-heel-from-slipping",
+  "https://www.advnture.com/features/extra-lace-hole",
+  "https://www.asics.com/nz/en-nz/mk/choosing-the-right-running-shoe/lacing",
+  "https://www.mentalfloss.com/culture/fashion-beauty/reason-sneakers-have-extra-set-holes"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Your trainers have one extra hole at the top. You've probably *never* used it.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "It's there for your *heel*. Every step, it can lift and rub inside the shoe.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "heel"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot heel)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "THE *HEEL*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "serious",
+   "narration": "That rubbing at the back is how you get *blisters*.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "rub"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot rub)",
+   "motion": "push",
+   "sfx": "zap",
+   "headline": "THE *RUB*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "Your laces grip the middle of your foot. The *ankle* opening stays loose.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "grip"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot grip)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "THE *GAP*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "lean-in",
+   "narration": "But there's a catch. That extra hole only works if you *don't* cross over.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "catch"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot catch)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Thread each lace straight up into it. You get a little *loop* on each side.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "loop"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot loop)",
+   "motion": "push",
+   "sfx": "chime",
+   "headline": "MAKE A *LOOP*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "Now pass each lace through the *opposite* loop, and pull.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "cross"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot cross)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "CROSS *THROUGH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Like pulling the drawstring on a *hoodie*. The collar closes round your ankle.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "hoodie"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot hoodie)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "SAME *IDEA*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "That hole isn't spare. It's a *heel lock*, and it stops your foot sliding.",
+   "anim": "anims/lace-hole-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/lace-hole-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Lace up and test it. Give this a like, send it to your running buddy, and subscribe for a new *why* daily.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your champagne cork wears a tiny steel cage"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "chime",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Extra hole on running shoes: what it's for #shorts",
+  "description": "That extra hole at the top of your trainers is for a heel lock, also called a runner's loop. Your laces grip the middle of your foot, but the opening round your ankle stays loose, so your heel can lift and rub with every step, and that rubbing causes blisters. Thread each lace straight up into the extra hole on the same side to make a small loop, pass each lace through the opposite loop and pull: the collar closes round your ankle like a hoodie drawstring, and your heel stays put.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your champagne cork wears a tiny steel cage\n\nSources: Gear Patrol, Coach, Advnture, ASICS, Mental Floss\nAnimation made in code\n#shorts #running #howitworks",
+  "tags": [
+   "extra hole on running shoes",
+   "heel lock lacing",
+   "runner's loop",
+   "runner's knot",
+   "lace lock",
+   "trainers",
+   "sneakers",
+   "heel slip",
+   "blisters",
+   "how it works",
+   "everyday science"
+  ]
+ },
+ "instagram": {
+  "caption": "Extra hole on running shoes: your trainers have one at the top, and you've probably never used it 👟\nIt's for heel lock lacing, the runner's loop: a little loop each side, each lace through the opposite loop, pull, and the collar closes round your ankle so your heel stops slipping and rubbing.\nSend this to the friend who always gets heel blisters. Like and follow for a new \"why\" every day.\n\nSources: Gear Patrol, Coach, Advnture, ASICS, Mental Floss\nAnimation made in code\n#ohthatswhy #running #sneakers #didyouknow #howitworks\n\nNext video: Why your champagne cork wears a tiny steel cage"
+ },
+ "facebook": {
+  "description": "Extra hole on running shoes, explained: That extra hole at the top of your trainers is for a heel lock, also called a runner's loop. Your laces grip the middle of your foot, but the opening round your ankle stays loose, so your heel can lift and rub with every step, and that rubbing causes blisters. Thread each lace straight up into the extra hole on the same side to make a small loop, pass each lace through the opposite loop and pull: the collar closes round your ankle like a hoodie drawstring, and your heel stays put. Send this to the friend who always gets heel blisters. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your champagne cork wears a tiny steel cage"
+ },
+ "next": {
+  "topic": "why your champagne cork wears a tiny steel cage: the bubbles dissolved in the wine push out at several times the air pressure, so the cork is a loaded spring; makers once tied corks down with string by hand; Adolphe Jacquesson patented a metal cap under the ties in 1844 and wire cages followed; the loop opens with about six half-turns (tradition)",
+  "title": "Why your champagne cork wears a tiny steel cage",
+  "pitch": "curious-2026-12-28#1"
+ }
+}

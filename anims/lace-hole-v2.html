@@ -1,0 +1,312 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Why your trainers have one extra lace hole at the top: it's for a heel lock (runner's loop).
+// Your heel can lift and rub inside the shoe (blisters); laces grip the middle of the foot, the
+// ankle opening stays loose; thread each lace straight up into the extra hole (no crossing) to make
+// a loop each side, pass each end through the opposite loop and pull: the collar cinches round the
+// ankle like a hoodie drawstring, so the heel stays put. params.shot:
+//  "hook"     side view, shoe BIG: eyelets light up one by one (HOLES USED 1..6), the 7th glows orange, empty
+//  "heel"     X-ray side view: the foot rolls, the heel lifts out of the heel cup, gap glows, STEPS counter
+//  "rub"      close-up heel cross-section: heel slides up/down against the lining, heat builds, RUBBING bar
+//  "grip"     top view: lace tension lines glow on the midfoot (TIGHT), the ankle opening wobbles (LOOSE)
+//  "catch"    top view close-up: a blue lace tries to cross over, gets crossed out; orange goes straight up
+//  "loop"     top view close-up: both laces thread straight up into the extra holes, loops form each side
+//  "cross"    top view close-up: each end passes through the opposite loop and pulls; loops shrink
+//  "hoodie"   comparison: a hood's drawstring pulls and the face opening closes, the shoe collar closes too
+//  "payoff"   side view, the foot walks; the heel lock glows and the heel stays down: SLIP bar drains to zero
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,counter,drawArrow,shade,clamp,rnd}=K;
+const TAU=Math.PI*2;
+const UP='#3d4f7c', UP2='#22304f', LACE='#e9eef8';
+
+// ---------- helpers ----------
+function bezPts(p0,p1,p2,p3,n){const o=[];for(let i=0;i<=n;i++){const u=i/n,a=(1-u)**3,b=3*u*(1-u)**2,c=3*u*u*(1-u),d=u**3;
+  o.push([a*p0[0]+b*p1[0]+c*p2[0]+d*p3[0],a*p0[1]+b*p1[1]+c*p2[1]+d*p3[1]])}return o}
+function partial(pts,k){ // first k (0..1, by length) of a polyline
+  if(k>=1)return pts;if(k<=0)return [pts[0]];
+  let L=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L+=l}
+  let want=L*k;const o=[pts[0]];for(let i=1;i<pts.length;i++){if(want>=seg[i-1]){o.push(pts[i]);want-=seg[i-1]}else{const f=want/seg[i-1];o.push([lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)]);break}}
+  return o;
+}
+function lace(pts,col,w,glowIt){ // a round, shaded lace
+  if(pts.length<2)return;
+  const path=()=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]))};
+  x.lineCap='round';x.lineJoin='round';
+  x.strokeStyle='rgba(0,0,0,0.55)';x.lineWidth=w+8;path();x.stroke();
+  const f=()=>{x.strokeStyle=col;x.lineWidth=w;path();x.stroke()};
+  glowIt?glow(col,30,f):f();
+  x.strokeStyle='rgba(255,255,255,0.45)';x.lineWidth=w*0.28;x.save();x.translate(-w*0.18,-w*0.18);path();x.stroke();x.restore();
+}
+function eyelet(px,py,r,state,t){ // state 0 dark, 1 lit (good), 2 key glow
+  shadow(()=>{const g=x.createRadialGradient(px-r*0.4,py-r*0.4,2,px,py,r*1.3);g.addColorStop(0,'#e6ecf8');g.addColorStop(1,'#5d6b8e');x.fillStyle=g;x.beginPath();x.arc(px,py,r*1.25,0,TAU);x.fill()},10,4);
+  x.fillStyle='#05070d';x.beginPath();x.arc(px,py,r*0.68,0,TAU);x.fill();
+  if(state===1)glow(C.good,22,()=>{x.strokeStyle=C.good;x.lineWidth=5;x.beginPath();x.arc(px,py,r*1.35,0,TAU);x.stroke()});
+  if(state===2){glow(C.key,40,()=>{x.strokeStyle=C.key;x.lineWidth=7;x.beginPath();x.arc(px,py,r*1.4,0,TAU);x.stroke()});
+    x.fillStyle=`rgba(255,155,47,${0.35+0.25*Math.sin(t*6)})`;x.beginPath();x.arc(px,py,r*0.68,0,TAU);x.fill()}
+}
+function bar(caption,v,px,py,w,col,t,at){
+  label(caption,px,py-66,64,C.ink,t,at);
+  if(t<at)return;
+  x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(px-w/2,py-17,w,34,17);x.fill();
+  glow(col,24,()=>{x.fillStyle=col;x.beginPath();x.roundRect(px-w/2,py-17,Math.max(34,w*clamp(v)),34,17);x.fill()});
+}
+
+// ---------- side view (toe left, heel right) ----------
+const LA=[470,950], LB=[690,775];
+const LD=[(LB[0]-LA[0])/281,(LB[1]-LA[1])/281], LN=[0.623,0.783];
+const EYE=[...Array(6)].map((_,i)=>[LA[0]+LD[0]*(30+i*42)+LN[0]*30,LA[1]+LD[1]*(30+i*42)+LN[1]*30]);
+const EXTRA=[LA[0]+LD[0]*272+LN[0]*50,LA[1]+LD[1]*272+LN[1]*50];
+function upperPath(cin){ // cin: collar cinch 0..1 (opening pulls down/in)
+  const c=cin||0;
+  x.beginPath();x.moveTo(150,1185);
+  x.bezierCurveTo(95,1170,100,1070,210,1045);
+  x.bezierCurveTo(330,1015,420,990,470,950);
+  x.lineTo(690,775);
+  x.bezierCurveTo(740,745+c*10,790,800+c*14,850,790+c*10);
+  x.bezierCurveTo(900,780,925,738,950,728);
+  x.bezierCurveTo(1000,820,1000,1050,975,1185);x.closePath();
+}
+function sole(){
+  shadow(()=>{const g=x.createLinearGradient(0,1170,0,1250);g.addColorStop(0,'#9aa3bd');g.addColorStop(1,'#4c5574');x.fillStyle=g;x.beginPath();x.roundRect(100,1165,905,80,[30,30,40,44]);x.fill()},40,26);
+  x.fillStyle='#1a2034';x.beginPath();x.roundRect(110,1230,885,30,14);x.fill();
+  x.strokeStyle='rgba(0,0,0,0.18)';x.lineWidth=3;for(let i=0;i<9;i++){x.beginPath();x.moveTo(180+i*95,1185);x.lineTo(160+i*95,1225);x.stroke()}
+}
+function foot(alpha){
+  x.save();x.globalAlpha=alpha;
+  const g=x.createLinearGradient(300,600,950,1160);g.addColorStop(0,'rgba(190,212,250,0.6)');g.addColorStop(1,'rgba(120,160,225,0.55)');
+  x.fillStyle=g;x.beginPath();
+  x.moveTo(930,1162);x.bezierCurveTo(985,1150,992,1060,968,1000);x.bezierCurveTo(950,950,935,800,930,560);
+  x.lineTo(790,560);x.bezierCurveTo(790,700,790,790,770,830);x.bezierCurveTo(720,880,560,930,420,1000);
+  x.bezierCurveTo(330,1040,240,1060,200,1085);x.bezierCurveTo(165,1105,168,1158,205,1162);x.closePath();
+  // fade the leg out at the top
+  glow('rgba(140,190,255,0.6)',24,()=>x.fill());
+  x.strokeStyle='rgba(235,245,255,0.9)';x.lineWidth=5;x.stroke();
+  const fade=x.createLinearGradient(0,560,0,700);fade.addColorStop(0,'rgba(17,26,51,1)');fade.addColorStop(1,'rgba(17,26,51,0)');x.fillStyle=fade;x.fillRect(770,540,180,170);
+  // ankle bone, toes, heel pad
+  x.fillStyle='rgba(255,255,255,0.55)';x.beginPath();x.arc(865,880,26,0,TAU);x.fill();
+  x.strokeStyle='rgba(120,150,210,0.8)';x.lineWidth=4;for(let i=0;i<4;i++){x.beginPath();x.arc(225+i*34,1110-i*8,22,-1.2,0.6);x.stroke()}
+  x.fillStyle='rgba(255,255,255,0.35)';x.beginPath();x.ellipse(915,1110,48,38,0,0,TAU);x.fill();
+  x.restore();
+}
+function shoeSide(t,o){
+  o=o||{};const xr=o.xray||0, cin=o.cinch||0;
+  sole();
+  // heel cup / insole line (seen in x-ray)
+  const ug=x.createLinearGradient(200,800,900,1180);ug.addColorStop(0,'#55699e');ug.addColorStop(0.5,UP);ug.addColorStop(1,UP2);
+  x.save();x.globalAlpha=1-0.6*xr;
+  shadow(()=>{x.fillStyle=ug;upperPath(cin);x.fill()},40,20);
+  // panels + stitching
+  x.save();upperPath(cin);x.clip();
+  x.fillStyle='rgba(255,255,255,0.07)';x.beginPath();x.moveTo(560,1180);x.bezierCurveTo(640,1000,760,920,1000,900);x.lineTo(1000,1180);x.fill();
+  x.fillStyle='rgba(0,0,0,0.18)';x.beginPath();x.moveTo(880,1180);x.bezierCurveTo(900,1000,930,850,960,720);x.lineTo(1010,720);x.lineTo(1010,1180);x.fill();
+  x.setLineDash([10,10]);x.strokeStyle='rgba(255,255,255,0.22)';x.lineWidth=3;
+  x.beginPath();x.moveTo(575,1180);x.bezierCurveTo(655,1010,770,935,1000,915);x.stroke();
+  x.beginPath();x.moveTo(230,1060);x.bezierCurveTo(260,1120,240,1160,230,1180);x.stroke();x.setLineDash([]);
+  // swoosh-free sheen
+  const sh=x.createLinearGradient(0,800,0,1100);sh.addColorStop(0,'rgba(255,255,255,0.16)');sh.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sh;x.fillRect(100,700,950,250);
+  x.restore();
+  // collar padding
+  x.strokeStyle='#18213a';x.lineWidth=22;x.lineCap='round';x.beginPath();x.moveTo(700,770);x.bezierCurveTo(745,748+cin*10,790,800+cin*14,850,790+cin*10);x.bezierCurveTo(900,780,925,740,948,730);x.stroke();
+  x.restore();
+  if(xr>0){glow(C.cool,18,()=>{x.strokeStyle=`rgba(150,200,255,${0.85*xr})`;x.lineWidth=6;upperPath(cin);x.stroke()})}
+  // tongue
+  x.save();x.globalAlpha=1-0.5*xr;
+  const tg=x.createLinearGradient(480,700,700,960);tg.addColorStop(0,'#6b7fb5');tg.addColorStop(1,'#33426a');x.fillStyle=tg;
+  x.beginPath();x.moveTo(470-LN[0]*6,950-LN[1]*6);x.lineTo(470-LN[0]*40,950-LN[1]*40);x.lineTo(660,715);x.quadraticCurveTo(700,690,725,712);x.lineTo(700,780);x.closePath();x.fill();
+  x.restore();
+  // eyelets + laces crossing over the tongue
+  for(let i=0;i<6;i++){const e=EYE[i];
+    if(i<5){const n=EYE[i+1];lace([[e[0],e[1]],[ (e[0]+n[0])/2-LN[0]*44,(e[1]+n[1])/2-LN[1]*44 ]],LACE,13)}
+    eyelet(e[0],e[1],13,(o.lit||0)>i?1:0,t);}
+  eyelet(EXTRA[0],EXTRA[1],14,o.extraGlow?2:0,t);
+  // heel-lock loop on the side (payoff)
+  if(o.lock>0){const top=EYE[5];const pts=bezPts([top[0],top[1]],[top[0]+40,top[1]+60],[EXTRA[0]+10,EXTRA[1]+40],[EXTRA[0],EXTRA[1]],18);lace(partial(pts,o.lock),C.key,18,true)}
+  // bow + dangling ends
+  const sw=Math.sin(t*3)*(o.swing===undefined?1:o.swing);
+  const bx=EYE[5][0]-LN[0]*70, by=EYE[5][1]-LN[1]*70;
+  lace(bezPts([bx,by],[bx-70,by-60],[bx-110,by+10],[bx,by],14),LACE,12);
+  lace(bezPts([bx,by],[bx+60,by-80],[bx+110,by-10],[bx,by],14),LACE,12);
+  lace(bezPts([bx,by],[bx-20,by+60],[bx-40+sw*30,by+120],[bx-70+sw*50,by+175],12),LACE,11);
+  lace(bezPts([bx,by],[bx+10,by+60],[bx+20+sw*35,by+130],[bx+sw*55,by+190],12),LACE,11);
+}
+
+// ---------- top view (toe up, heel down) ----------
+const TCX=540;
+const ROW=[...Array(6)].map((_,i)=>700+i*60);  // y of each eyelet row
+const EXY=1068, EXX=100, RX=82;               // extra hole row
+function shoeTop(t,o){
+  o=o||{};const cin=o.cinch||0, wob=o.wobble||0;
+  // outline
+  const hw=y=>y<520?0:(y<640?lerp(110,190,out((y-520)/120)):(y<1000?lerp(190,150,(y-640)/360):lerp(150,145-cin*18,(y-1000)/250)));
+  const L=[],R=[];for(let y=470;y<=1300;y+=10){const w=y<520?Math.sqrt(Math.max(0,1-Math.pow((520-y)/50,2)))*110:hw(y);L.push([TCX-w,y]);R.push([TCX+w,y])}
+  const heelR=145-cin*18;
+  const outline=()=>{x.beginPath();L.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.arc(TCX,1300,heelR,Math.PI,0,true);for(let i=R.length-1;i>=0;i--)x.lineTo(R[i][0],R[i][1]);x.closePath()};
+  shadow(()=>{x.fillStyle='#69738f';outline();x.lineWidth=36;x.strokeStyle='#7d87a3';x.stroke();x.fill()},50,30);
+  const g=x.createLinearGradient(TCX-200,0,TCX+200,0);g.addColorStop(0,UP2);g.addColorStop(0.5,'#4e649a');g.addColorStop(1,UP2);
+  x.fillStyle=g;outline();x.fill();
+  x.strokeStyle='rgba(255,255,255,0.18)';x.lineWidth=3;x.setLineDash([10,10]);x.beginPath();x.arc(TCX,560,90,Math.PI*1.05,Math.PI*1.95);x.stroke();x.setLineDash([]);
+  // ankle opening (collar)
+  const crx=(104-cin*30)+Math.sin(t*7)*wob*10, cry=96-cin*18;
+  shadow(()=>{x.fillStyle='#161d33';x.beginPath();x.ellipse(TCX,1200,crx+22,cry+20,0,0,TAU);x.fill()},20,8);
+  const ig=x.createRadialGradient(TCX,1180,10,TCX,1200,crx);ig.addColorStop(0,'#3a2e2a');ig.addColorStop(1,'#0a0c14');
+  x.fillStyle=ig;x.beginPath();x.ellipse(TCX,1200,crx,cry,0,0,TAU);x.fill();
+  if(o.collarCol){glow(o.collarCol,34,()=>{x.strokeStyle=o.collarCol;x.lineWidth=9;x.beginPath();x.ellipse(TCX,1200,crx+22,cry+20,0,0,TAU);x.stroke()})}
+  // tongue
+  const tg=x.createLinearGradient(TCX-60,0,TCX+60,0);tg.addColorStop(0,'#55699e');tg.addColorStop(0.5,'#7d91c6');tg.addColorStop(1,'#55699e');
+  x.fillStyle=tg;x.beginPath();x.roundRect(TCX-62,640,124,440,30);x.fill();
+  // eyelets
+  ROW.forEach(y=>{eyelet(TCX-RX,y,12,0,t);eyelet(TCX+RX,y,12,0,t)});
+  eyelet(TCX-EXX+cin*10,EXY,13,o.extraGlow?2:0,t);eyelet(TCX+EXX-cin*10,EXY,13,o.extraGlow?2:0,t);
+  // criss-cross laces up to row 5
+  const tens=o.tension||0;
+  for(let i=0;i<5;i++){
+    const a=[[TCX-RX,ROW[i]],[TCX+RX,ROW[i+1]]], b=[[TCX+RX,ROW[i]],[TCX-RX,ROW[i+1]]];
+    const col=tens>0&&i<5?`rgb(${lerp(233,67,tens)},${lerp(238,227,tens)},${lerp(248,154,tens)})`:LACE;
+    lace(a,col,12,tens>0.5);lace(b,col,12,tens>0.5);}
+  lace([[TCX-RX,ROW[0]],[TCX+RX,ROW[0]]],LACE,12);
+}
+function topLoopPts(side,bulge){ // the loop from row 5 up into the extra hole, on the outside
+  const s=side, ax=TCX+s*RX, ay=ROW[5], bx=TCX+s*EXX, by=EXY;
+  return bezPts([ax,ay],[ax+s*bulge,ay+8],[bx+s*bulge,by-8],[bx,by],20);
+}
+
+// ---------- shots ----------
+const SHOTS={
+hook(t,d){
+  const n=Math.min(6,Math.floor(prog(t,0.15*d,0.6*d)*6.999)), ex=true;
+  frame(t,[{t:0,x:EXTRA[0]-10,y:EXTRA[1]+40,z:2.6},{t:0.5*d,x:620,y:960,z:1.35},{t:d,x:EXTRA[0]-10,y:EXTRA[1]+60,z:1.85}],()=>{
+    x.save();x.translate(560,1200);x.rotate(Math.sin(t*1.6)*0.02);x.translate(-560,-1200);
+    shoeSide(t,{lit:n,extraGlow:ex});
+    x.restore();
+    if(ex)pulseRing(EXTRA[0],EXTRA[1],34,t,C.key);
+  },()=>{counter('HOLES USED',n,'',300,500,t,0.15*d,C.good);
+    label(t<0.65*d?'EXTRA HOLE?':'NEVER USED',540,1270,104,C.key,t,t<0.65*d?-1:0.65*d);});
+},
+heel(t,d){
+  const cyc=t*1.6, lift=Math.max(0,Math.sin(cyc*Math.PI))*ease(prog(t,0.1*d,0.3*d)), steps=Math.floor(cyc+0.5);
+  frame(t,[{t:0,x:700,y:1000,z:1.15},{t:0.5*d,x:780,y:1030,z:1.3},{t:d,x:840,y:1060,z:1.45}],()=>{
+    shoeSide(t,{xray:0.55,swing:0.4});
+    const a=-0.095*lift;
+    x.save();x.translate(200,1158);x.rotate(a);x.translate(-200,-1158);foot(1);x.restore();
+    // gap under the heel
+    const gy=1160-Math.sin(-a)*740;
+    if(lift>0.15){x.save();x.globalCompositeOperation='lighter';const gg=x.createLinearGradient(0,gy,0,1162);gg.addColorStop(0,'rgba(255,155,47,0.0)');gg.addColorStop(1,`rgba(255,155,47,${0.7*lift})`);
+      x.fillStyle=gg;x.fillRect(800,gy-10,190,1172-gy);x.restore();
+      glow(C.key,30,()=>{x.strokeStyle=C.key;x.lineWidth=6;x.setLineDash([12,10]);x.beginPath();x.moveTo(820,1160);x.lineTo(985,1160);x.stroke();x.setLineDash([])});
+      drawArrow(1010,1150,1010,1150-lift*120-40,1,0,1,C.key,10);}
+  },()=>{counter('STEPS',steps,'',820,520,t,0.05*d,C.ink);
+    if(t>0.3*d)label('HEEL LIFTS, SHOE STAYS',540,1270,80,C.key,t,0.3*d)});
+},
+rub(t,d){
+  const heat=ease(prog(t,0.1*d,0.85*d)), bl=ease(prog(t,0.7*d,0.95*d)), y=Math.sin(t*7)*38*(0.5+0.5*heat);
+  frame(t,[{t:0,x:560,y:900,z:1.0},{t:d,x:600,y:950,z:1.22}],()=>{
+    // heel counter wall (cross-section)
+    shadow(()=>{const g=x.createLinearGradient(700,0,860,0);g.addColorStop(0,'#5a6fa6');g.addColorStop(1,'#1c2742');x.fillStyle=g;x.beginPath();x.moveTo(700,520);x.quadraticCurveTo(760,520,780,600);x.lineTo(830,1200);x.quadraticCurveTo(760,1290,300,1290);x.lineTo(300,1220);x.quadraticCurveTo(700,1220,720,1170);x.lineTo(690,600);x.closePath();x.fill()},40,20);
+    x.fillStyle='#2b3555';x.beginPath();x.roundRect(260,1240,600,90,30);x.fill();
+    // lining strip glows with heat
+    glow(C.key,60*heat,()=>{x.strokeStyle=`rgb(${lerp(90,255,heat)},${lerp(110,155,heat)},${lerp(160,47,heat)})`;x.lineWidth=16;x.beginPath();x.moveTo(694,620);x.lineTo(722,1160);x.stroke()});
+    // heel (x-ray foot)
+    x.save();x.translate(0,y);
+    const fg=x.createRadialGradient(560,900,40,600,960,360);fg.addColorStop(0,'rgba(190,215,255,0.85)');fg.addColorStop(1,'rgba(110,150,215,0.65)');
+    x.fillStyle=fg;x.beginPath();x.moveTo(520,520);x.lineTo(660,520);x.bezierCurveTo(670,760,700,900,705,1030);x.bezierCurveTo(710,1150,640,1200,520,1205);x.lineTo(280,1205);x.lineTo(280,1010);x.bezierCurveTo(420,980,510,800,520,520);x.fill();
+    x.strokeStyle='rgba(230,240,255,0.7)';x.lineWidth=4;x.stroke();
+    x.fillStyle='rgba(240,248,255,0.35)';x.beginPath();x.ellipse(600,1080,70,95,0.2,0,TAU);x.fill();
+    x.restore();
+    // heat sparks
+    const r=rnd(11);x.save();x.globalCompositeOperation='lighter';
+    for(let i=0;i<24*heat;i++){const sy=700+r()*420, ph=(t*2+r())%1;x.fillStyle=`rgba(255,${150+r()*80},60,${(1-ph)*0.8})`;x.beginPath();x.arc(700+ph*90+r()*10,sy-ph*40,3+r()*4,0,TAU);x.fill()}
+    x.restore();
+    // blister swelling at the end
+    if(bl>0){shadow(()=>{const bg=x.createRadialGradient(690,940,4,700,950,44*bl);bg.addColorStop(0,'rgba(255,240,220,0.95)');bg.addColorStop(1,'rgba(255,170,110,0.7)');x.fillStyle=bg;x.beginPath();x.ellipse(694,950+y,30*bl,46*bl,0,0,TAU);x.fill()},16,4);}
+  },()=>{bar('RUBBING',heat,330,560,420,heat>0.6?C.key:C.cool,t,0.05*d);
+    if(bl>0.3)label('BLISTER',330,1250,104,C.key,t,0.72*d)});
+},
+grip(t,d){
+  const tens=ease(prog(t,0.05*d,0.35*d)), pan=ease(prog(t,0.4*d,0.7*d));
+  frame(t,[{t:0,x:540,y:860,z:1.2},{t:0.4*d,x:540,y:880,z:1.28},{t:0.75*d,x:540,y:1120,z:1.35},{t:d,x:540,y:1140,z:1.45}],()=>{
+    shoeTop(t,{tension:tens,wobble:pan,collarCol:pan>0.3?C.cool:null});
+    for(let i=0;i<5;i++){const y=ROW[i]+30,k=tens;drawArrow(TCX-260,y,TCX-200,y,k,0,1,C.good,8);drawArrow(TCX+260,y,TCX+200,y,k,0,1,C.good,8)}
+  },()=>{if(t<0.55*d){label('TIGHT',540,440,104,C.good,t,0.15*d,'rgba(7,11,22,0.82)');bar('',tens,540,1312,380,C.good,t,0.1*d)}
+    else{label('LOOSE',540,440,104,C.cool,t,0.55*d,'rgba(7,11,22,0.82)');bar('',0.18+0.04*Math.sin(t*5),540,1312,380,C.cool,t,0.55*d)}});
+},
+catch(t,d){
+  const g1=ease(prog(t,0.05*d,0.35*d)), xk=ease(prog(t,0.38*d,0.5*d)), fade=1-ease(prog(t,0.52*d,0.62*d)), g2=ease(prog(t,0.62*d,0.92*d));
+  frame(t,[{t:0,x:540,y:1000,z:1.55},{t:0.5*d,x:540,y:1020,z:1.75},{t:d,x:470,y:1030,z:1.95}],()=>{
+    shoeTop(t,{extraGlow:g2>0.9});
+    // wrong: across to the other side
+    if(fade>0){x.save();x.globalAlpha=fade;const pts=bezPts([TCX-RX,ROW[5]],[TCX,ROW[5]-10],[TCX+40,EXY-20],[TCX+EXX,EXY],18);lace(partial(pts,g1),C.cool,16,true);
+      if(xk>0)glow(C.bad,30,()=>{x.strokeStyle=C.bad;x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(TCX-60,ROW[5]-20);x.lineTo(lerp(TCX-60,TCX+60,xk),lerp(ROW[5]-20,EXY+30,xk));x.moveTo(TCX+60,ROW[5]-20);x.lineTo(lerp(TCX+60,TCX-60,xk),lerp(ROW[5]-20,EXY+30,xk));x.stroke()});
+      x.restore()}
+    // right: straight up, same side
+    if(g2>0)lace(partial(topLoopPts(-1,10),g2),C.key,12,true);
+  },()=>{if(t<0.55*d)label("DON'T CROSS",540,440,104,C.bad,t,0.3*d,'rgba(7,11,22,0.82)');else label('SAME SIDE',540,440,104,C.key,t,0.6*d,'rgba(7,11,22,0.82)')});
+},
+loop(t,d){
+  const bul=56, a=ease(prog(t,0.02*d,0.4*d)), b=ease(prog(t,0.35*d,0.72*d));
+  frame(t,[{t:0,x:470,y:1030,z:1.85},{t:0.45*d,x:540,y:1030,z:1.6},{t:d,x:610,y:1040,z:1.8}],()=>{
+    shoeTop(t,{extraGlow:true});
+    lace(partial(topLoopPts(-1,bul*a),a),C.key,12,true);
+    lace(partial(topLoopPts(1,bul*b),b),C.key,12,true);
+    if(a>0.98)pulseRing(TCX-RX-bul*0.75,(ROW[5]+EXY)/2,30,t,C.key2);
+    if(b>0.98)pulseRing(TCX+RX+bul*0.75,(ROW[5]+EXY)/2,30,t,C.key2);
+  },()=>{label('LOOP',190,1180,96,C.key,t,0.3*d,'rgba(7,11,22,0.82)');label('LOOP',890,1180,96,C.key,t,0.7*d,'rgba(7,11,22,0.82)');
+    label('LOOPS: '+((a>0.98?1:0)+(b>0.98?1:0)),540,440,96,C.key2,t,0.05*d,'rgba(7,11,22,0.82)')});
+},
+cross(t,d){
+  const th=ease(prog(t,0.02*d,0.45*d)), pull=ease(prog(t,0.5*d,0.9*d)), bul=lerp(56,14,pull);
+  frame(t,[{t:0,x:540,y:1030,z:1.65},{t:0.5*d,x:540,y:1060,z:1.55},{t:d,x:540,y:1110,z:1.35}],()=>{
+    shoeTop(t,{extraGlow:true,cinch:pull*0.6,collarCol:pull>0.2?C.key:null});
+    lace(topLoopPts(-1,bul),C.key,12,true);lace(topLoopPts(1,bul),C.key,12,true);
+    // each end crosses to the opposite loop and gets pulled down
+    for(const s of [-1,1]){const lx=TCX-s*(RX+bul*0.75), ly=(ROW[5]+EXY)/2;
+      const endY=lerp(ly-20,ly-150,pull);
+      const pts=bezPts([TCX+s*EXX,EXY],[TCX+s*20,EXY+30],[lx+s*10,ly+40],[lx,ly],16).concat(bezPts([lx,ly],[lx-s*10,ly-40],[lx-s*30,endY+30],[lx-s*40+s*0,endY],10).slice(1));
+      lace(partial(pts,th),LACE,11,false);
+      if(pull>0)drawArrow(lx-s*40,ly-40,lx-s*40,ly-160,pull,0,0.6,C.key2,8);}
+  },()=>{if(t<0.5*d)label('OPPOSITE LOOP',540,440,88,C.ink,t,0.1*d,'rgba(7,11,22,0.82)');else label('PULL TIGHT',540,440,96,C.key,t,0.5*d,'rgba(7,11,22,0.82)');bar('',pull,540,1312,380,C.key,t,0.5*d)});
+},
+hoodie(t,d){
+  const k=0.55*ease(prog(t,0.05*d,0.4*d))+0.45*ease(prog(t,0.5*d,0.85*d))-0.12*Math.sin(prog(t,0.38*d,0.55*d)*Math.PI);
+  frame(t,[{t:0,x:500,y:880,z:0.95},{t:0.5*d,x:560,y:900,z:1.06},{t:d,x:580,y:910,z:1.12}],()=>{
+    // hood (front view)
+    const hx=360,hy=820;
+    shadow(()=>{const g=x.createLinearGradient(0,hy+200,0,hy+460);g.addColorStop(0,'#3a4b80');g.addColorStop(1,'#1a2440');x.fillStyle=g;x.beginPath();x.moveTo(hx-200,hy+220);x.bezierCurveTo(hx-330,hy+250,hx-360,hy+340,hx-360,hy+440);x.lineTo(hx+360,hy+440);x.bezierCurveTo(hx+360,hy+340,hx+330,hy+250,hx+200,hy+220);x.closePath();x.fill()},40,20);
+    shadow(()=>{const g=x.createRadialGradient(hx-60,hy-120,20,hx,hy,330);g.addColorStop(0,'#7488c2');g.addColorStop(1,'#26335a');x.fillStyle=g;x.beginPath();x.moveTo(hx-230,hy+260);x.bezierCurveTo(hx-260,hy-120,hx-150,hy-300,hx,hy-300);x.bezierCurveTo(hx+150,hy-300,hx+260,hy-120,hx+230,hy+260);x.closePath();x.fill()},50,30);
+    const rx=lerp(150,84,k), ry=lerp(190,112,k);
+    x.fillStyle='#0a0d18';x.beginPath();x.ellipse(hx,hy+10,rx,ry,0,0,TAU);x.fill();
+    {const fg=x.createRadialGradient(hx-20,hy-20,10,hx,hy+10,110);fg.addColorStop(0,'#e1ecff');fg.addColorStop(1,'#8fb3e8');x.fillStyle=fg;x.beginPath();x.ellipse(hx,hy+14,66,92,0,0,TAU);x.fill();}
+    glow(C.key,30,()=>{x.strokeStyle=C.key;x.lineWidth=12;x.beginPath();x.ellipse(hx,hy+10,rx+14,ry+14,0,0,TAU);x.stroke()});
+    // drawstrings pulled down
+    for(const s of [-1,1]){const sx=hx+s*(rx*0.55), sy=hy+10+ry*0.85;const sw=Math.sin(t*4+s)*18;lace([[sx,sy],[sx+s*10+sw,sy+100+150*k]],LACE,12);
+      x.fillStyle='#c4cde4';x.beginPath();x.roundRect(sx+s*10+sw-10,sy+90+150*k,20,40,6);x.fill();}
+    // the shoe collar, closing the same way
+    const cx=790,cy=900, crx=lerp(135,62,k), cry=lerp(120,56,k);
+    shadow(()=>{const g=x.createRadialGradient(cx-40,cy-40,10,cx,cy,220);g.addColorStop(0,'#5a6fa6');g.addColorStop(1,'#1c2742');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,190,175,0,0,TAU);x.fill()},40,20);
+    x.fillStyle='#0a0d18';x.beginPath();x.ellipse(cx,cy,crx,cry,0,0,TAU);x.fill();
+    {const ag=x.createRadialGradient(cx-20,cy-20,5,cx,cy,80);ag.addColorStop(0,'#e1ecff');ag.addColorStop(1,'#8fb3e8');x.fillStyle=ag;x.beginPath();x.ellipse(cx,cy,54,48,0,0,TAU);x.fill();}
+    glow(C.key,30,()=>{x.strokeStyle=C.key;x.lineWidth=12;x.beginPath();x.ellipse(cx,cy,crx+14,cry+14,0,0,TAU);x.stroke()});
+    for(const s of [-1,1])drawArrow(cx+s*200,cy,cx+s*(crx+40),cy,k,0,0.5,C.key2,8);
+    label('=',590,880,120,C.ink,t,0.3*d);
+  },()=>{label('HOODIE',300,1280,96,C.ink,t,0.05*d);label('ANKLE',790,1280,96,C.key,t,0.25*d);bar('OPENING',1-k*0.6,540,480,420,C.key,t,0.1*d)});
+},
+payoff(t,d){
+  const lock=ease(prog(t,0.36*d,0.55*d)), cyc=t*1.4, roll=Math.max(0,Math.sin(cyc*Math.PI));
+  const slip=lerp(1,0,ease(prog(t,0.45*d,0.65*d)));
+  frame(t,[{t:0,x:760,y:1000,z:1.25},{t:0.4*d,x:800,y:1020,z:1.3},{t:0.6*d,x:EXTRA[0],y:EXTRA[1]+110,z:1.55},{t:d,x:640,y:990,z:1.15}],()=>{
+    const a=-0.07*roll;
+    x.save();x.translate(200,1250);x.rotate(a);x.translate(-200,-1250);
+    shoeSide(t,{xray:0.75,extraGlow:true,lock,cinch:lock,swing:0.4});
+    x.save();x.translate(200,1158);x.rotate(-0.09*roll*slip);x.translate(-200,-1158);foot(0.95);x.restore();
+    if(slip>0.3&&roll>0.3){x.save();x.globalCompositeOperation='lighter';const gg=x.createRadialGradient(930,1140,5,930,1140,120);gg.addColorStop(0,`rgba(255,84,112,${0.8*roll*slip})`);gg.addColorStop(1,'rgba(255,84,112,0)');x.fillStyle=gg;x.fillRect(800,1020,260,240);x.restore()}
+    x.restore();
+    if(lock>0.95)pulseRing(EXTRA[0],EXTRA[1],40,t,C.key);
+    x.save();x.globalCompositeOperation='lighter';for(let i=0;i<10;i++){const an=i/10*TAU+t*0.4,r0=70,r1=150+30*Math.sin(t*3+i);
+      x.strokeStyle=`rgba(255,155,47,${0.28*ease(prog(t,0.6*d,0.9*d))})`;x.lineWidth=9;x.beginPath();x.moveTo(EXTRA[0]+Math.cos(an)*r0,EXTRA[1]+Math.sin(an)*r0);x.lineTo(EXTRA[0]+Math.cos(an)*r1,EXTRA[1]+Math.sin(an)*r1);x.stroke()}x.restore();
+  },()=>{bar('HEEL SLIP',slip,540,500,420,slip>0.4?C.bad:C.good,t,0.1*d);if(t<0.4*d)label('NO LOCK',540,1280,110,C.bad,t,0.05*d);else label('HEEL LOCK',540,1280,118,C.key,t,0.5*d)});
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+window.draw(0,5,{shot:'hook'});
+</script></body></html>

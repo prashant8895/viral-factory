@@ -1,0 +1,183 @@
+{
+ "id": "curious-2026-12-29-champagne-cage",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-29",
+ "slot": "23:30",
+ "bucket": "seen-but-missed",
+ "hook_style": "contradiction",
+ "picture_style": "motion-graphics",
+ "seed": 12292,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "WHY THE *CAGE*?",
+ "keywords": [
+  "champagne cork wire cage",
+  "muselet",
+  "why champagne has a cage"
+ ],
+ "sources": [
+  "https://www.sciencefocus.com/science/how-much-pressure-is-there-in-a-champagne-bottle",
+  "https://physicsworld.com/a/six-secrets-of-champagne/",
+  "https://maisons-champagne.com/en/appellation/stages-in-winemaking/article/the-history-of-the-muselet-and-its-collectable",
+  "https://en.wikipedia.org/wiki/Muselet",
+  "https://en.chalons-tourisme.com/discover/history-and-iconic-landmarks/famous-people-from-chalons/adolphe-jacquesson/"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "curious",
+   "narration": "Why does your champagne cork need a tiny steel cage, when wine corks don't?",
+   "anim": "anims/champagne-cage-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/champagne-cage-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "explain",
+   "delivery": "lean-in",
+   "narration": "Because champagne makes its *bubbles* inside a sealed bottle. Yeast turns sugar into fizz.",
+   "anim": "anims/champagne-cage-v2.html",
+   "anim_params": {
+    "shot": "bubbles"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/champagne-cage-v2.html, shot bubbles)",
+   "motion": "push",
+   "sfx": "bubble",
+   "headline": "MADE *INSIDE*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "That gas can't escape, so it pushes at about *five* times the air around you.",
+   "anim": "anims/champagne-cage-v2.html",
+   "anim_params": {
+    "shot": "pressure"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/champagne-cage-v2.html, shot pressure)",
+   "motion": "push",
+   "sfx": "thump",
+   "headline": "THE *PUSH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "So the cork, squashed tight into the neck, is like a *spring* that wants to fire.",
+   "anim": "anims/champagne-cage-v2.html",
+   "anim_params": {
+    "shot": "spring"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/champagne-cage-v2.html, shot spring)",
+   "motion": "push",
+   "sfx": "boing",
+   "headline": "A *SPRING*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "serious",
+   "narration": "But there's a catch. For years, makers just tied corks down with *string*.",
+   "anim": "anims/champagne-cage-v2.html",
+   "anim_params": {
+    "shot": "string"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/champagne-cage-v2.html, shot string)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "warm",
+   "narration": "In eighteen forty-four, a French merchant named Adolphe Jacquesson patented a metal *cap* under the ties.",
+   "anim": "anims/champagne-cage-v2.html",
+   "anim_params": {
+    "shot": "cap"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/champagne-cage-v2.html, shot cap)",
+   "motion": "push",
+   "sfx": "tick",
+   "headline": "THE *CAP*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "*Steel wire* cages came next. Twist the little loop, and the cage lets go.",
+   "anim": "anims/champagne-cage-v2.html",
+   "anim_params": {
+    "shot": "wire"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/champagne-cage-v2.html, shot wire)",
+   "motion": "push",
+   "sfx": "shimmer",
+   "headline": "THE *CAGE*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So that cage isn't decoration. It's a *lock*, holding a loaded cork until you're ready.",
+   "anim": "anims/champagne-cage-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/champagne-cage-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Popping one this week? Tap like, send this to whoever always opens the bubbly, and subscribe for tomorrow's *why*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "What makes your party popper bang"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "pop",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Champagne cork wire cage: why it's there #shorts",
+  "description": "That little wire cage on a champagne bottle is called a muselet. Champagne gets its bubbles from a second fermentation inside a sealed bottle, where yeast turns sugar into carbon dioxide. With nowhere to go, the gas pushes at about five to six times normal air pressure, so the squashed cork is like a loaded spring. Makers first tied corks down with string; in 1844 Adolphe Jacquesson patented a metal cap under the ties, and steel wire cages followed. Still wine has no fizz pushing on its cork, so it needs no cage.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: What makes your party popper bang\n\nSources: BBC Science Focus, Physics World, Maisons de Champagne, Wikipedia, Châlons Tourisme\nAnimation made in code\n#shorts #champagne #howitworks",
+  "tags": [
+   "champagne cork wire cage",
+   "muselet",
+   "why champagne has a cage",
+   "champagne cork",
+   "champagne pressure",
+   "new year",
+   "how it works",
+   "everyday science"
+  ]
+ },
+ "instagram": {
+  "caption": "Champagne cork wire cage: why does your champagne need one when wine corks don't? 🍾\nHere's why champagne has a cage, called a muselet: it makes its bubbles inside a sealed bottle, so the gas pushes at about five times normal air pressure and the squashed cork is a loaded spring. String came first, then a metal cap (1844), then the steel cage.\nSend this to whoever always opens the bubbly. Like and follow for a new \"why\" every day.\n\nSources: BBC Science Focus, Physics World, Maisons de Champagne, Wikipedia, Châlons Tourisme\nAnimation made in code\n#ohthatswhy #champagne #newyearseve #howitworks #everydayscience\n\nNext video: What makes your party popper bang"
+ },
+ "facebook": {
+  "description": "Champagne cork wire cage, explained: That little wire cage on a champagne bottle is called a muselet. Champagne gets its bubbles from a second fermentation inside a sealed bottle, where yeast turns sugar into carbon dioxide. With nowhere to go, the gas pushes at about five to six times normal air pressure, so the squashed cork is like a loaded spring. Makers first tied corks down with string; in 1844 Adolphe Jacquesson patented a metal cap under the ties, and steel wire cages followed. Still wine has no fizz pushing on its cork, so it needs no cage. Send this to whoever always opens the bubbly. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: What makes your party popper bang"
+ },
+ "next": {
+  "topic": "what makes your party popper bang when you pull the string: a tiny blob of friction-sensitive mix (match-head family) in the base; the string drags a rough strip through it; the rub heats it and it flashes; the hot gas swells and shoves the streamers out, the bang is the gas escaping; like striking a match inside a tiny cardboard bottle",
+  "title": "What makes your party popper bang",
+  "pitch": "curious-2026-12-29#1"
+ }
+}

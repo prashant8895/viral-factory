@@ -1,0 +1,335 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Why your champagne cork wears a tiny steel cage (muselet). Yeast makes the bubbles inside a sealed
+// bottle, the gas pushes at about 5x the air around you, the squashed cork is a loaded spring;
+// makers tied corks with string, Jacquesson patented a metal cap under the ties (1844), steel wire
+// cages followed; twist the loop and it lets go. params.shot:
+//  "hook"     champagne neck BIG, cork trembling under a glowing cage; pull out to a caged-less wine bottle
+//  "bubbles"  cutaway bottle: yeast eats sugar cubes, bubbles stream up and crowd the sealed top (GAS bar)
+//  "pressure" cutaway neck + shoulder: arrows push on glass and cork; INSIDE bar grows to x5 vs AIR x1
+//  "spring"   neck cross-section: cork squeezed (dashed free size), a coil spring compresses, ghost cork wants out
+//  "string"   close-up: hemp string draws itself over the cork and round the lip; cork strains, string taut
+//  "cap"      year counter rolls to 1844, a tin cap drops onto the cork with a bounce, glint sweep
+//  "wire"     steel cage draws on (ring, legs, crown); the loop twists, the cage loosens and lifts
+//  "payoff"   whole bottle, pressure arrows push, the cage glows and snaps shut like a padlock
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,counter,drawArrow,shade,clamp,rnd}=K;
+const TAU=Math.PI*2;
+const LIP=640;                     // y of the bottle's lip (world)
+const GLASS='#1f5a3e', GLASS2='#0b2a1c', CORK='#c99a5e', CORK2='#8a6234', STEEL='#cfd8ea';
+
+// ---------- the bottle ----------
+function bottlePath(cx,s){
+  // neck half-width 46, lip ring 56, shoulder from 900 to 1080, body half-width 200
+  const nw=46*s, bw=200*s, top=LIP;
+  x.beginPath();
+  x.moveTo(cx-nw,top+30);x.lineTo(cx-nw,top+300*s);
+  x.bezierCurveTo(cx-nw,top+420*s,cx-bw,top+430*s,cx-bw,top+560*s);
+  x.lineTo(cx-bw,top+1800);x.lineTo(cx+bw,top+1800);x.lineTo(cx+bw,top+560*s);
+  x.bezierCurveTo(cx+bw,top+430*s,cx+nw,top+420*s,cx+nw,top+300*s);
+  x.lineTo(cx+nw,top+30);x.closePath();
+}
+function bottle(cx,o){
+  o=Object.assign({s:1,col:GLASS,col2:GLASS2,cut:0,level:960,foil:0},o);
+  const s=o.s;
+  shadow(()=>{x.fillStyle='#000';bottlePath(cx,s);x.fill()},70,40);
+  const g=x.createLinearGradient(cx-200*s,0,cx+200*s,0);
+  g.addColorStop(0,shade(o.col,-0.55));g.addColorStop(0.28,shade(o.col,0.18));g.addColorStop(0.42,o.col);g.addColorStop(1,o.col2);
+  x.fillStyle=g;bottlePath(cx,s);x.fill();
+  if(o.cut>0){ // cutaway: see the wine inside
+    x.save();bottlePath(cx,s);x.clip();
+    x.globalAlpha=o.cut;
+    x.fillStyle='rgba(6,14,24,0.86)';x.fillRect(cx-210*s,LIP+20,420*s,2000);
+    const wg=x.createLinearGradient(0,o.level,0,o.level+900);wg.addColorStop(0,'rgba(240,190,95,0.8)');wg.addColorStop(1,'rgba(120,80,25,0.7)');
+    x.fillStyle=wg;x.fillRect(cx-210*s,o.level,420*s,2000);
+    x.fillStyle='rgba(255,240,190,0.9)';x.fillRect(cx-210*s,o.level-3,420*s,6);
+    x.restore();
+    // glass wall edge
+    x.save();x.globalAlpha=o.cut;x.strokeStyle='rgba(120,220,170,0.75)';x.lineWidth=10;bottlePath(cx,s);x.stroke();x.restore();
+  }
+  // highlight streak
+  x.save();bottlePath(cx,s);x.clip();
+  const hg=x.createLinearGradient(cx-150*s,0,cx-90*s,0);hg.addColorStop(0,'rgba(255,255,255,0)');hg.addColorStop(0.5,'rgba(255,255,255,0.28)');hg.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=hg;x.fillRect(cx-150*s,LIP+40,60*s,2000);
+  x.fillStyle='rgba(255,255,255,0.35)';x.fillRect(cx-34*s,LIP+30,9*s,250*s);
+  x.restore();
+  // lip ring
+  const lg=x.createLinearGradient(cx-56*s,0,cx+56*s,0);lg.addColorStop(0,shade(o.col,-0.5));lg.addColorStop(0.35,shade(o.col,0.3));lg.addColorStop(1,shade(o.col,-0.4));
+  x.fillStyle=lg;x.beginPath();x.roundRect(cx-57*s,LIP,114*s,46*s,14*s);x.fill();
+}
+function bubbles(cx,t,o){ // rising bubbles inside the wine
+  o=Object.assign({n:40,top:LIP+60,bot:LIP+1300,half:170,rate:1,alpha:0.8},o);
+  const r=rnd(31);x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<o.n;i++){const bx=cx+(r()*2-1)*o.half, sp=60+r()*120, ph=r();
+    const span=o.bot-o.top, y=o.bot-((ph*span+t*sp*o.rate)%span), rr=3+r()*7;
+    const wx=bx+Math.sin(t*3+i)*6;
+    x.strokeStyle=`rgba(255,250,220,${o.alpha})`;x.lineWidth=2.5;x.beginPath();x.arc(wx,y,rr,0,TAU);x.stroke();
+    x.fillStyle=`rgba(255,255,255,${o.alpha*0.6})`;x.beginPath();x.arc(wx-rr*0.35,y-rr*0.35,rr*0.3,0,TAU);x.fill()}
+  x.restore();
+}
+// cork: mushroom top above the lip, plug inside the neck. lift = px pushed up, jit = tremble
+function cork(cx,o){
+  o=Object.assign({lift:0,jit:0,inside:0,glowIt:false,t:0,squeeze:1},o);
+  const y0=LIP-o.lift+Math.sin(o.t*40)*o.jit;
+  if(o.inside>0){ // the plug inside the neck (cutaway)
+    x.save();x.globalAlpha=o.inside;
+    const pw=44*o.squeeze;
+    const pg=x.createLinearGradient(cx-pw,0,cx+pw,0);pg.addColorStop(0,CORK2);pg.addColorStop(0.4,'#e0b87c');pg.addColorStop(1,CORK2);
+    x.fillStyle=pg;x.beginPath();x.roundRect(cx-pw,y0,pw*2,190,10);x.fill();
+    const r=rnd(5);x.fillStyle='rgba(90,55,20,0.55)';for(let i=0;i<40;i++){x.beginPath();x.arc(cx-pw+r()*pw*2,y0+r()*185,1.5+r()*3,0,TAU);x.fill()}
+    x.restore();
+  }
+  const f=()=>{
+    const g=x.createLinearGradient(cx-66,0,cx+66,0);g.addColorStop(0,CORK2);g.addColorStop(0.35,'#ecc48a');g.addColorStop(1,shade(CORK2,-0.3));
+    x.fillStyle=g;x.beginPath();x.moveTo(cx-50,y0+4);x.lineTo(cx-62,y0-70);x.quadraticCurveTo(cx-66,y0-122,cx,y0-126);x.quadraticCurveTo(cx+66,y0-122,cx+62,y0-70);x.lineTo(cx+50,y0+4);x.closePath();x.fill();
+  };
+  o.glowIt?glow(C.key,40,f):f();
+  const r=rnd(9);x.fillStyle='rgba(90,55,20,0.5)';for(let i=0;i<30;i++){x.beginPath();x.arc(cx-48+r()*96,y0-115+r()*112,1.5+r()*3,0,TAU);x.fill()}
+  return y0;
+}
+function tinCap(cx,ytop,a,glowIt){ // the metal plaque sitting on the cork's crown
+  if(a<=0)return;x.save();x.globalAlpha=a;
+  const f=()=>{const g=x.createLinearGradient(cx-64,0,cx+64,0);g.addColorStop(0,'#7d879c');g.addColorStop(0.35,'#f4f7ff');g.addColorStop(1,'#59627a');
+    x.fillStyle=g;x.beginPath();x.ellipse(cx,ytop+6,64,20,0,0,TAU);x.fill();x.fillRect(cx-64,ytop+6,128,14);x.beginPath();x.ellipse(cx,ytop+20,64,20,0,0,Math.PI);x.fill();
+    x.fillStyle='#ffcf5a';x.beginPath();x.ellipse(cx,ytop+4,30,9,0,0,TAU);x.fill()};
+  glowIt?glow(C.key,36,f):f();x.restore();
+}
+// the steel cage. k = drawn-on 0..1, loose = 0..1 (ring opens, cage rises), col
+function cage(cx,ytop,t,o){
+  o=Object.assign({k:1,loose:0,col:STEEL,glowIt:false,twist:0,w:7},o);
+  const lift=o.loose*90, ringY=LIP+70-lift, ringR=72+o.loose*26;
+  const legs=[-58,-20,20,58];
+  const draw=()=>{
+    x.strokeStyle=o.col;x.lineWidth=o.w;x.lineCap='round';x.lineJoin='round';
+    // ring round the neck (below the lip)
+    const kr=clamp(o.k*3);x.beginPath();x.ellipse(cx,ringY,ringR,18,0,0.05,0.05+kr*(TAU-0.1));x.stroke();
+    // legs from crown down to the ring
+    const kl=clamp(o.k*3-1);
+    for(const L of legs){const top=[cx+L*0.55,ytop-lift],bot=[cx+L*1.18*(ringR/72),ringY+(Math.abs(L)<30?14:6)];
+      const mid=[cx+L*1.15,ytop+50-lift];
+      x.beginPath();x.moveTo(top[0],top[1]);x.quadraticCurveTo(mid[0],mid[1],lerp(top[0],bot[0],1)*kl+top[0]*(1-kl),lerp(top[1],bot[1],kl));x.stroke()}
+    // crown loop over the cap
+    const kc=clamp(o.k*3-2);if(kc>0){x.beginPath();x.ellipse(cx,ytop-2-lift,40,12,0,0,kc*TAU);x.stroke()}
+    // the twist loop hanging from the ring (front left)
+    if(kr>0.9){x.save();x.translate(cx-34,ringY+18);x.rotate(o.twist);
+      x.beginPath();x.ellipse(0,24,11,24,0,0,TAU);x.stroke();x.restore()}
+  };
+  x.save();x.translate(0,0);
+  // dark under-stroke for depth
+  const c0=o.col;o.col='rgba(0,0,0,0.55)';x.save();x.translate(3,4);const w0=o.w;o.w=w0+4;draw();x.restore();o.w=w0;o.col=c0;
+  o.glowIt?glow(C.key,30,draw):draw();
+  // specular dots
+  x.fillStyle='rgba(255,255,255,0.8)';if(o.k>0.9)for(const L of legs){x.beginPath();x.arc(cx+L*0.8,ytop+30-lift,3,0,TAU);x.fill()}
+  x.restore();
+}
+// string ties: k = draw-on, taut = glow of tension
+function strings(cx,ytop,t,k,taut){
+  const sag=6*Math.sin(t*5);const paths=[[[cx-74,LIP+44],[cx-120,ytop+10+sag],[cx+40,ytop-70],[cx+78,LIP+40]],[[cx+70,LIP+50],[cx+110,ytop+20-sag],[cx-60,ytop-60],[cx-76,LIP+30]]];
+  x.lineCap='round';
+  paths.forEach((p,i)=>{
+    const kk=clamp(k*2-i*0.6);if(kk<=0)return;
+    const pts=[];for(let j=0;j<=40*kk;j++){const u=j/40,a=(1-u)**3,b=3*u*(1-u)**2,c=3*u*u*(1-u),d=u**3;
+      pts.push([a*p[0][0]+b*p[1][0]+c*p[2][0]+d*p[3][0],a*p[0][1]+b*p[1][1]+c*p[2][1]+d*p[3][1]])}
+    const path=()=>{x.beginPath();pts.forEach((q,j)=>j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]))};
+    x.strokeStyle='rgba(0,0,0,0.5)';x.lineWidth=22;path();x.stroke();
+    const f=()=>{x.strokeStyle='#a87a45';x.lineWidth=17;path();x.stroke()};
+    taut>0?glow(C.key,30*taut,f):f();
+    x.save();x.setLineDash([7,7]);x.strokeStyle='rgba(230,200,150,0.85)';x.lineWidth=6;x.lineDashOffset=0;path();x.stroke();x.setLineDash([3,9]);x.strokeStyle='rgba(70,40,15,0.9)';x.lineWidth=5;path();x.stroke();x.restore();
+    // frayed end
+    if(kk>=1){const e=pts[pts.length-1];x.strokeStyle='#c9a06a';x.lineWidth=3;for(let f2=0;f2<5;f2++){x.beginPath();x.moveTo(e[0],e[1]);x.lineTo(e[0]+18*Math.cos(f2*0.6+0.8),e[1]+22*Math.sin(f2*0.6+0.8));x.stroke()}}
+  });
+  // wrap round the neck under the lip
+  const kw=clamp(k*2-1);if(kw>0){x.strokeStyle='#a87a45';x.lineWidth=17;x.beginPath();x.ellipse(cx,LIP+48,70,16,0,0,kw*TAU);x.stroke();
+    if(kw>0.95){x.fillStyle='#a87a45';x.beginPath();x.arc(cx+66,LIP+52,14,0,TAU);x.fill()}}
+}
+function upArrows(cx,y,t,k,n,spread,len){ // gas pushing up
+  for(let i=0;i<n;i++){const ax=cx+(i-(n-1)/2)*spread, ph=0.5+0.5*Math.sin(t*6+i);
+    drawArrow(ax,y+len,ax,y+len*(0.35-0.15*ph),t,0,0.01,C.key,10*k+2)}
+}
+function padlock(px,py,s,t,shut){
+  x.save();x.translate(px,py);x.scale(s,s);
+  x.strokeStyle=C.key2;x.lineWidth=18;x.lineCap='round';
+  glow(C.key,30,()=>{x.beginPath();x.arc(0,-40-30*(1-shut),46,Math.PI,0);x.lineTo(46,-40+10*shut);x.moveTo(-46,-40-30*(1-shut));x.lineTo(-46,-10);x.stroke()});
+  const g=x.createLinearGradient(0,-20,0,80);g.addColorStop(0,'#ffcf5a');g.addColorStop(1,'#d9771c');
+  glow(C.key,40,()=>{x.fillStyle=g;x.beginPath();x.roundRect(-70,-20,140,110,22);x.fill()});
+  x.fillStyle='#5a2c08';x.beginPath();x.arc(0,25,14,0,TAU);x.fill();x.fillRect(-6,25,12,34);
+  x.restore();
+}
+
+const CX=540;
+function scrim(){const g=x.createLinearGradient(0,1250,0,1720);g.addColorStop(0,'rgba(5,8,16,0)');g.addColorStop(0.18,'rgba(5,8,16,0.82)');g.addColorStop(0.82,'rgba(5,8,16,0.82)');g.addColorStop(1,'rgba(5,8,16,0)');x.fillStyle=g;x.fillRect(0,1250,W,470)}
+function F(t,cam,scene,hud){frame(t,cam,scene,()=>{scrim();hud&&hud()})}
+function neckGas(cx,t,a){ // glowing gas sparkles trapped in the neck
+  x.save();x.beginPath();x.rect(cx-44,LIP+40,88,300);x.clip();x.globalCompositeOperation='lighter';
+  const r=rnd(13);for(let i=0;i<26;i++){const px=cx-40+r()*80+Math.sin(t*4+i)*8, py=LIP+60+((r()*260+t*(40+r()*60))%260);
+    x.fillStyle=`rgba(255,170,70,${a*(0.25+0.5*r())})`;x.beginPath();x.arc(px,py,3+r()*5,0,TAU);x.fill()}
+  x.restore();
+}
+const SHOTS={
+hook(t,d){
+  const k=ease(prog(t,0,d));
+  F(t,[{t:0,x:560,y:700,z:1.35},{t:0.5*d,x:600,y:690,z:1.45},{t:d,x:540,y:800,z:1.1}],()=>{
+    // wine bottle: plain cork, no cage
+    bottle(330,{s:0.85,col:'#4a1626',col2:'#1c0610'});
+    x.fillStyle='#b0855a';x.beginPath();x.roundRect(330-38,LIP-24,76,34,6);x.fill();
+    // champagne: cork trembling under a glowing cage
+    bottle(720,{cut:0.25,level:LIP+330});
+    bubbles(720,t,{n:30,top:LIP+340,bot:LIP+1100,half:150,alpha:0.55});
+    const yt=cork(720,{t,jit:4+2*Math.sin(t*2),lift:6+8*Math.abs(Math.sin(t*3))})-126;
+    tinCap(720,yt-10,1,false);
+    cage(720,yt-10,t,{glowIt:true,col:'#ffd08a'});
+    pulseRing(720,LIP-60,150,t,C.key);
+    label('NO CAGE',330,LIP-110,66,C.cool,t,-1);
+    label('CAGE',720,LIP-250,70,C.key,t,-1);
+    // a question mark hovering between them
+    const q=back(prog(t,0.45*d,0.7*d));if(q>0){x.save();x.translate(525,LIP-40+8*Math.sin(t*3));x.scale(q,q);label('?',0,0,120,C.ink,t,0);x.restore()}
+  },()=>{});
+},
+bubbles(t,d){
+  const k=ease(prog(t,0.1*d,0.85*d));
+  F(t,[{t:0,x:CX-70,y:1010,z:1.24},{t:0.55*d,x:CX+40,y:1000,z:1.12},{t:d,x:CX+70,y:930,z:0.98}],()=>{
+    bottle(CX,{cut:1,level:LIP+330});
+    // sugar cubes shrinking, yeast blobs munching
+    const r=rnd(17);
+    for(let i=0;i<7;i++){const sx=CX-140+r()*280, sy=LIP+390+r()*220, sz=26*(1-0.8*k)*(0.7+0.3*r());
+      x.fillStyle='rgba(250,250,255,0.9)';x.save();x.translate(sx,sy);x.rotate(r());x.fillRect(-sz/2,-sz/2,sz,sz);x.restore();
+      const yx=sx+40*Math.cos(t*2.6+i), yy=sy+30*Math.sin(t*3+i);
+      glow(C.key,24,()=>{x.fillStyle=C.key;x.beginPath();x.ellipse(yx,yy,22+5*Math.sin(t*8+i),18,0,0,TAU);x.fill()});
+      x.fillStyle='#ffe0b0';x.beginPath();x.arc(yx-5,yy-4,4,0,TAU);x.fill()}
+    bubbles(CX,t,{n:Math.round(20+60*k),top:LIP+340,bot:LIP+1250,half:160,rate:1.3});
+    // gas crowding the sealed top
+    x.save();bottlePath(CX,1);x.clip();x.beginPath();x.rect(CX-210,LIP+20,420,320);x.clip();
+    const gr=x.createLinearGradient(0,LIP+30,0,LIP+340);gr.addColorStop(0,`rgba(255,155,47,${0.15+0.45*k})`);gr.addColorStop(1,'rgba(255,155,47,0.05)');
+    x.fillStyle=gr;x.fillRect(CX-210,LIP+20,420,330);
+    const r2=rnd(3);for(let i=0;i<40*k;i++){x.strokeStyle='rgba(255,220,160,0.8)';x.lineWidth=2;x.beginPath();x.arc(CX-40+r2()*80+Math.sin(t*5+i)*4,LIP+60+r2()*260,4+r2()*5,0,TAU);x.stroke()}
+    x.restore();
+    cork(CX,{t,inside:1,jit:1});
+  },()=>{
+    label('YEAST + SUGAR',540,1250,78,C.key,t,0.15);
+    x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(850,520,44,420,22);x.fill();
+    glow(C.key,20,()=>{const h=420*k+1;x.fillStyle=C.key;x.beginPath();x.roundRect(850,940-h,44,h,22);x.fill()});
+    label('GAS',872,470,64,C.ink,t,0.3*d);
+  });
+},
+pressure(t,d){
+  const k=ease(prog(t,0.15*d,0.8*d)), mult=lerp(1,5,k);
+  F(t,[{t:0,x:CX,y:900,z:1.25},{t:d,x:CX,y:1000,z:1.0}],()=>{
+    bottle(CX,{cut:1,level:LIP+330});
+    bubbles(CX,t,{n:50,top:LIP+340,bot:LIP+1100,half:160,rate:1.6});
+    // outward arrows on the shoulder and body walls
+    const L=30+60*k;
+    for(const [ax,ay,dx,dy] of [[-120,LIP+450,-1,-0.4],[120,LIP+450,1,-0.4],[-160,LIP+560,-1,0],[160,LIP+560,1,0],[-160,LIP+660,-1,0],[160,LIP+660,1,0]]){
+      const n=Math.hypot(dx,dy),ph=0.85+0.15*Math.sin(t*7+ax);
+      drawArrow(CX+ax,ay,CX+ax+dx/n*L*ph*1.4,ay+dy/n*L*ph*1.4,t,0,0.01,C.key,8+4*k)}
+    // the air outside pushes back: small blue arrows, always the same size
+    for(const [ay,sg] of [[LIP+130,1],[LIP+130,-1],[LIP+230,1],[LIP+230,-1]])drawArrow(CX-sg*190,ay,CX-sg*80,ay,t,0,0.01,C.cool,8);
+    // up into the cork
+    for(const ax of [-22,22])drawArrow(CX+ax,LIP+300,CX+ax,LIP+300-(80+110*k)*(0.9+0.1*Math.sin(t*8)),t,0,0.01,C.key,10+4*k);
+    cork(CX,{t,inside:1,jit:1+3*k,lift:4*k*Math.abs(Math.sin(t*6))});
+  },()=>{
+    // AIR x1 (blue) vs INSIDE xN (orange)
+    label('AIR',190,560,64,C.cool,t,0);label('×1',190,660,110,C.cool,t,0);
+    label('INSIDE',880,560,64,C.key,t,0.1);label('×'+mult.toFixed(0),880,670,140+20*k,C.key,t,0.1);
+  });
+},
+spring(t,d){
+  const k=ease(prog(t,0.05*d,0.5*d)), g=ease(prog(t,0.5*d,0.9*d));
+  F(t,[{t:0,x:CX,y:780,z:2.0},{t:0.5*d,x:CX,y:740,z:2.2},{t:d,x:CX,y:620,z:1.8}],()=>{
+    bottle(CX,{cut:1,level:LIP+330});neckGas(CX,t,1);
+    // ghost: the cork's free size, wider than the neck
+    x.save();x.setLineDash([14,10]);x.strokeStyle=C.cool;x.lineWidth=5;x.globalAlpha=0.9;
+    const fw=lerp(44,66,1-k*0.0)*1;x.beginPath();x.roundRect(CX-66,LIP+10,132,190,14);x.stroke();x.restore();
+    // squeezed plug + spring inside
+    const y0=cork(CX,{t,inside:1,squeeze:1,jit:1.5+2*g,lift:6*g});
+    const sh=lerp(180,120,k)+8*Math.sin(t*10)*g;
+    glow(C.key,22,()=>{x.strokeStyle=C.key;x.lineWidth=7;x.beginPath();
+      for(let i=0;i<=60;i++){const u=i/60,yy=y0+190-u*sh,xx=CX+30*Math.sin(u*TAU*6);i?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke()});
+    // ghost cork that wants to fly
+    if(g>0){const gy=LIP-260*g;x.save();x.setLineDash([12,10]);x.strokeStyle=C.key;x.lineWidth=5;x.globalAlpha=0.9*g;x.beginPath();x.moveTo(CX-50,gy+4);x.lineTo(CX-62,gy-70);x.quadraticCurveTo(CX-66,gy-122,CX,gy-126);x.quadraticCurveTo(CX+66,gy-122,CX+62,gy-70);x.lineTo(CX+50,gy+4);x.closePath();x.stroke();x.restore();
+      drawArrow(CX+110,LIP-40,CX+110,LIP-40-220*g,t,0,0.01,C.key,10)}
+  },()=>{
+    label('SQUASHED IN',540,1250,70,C.cool,t,0.2);
+    label('LOADED SPRING',540,470,100,C.key,t,0.5*d);
+  });
+},
+string(t,d){
+  const k=ease(prog(t,0.05*d,0.6*d)), taut=prog(t,0.55*d,0.8*d);
+  F(t,[{t:0,x:CX,y:600,z:2.7},{t:0.5*d,x:CX+30,y:640,z:2.4},{t:d,x:CX,y:700,z:2.1}],()=>{
+    bottle(CX,{cut:0.7,level:LIP+330});neckGas(CX,t,1);
+    for(const ax of [-20,20])drawArrow(CX+ax,LIP+330,CX+ax,LIP+200-20*Math.sin(t*9+ax),t,0,0.01,C.key,9);
+    const strain=(3+12*taut)*(0.6+0.4*Math.sin(t*9));
+    const yt=cork(CX,{t,lift:strain,jit:1,inside:0.7})-126;
+    strings(CX,yt-6,t,k,taut);
+  },()=>{
+    label('TIED WITH STRING',540,470,84,'#e6c38f',t,0.4*d);
+    if(taut>0.3)label('HOLDING ON',540,1210,64,C.key,t,0.7*d);
+  });
+},
+cap(t,d){
+  const yr=Math.round(lerp(1830,1844,ease(prog(t,0,0.25*d)))), drop=back(prog(t,0.45*d,0.75*d));
+  F(t,[{t:0,x:CX-60,y:680,z:2.0},{t:0.45*d,x:CX-90,y:600,z:2.3},{t:d,x:CX-110,y:600,z:2.5}],()=>{
+    bottle(CX,{cut:0.7,level:LIP+330});neckGas(CX,t,1);
+    const yt=cork(CX,{t,inside:0.7,jit:1})-126;
+    const cy=lerp(yt-420,yt-10,drop);
+    tinCap(CX,cy,drop>0?1:0,true);
+    strings(CX,yt-12,t,1,0);if(drop>0.95)pulseRing(CX,yt,110,t,C.key);
+  },()=>{
+    label(String(yr),540,500,170,C.key,t,0);
+    label('METAL CAP',540,1240,76,C.ink,t,0.7*d);
+    // the patent: a paper card sliding in from the left
+    const pc=out(prog(t,0.15*d,0.45*d));if(pc>0){x.save();x.translate(lerp(-260,205,pc),780);x.rotate(-0.08+0.02*Math.sin(t*2));
+      shadow(()=>{x.fillStyle='#efe3c6';x.beginPath();x.roundRect(-150,-190,300,380,12);x.fill()},30,16);
+      x.fillStyle='rgba(120,90,50,0.35)';for(let i=0;i<7;i++)x.fillRect(-110,-40+i*26,220-(i%3)*40,8);
+      x.font='44px Anton, Impact, sans-serif';x.textAlign='center';x.fillStyle='#5a3a12';x.fillText('PATENT',0,-120);
+      x.font='30px Anton, Impact, sans-serif';x.fillText('A. JACQUESSON',0,-75);
+      glow(C.key,20,()=>{x.fillStyle='#d9771c';x.beginPath();x.arc(80,140,34,0,TAU);x.fill()});
+      x.fillStyle='#ffd08a';x.font='24px Anton, Impact, sans-serif';x.fillText('1844',80,148);x.restore()}
+  });
+},
+wire(t,d){
+  const k=prog(t,0,0.35*d), tw=ease(prog(t,0.38*d,0.7*d)), loose=ease(prog(t,0.68*d,0.95*d));
+  F(t,[{t:0,x:CX,y:580,z:2.1},{t:0.4*d,x:CX-40,y:640,z:2.5},{t:d,x:CX,y:520,z:1.9}],()=>{
+    bottle(CX,{cut:0.7,level:LIP+330});neckGas(CX,t,1);
+    const yt=cork(CX,{t,lift:10*loose,inside:0.7,jit:1})-126;
+    tinCap(CX,yt-10,1-0.0*loose);
+    x.save();x.translate(0,-150*loose);x.globalAlpha=1-0.35*loose;
+    cage(CX,yt-10,t,{k:out(k),twist:tw*Math.PI*6,loose:Math.min(1,loose*1.5),glowIt:true,col:'#ffd08a'});
+    x.restore();
+    // a curved arrow spinning round the loop while it twists
+    if(tw>0&&tw<1){const lx=CX-34,ly=LIP+112,a0=t*6;
+      glow(C.key,18,()=>{x.strokeStyle=C.key2;x.lineWidth=7;x.lineCap='round';x.beginPath();x.arc(lx,ly,54,a0,a0+4.2);x.stroke();
+        const ex=lx+54*Math.cos(a0+4.2),ey=ly+54*Math.sin(a0+4.2),ang=a0+4.2+Math.PI/2;
+        x.fillStyle=C.key2;x.beginPath();x.moveTo(ex+Math.cos(ang)*18,ey+Math.sin(ang)*18);x.lineTo(ex+Math.cos(ang+2.4)*16,ey+Math.sin(ang+2.4)*16);x.lineTo(ex+Math.cos(ang-2.4)*16,ey+Math.sin(ang-2.4)*16);x.closePath();x.fill()});}
+    if(loose>0.3)drawArrow(CX+140,LIP-60,CX+140,LIP-60-140*loose,t,0,0.01,C.good,9);
+  },()=>{
+    if(loose<0.25)label('STEEL WIRE',540,450,88,C.key,t,0.1);
+    if(tw>0.05)label(loose>0.4?'LETS GO':'TWIST',540,1230,84,loose>0.4?C.good:C.ink,t,loose>0.4?0.78*d:0.4*d);
+  });
+},
+payoff(t,d){
+  const lk=back(prog(t,0.05*d,0.3*d)), shut=prog(t,0.25*d,0.4*d), pop=prog(t,0.7*d,0.9*d);
+  F(t,[{t:0,x:CX+110,y:780,z:1.35},{t:0.6*d,x:CX+90,y:740,z:1.5},{t:d,x:CX+60,y:800,z:1.15}],()=>{
+    bottle(CX,{cut:0.6,level:LIP+330});
+    bubbles(CX,t,{n:40,top:LIP+340,bot:LIP+1200,half:150,rate:1.5+2*pop,alpha:0.6});
+    if(pop<=0)for(const ax of [-24,24])drawArrow(CX+ax,LIP+300,CX+ax,LIP+120-30*Math.sin(t*8),t,0,0.01,C.key,12);
+    const fly=out(pop)*150;
+    if(pop>0){ // spray burst
+      const r=rnd(41);x.save();x.globalCompositeOperation='lighter';
+      for(let i=0;i<40;i++){const a=-Math.PI/2+(r()-0.5)*1.4,sp=120+r()*260,dd=sp*out(pop);
+        x.fillStyle=`rgba(255,230,170,${0.8*(1-pop*0.6)})`;x.beginPath();x.arc(CX+Math.cos(a)*dd,LIP-10+Math.sin(a)*dd,3+r()*5,0,TAU);x.fill()}
+      x.restore();
+      x.strokeStyle='rgba(255,207,90,0.6)';x.lineWidth=6;for(const ox of [-30,0,30]){x.beginPath();x.moveTo(CX+ox,LIP-120-fly+60);x.lineTo(CX+ox,LIP-40);x.stroke()}}
+    const yt=cork(CX,{t,inside:pop>0?0:0.6,jit:pop>0?0:2,lift:fly,glowIt:pop>0})-126;tinCap(CX,yt-10,1,true);
+    x.save();if(pop>0){x.translate(-120*out(pop),-60*out(pop));x.globalAlpha=1-pop}
+    cage(CX,yt-10,t,{glowIt:true,col:'#ffd08a'});x.restore();
+    if(lk>0){x.save();x.globalAlpha=1-pop;padlock(CX+290,LIP+60,lk,t,shut);x.restore();if(pop<=0)pulseRing(CX+290,LIP+80,130,t,C.key)}
+  },()=>{
+    if(pop<=0)label("IT'S A LOCK",540,470,120,C.key,t,0.2*d);
+    if(pop>0)label('UNTIL YOU POP IT',540,1230,70,C.key2,t,0.72*d);
+  });
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+</script></body></html>

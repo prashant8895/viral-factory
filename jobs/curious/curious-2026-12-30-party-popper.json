@@ -1,0 +1,182 @@
+{
+ "id": "curious-2026-12-30-party-popper",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-30",
+ "slot": "23:30",
+ "bucket": "how it works",
+ "hook_style": "hidden-detail",
+ "picture_style": "motion-graphics",
+ "seed": 12302,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "THE STRING IS A *MATCH*",
+ "keywords": [
+  "how does a party popper work",
+  "party popper string",
+  "why party poppers bang"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Party_popper",
+  "https://www.howitworksdaily.com/how-do-party-poppers-pop/",
+  "https://www.ehow.com/how-does_4911041_party-poppers-work.html",
+  "https://chemed.chem.purdue.edu/genchem/demosheets/3.2.html"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "That string on your party popper? It's secretly a *match*.",
+   "anim": "anims/party-popper-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/party-popper-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "Inside the neck, the string runs through a little tube smeared with a *chemical* paste.",
+   "anim": "anims/party-popper-v2.html",
+   "anim_params": {
+    "shot": "paste"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/party-popper-v2.html, shot paste)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "WHAT'S *INSIDE*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Pull it, and the string scrapes that paste. The *rub* makes heat, fast.",
+   "anim": "anims/party-popper-v2.html",
+   "anim_params": {
+    "shot": "rub"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/party-popper-v2.html, shot rub)",
+   "motion": "push",
+   "sfx": "zap",
+   "headline": "THE *RUB*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Like striking a match, but inside a tiny bottle. The paste *flashes*.",
+   "anim": "anims/party-popper-v2.html",
+   "anim_params": {
+    "shot": "match"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/party-popper-v2.html, shot match)",
+   "motion": "push",
+   "sfx": "ding",
+   "headline": "LIKE A *MATCH*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "serious",
+   "narration": "But there's a catch. That paste is a real *explosive*. Less than sixteen milligrams of it.",
+   "anim": "anims/party-popper-v2.html",
+   "anim_params": {
+    "shot": "catch"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/party-popper-v2.html, shot catch)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "It burns in a blink and turns into hot *gas*, which needs way more room.",
+   "anim": "anims/party-popper-v2.html",
+   "anim_params": {
+    "shot": "gas"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/party-popper-v2.html, shot gas)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "IT *GROWS*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "lean-in",
+   "narration": "That gas shoves a little *disc* up the cone, and the streamers burst out with it.",
+   "anim": "anims/party-popper-v2.html",
+   "anim_params": {
+    "shot": "disc"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/party-popper-v2.html, shot disc)",
+   "motion": "push",
+   "sfx": "chime",
+   "headline": "THE *PUSH*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So that bang is the gas escaping. And the string? A *match* you strike by pulling.",
+   "anim": "anims/party-popper-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/party-popper-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Got poppers for New Year's? Hit like, send this to whoever's handing them out, and subscribe for a fresh *why*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your glow stick cracks before it glows"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "swish",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "How does a party popper work? The string #shorts",
+  "description": "A party popper has a tiny friction-sensitive chemical charge in its neck. The string runs through a small tube smeared with that paste, so pulling it scrapes the paste and the friction heats it until it flashes, just like striking a match. It's a real explosive, but less than 16 milligrams of it. It turns into hot gas almost instantly, the gas shoves a little disc up the cone, and the streamers fly out. The bang is that gas escaping.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your glow stick cracks before it glows\n\nSources: Wikipedia, How It Works, eHow, Purdue University Chemistry\nAnimation made in code\n#shorts #partypopper #howitworks",
+  "tags": [
+   "how does a party popper work",
+   "party popper string",
+   "why party poppers bang",
+   "party popper",
+   "new year",
+   "friction",
+   "how it works",
+   "everyday science"
+  ]
+ },
+ "instagram": {
+  "caption": "How does a party popper work? That string on your party popper is secretly a match. 🎉\nHere's why party poppers bang: pulling the party popper string scrapes a tiny chemical paste, the friction makes it flash, and the hot gas shoves the streamers out. The bang is the gas escaping.\nSend this to whoever's handing out the poppers. Like and follow for a new \"why\" every day.\n\nSources: Wikipedia, How It Works, eHow, Purdue University Chemistry\nAnimation made in code\n#ohthatswhy #partypopper #newyearseve #howitworks #everydayscience\n\nNext video: Why your glow stick cracks before it glows"
+ },
+ "facebook": {
+  "description": "How does a party popper work? A party popper has a tiny friction-sensitive chemical charge in its neck. The string runs through a small tube smeared with that paste, so pulling it scrapes the paste and the friction heats it until it flashes, just like striking a match. It's a real explosive, but less than 16 milligrams of it. It turns into hot gas almost instantly, the gas shoves a little disc up the cone, and the streamers fly out. The bang is that gas escaping. Send this to whoever's handing out the poppers. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your glow stick cracks before it glows"
+ },
+ "next": {
+  "topic": "why your glow stick cracks before it glows: a thin glass vial of hydrogen peroxide floats inside the plastic tube in a second liquid (an oxalate ester plus a fluorescent dye); bending snaps the glass (the crack); the liquids mix and react, the energy passes to the dye, which gives it off as light, no heat, no battery; the dye sets the colour; cold slows it (freezer: lasts longer, dimmer)",
+  "title": "Why your glow stick cracks before it glows",
+  "pitch": "curious-2026-12-30#1"
+ }
+}

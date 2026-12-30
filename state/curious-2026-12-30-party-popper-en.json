@@ -18,5 +18,24 @@
   ],
   "trend_audio": false,
   "picture_style": "motion-graphics",
-  "voice": "clone"
+  "voice": "clone",
+  "platforms": {
+    "youtube": {
+      "id": "oQWVESE29CI",
+      "url": "https://youtube.com/shorts/oQWVESE29CI",
+      "privacy": "public",
+      "posted_at": "2026-12-30T23:28+05:30"
+    },
+    "instagram": {
+      "id": "18068053676796340",
+      "url": "https://www.instagram.com/reel/DhlPvchhz1T/",
+      "posted_at": "2026-12-30T23:30+05:30"
+    },
+    "facebook": {
+      "id": "1524347406290417",
+      "url": "https://www.facebook.com/reel/1524347406290417",
+      "posted_at": "2026-12-30T23:31+05:30"
+    }
+  },
+  "errors": {}
 }

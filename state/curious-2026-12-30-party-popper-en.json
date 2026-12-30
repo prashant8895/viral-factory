@@ -1,0 +1,22 @@
+{
+  "id": "curious-2026-12-30-party-popper-en",
+  "channel": "curious-en",
+  "date": "2026-12-30",
+  "slot": "23:30",
+  "publish": true,
+  "bucket": "how it works",
+  "episode": null,
+  "hook_text": "THE STRING IS A *MATCH*",
+  "hook_style": "hidden-detail",
+  "release": "job-curious-2026-12-30-party-popper-en",
+  "duration": 44.84,
+  "quiz": null,
+  "shoutouts": null,
+  "tests": [
+    "2026-11-28-ig-no-quiz",
+    "2026-12-01-you-moment-opener"
+  ],
+  "trend_audio": false,
+  "picture_style": "motion-graphics",
+  "voice": "clone"
+}

@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 31 Dec 2026, 02:23 IST. English page, 52 videos, 82,117 views in total (YouTube 29,820, Instagram 27,363, Facebook 24,934). Median watch 23% (12 s on Instagram, 20 s on YouTube), median shares 0 per 1k views.
+Updated 31 Dec 2026, 06:42 IST. English page, 52 videos, 82,169 views in total (YouTube 29,860, Instagram 27,372, Facebook 24,937). Median watch 23% (12 s on Instagram, 20 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,9 +10,9 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 52 | 29,820 | 507 | 791 / 400 | 20 s | 40% |
-| Instagram | 52 | 27,363 | 170 | 1,253 / 1,136 | 12 s | 23% |
-| Facebook | 52 | 24,934 | 227 | 207 / 230 | 5.2 s | 9.4% |
+| YouTube | 52 | 29,860 | 507 | 791 / 400 | 20 s | 40% |
+| Instagram | 52 | 27,372 | 170 | 1,253 / 1,136 | 12 s | 23% |
+| Facebook | 52 | 24,937 | 227 | 207 / 230 | 5.2 s | 9.4% |
 
 ### YouTube
 
@@ -97,11 +97,11 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 ## What to do next
 
-- bucket: 'seen-but-missed' beats 'how it works' (1,684 vs 1,166 median views, 1,987 vs 1,387 average, 21 vs 26 videos). Lean towards 'seen-but-missed'.
+- bucket: 'seen-but-missed' beats 'how it works' (1,684 vs 1,166 median views, 1,987 vs 1,389 average, 21 vs 26 videos). Lean towards 'seen-but-missed'.
 - hook_style: 'dare' beats 'question' (1,798 vs 1,284 median views, 1,944 vs 1,336 average, 3 vs 4 videos). Lean towards 'dare'.
-- picture_style: 'motion-graphics' beats 'illustration-bold' (1,738 vs 928 median views, 1,702 vs 906 average, 14 vs 4 videos). Lean towards 'motion-graphics'.
-- voice: 'clone' leads on median views (1,398 vs 974) but not on average (1,599 vs 1,455): it lifts the weak videos, not the hits. No change yet.
-- length_band: '40-50s' beats '70s+' (1,677 vs 1,067 median views, 1,613 vs 1,161 average, 23 vs 8 videos). Lean towards '40-50s'.
+- picture_style: 'motion-graphics' beats 'illustration-bold' (1,738 vs 928 median views, 1,705 vs 906 average, 14 vs 4 videos). Lean towards 'motion-graphics'.
+- voice: 'clone' leads on median views (1,398 vs 974) but not on average (1,600 vs 1,455): it lifts the weak videos, not the hits. No change yet.
+- length_band: '40-50s' beats '70s+' (1,677 vs 1,067 median views, 1,615 vs 1,161 average, 23 vs 8 videos). Lean towards '40-50s'.
 - People watch a median 12 s on Instagram and 20 s on YouTube whatever the video's length. The first real answer must land inside those first 12 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.
 - Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.
 - Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.
@@ -137,12 +137,12 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 | THE STRING IS A MATCH | how it works | hidden-detail | 45s | -2m | – | – | 374 | – / 16% / 4.8% | 7.4 s / – | 43% | 0 | 0 | 42 | 117 | 215 |
-| 2026-12-29 | WHY THE CAGE? | seen-but-missed | contradiction | 45s | -2m | 1,576 | – | 1,576 | – / 38% / 10% | 17 s / – | 29% | 0 | 0 | 116 | 1,253 | 207 |
+| 2026-12-30 | THE STRING IS A MATCH | how it works | hidden-detail | 45s | -2m | – | – | 419 | – / 17% / 4.6% | 7.6 s / – | 43% | 0 | 0 | 76 | 126 | 217 |
+| 2026-12-29 | WHY THE CAGE? | seen-but-missed | contradiction | 45s | -2m | 1,576 | – | 1,582 | – / 38% / 10% | 17 s / – | 29% | 0 | 0 | 122 | 1,253 | 207 |
 | 2026-12-28 | THE HOLE YOU SKIP | seen-but-missed | hidden-detail | 42s | -2m | 2,445 | 2,521 | 2,521 | 52% / 36% / 13% | 15 s / 21 s | 35% | 0.8 | 0 | 1,047 | 1,269 | 205 |
 | 2026-12-27 | GLASS THAT NEVER MOVES | seen-but-missed | dare | 42s | -2m | 2,274 | 2,358 | 2,358 | 48% / 47% / 57% | 20 s / 20 s | 27% | 6.4 | 0 | 612 | 1,540 | 206 |
 | 2026-12-26 | YOUR LID'S SECRET HOLE | seen-but-missed | stakes | 46s | -2m | 2,997 | 3,021 | 3,022 | 48% / 38% / 28% | 18 s / 22 s | 28% | 0 | 0 | 806 | 1,140 | 1,076 |
-| 2026-12-25 | YOUR MAGNET HAS A WRONG SIDE | seen-but-missed | impossible-claim | 43s | -2m | 887 | 1,042 | 1,044 | 41% / 23% / 16% | 10 s / 17 s | 30% | 0 | 0 | 792 | 21 | 231 |
+| 2026-12-25 | YOUR MAGNET HAS A WRONG SIDE | seen-but-missed | impossible-claim | 43s | -2m | 887 | 1,042 | 1,045 | 41% / 23% / 16% | 10 s / 17 s | 30% | 0 | 0 | 792 | 21 | 232 |
 | 2026-12-24 | YOUR FUSE BOX IS A TRAP | how it works | hidden-detail | 46s | -2m | 516 | 575 | 577 | 35% / 13% / 5.8% | 5.9 s / 16 s | 50% | 0 | 0 | 245 | 120 | 212 |
 | 2026-12-23 | LEVER WON'T STAY? | how it works | contradiction | 49s | -2m | 897 | 965 | 966 | 35% / 28% / 6.7% | 14 s / 16 s | 30% | 0 | 0 | 400 | 327 | 239 |
 | 2026-12-22 | NO BATTERY? | how it works | dare | 46s | -2m | 1,735 | 1,797 | 1,798 | 42% / 31% / 11% | 14 s / 19 s | 35% | 0 | 0 | 363 | 1,205 | 230 |
@@ -221,7 +221,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 |---|---|---|---|---|---|---|---|
 | seen-but-missed | 21 | 1,576 | 1,684 | 1,987 | 26% | 15 s | 0 |
 | myth busted (too few) | 1 | 1,322 | 1,375 | 1,375 | 12% | 8.3 s | 0 |
-| how it works | 26 | 1,057 | 1,166 | 1,387 | 21% | 11 s | 0 |
+| how it works | 26 | 1,057 | 1,166 | 1,389 | 21% | 11 s | 0 |
 | why does it happen (too few) | 2 | 753 | 930 | 930 | 13% | 4.1 s | 0 |
 | careful health (too few) | 1 | 438 | 647 | 647 | 18% | 7.3 s | 0 |
 | india everyday (too few) | 1 | 203 | 441 | 441 | 23% | 9.7 s | 0 |
@@ -234,19 +234,19 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | stakes (too few) | 1 | 2,997 | 3,022 | 3,022 | 38% | 18 s | 0 |
 | statement-gap (too few) | 1 | 2,010 | 2,115 | 2,115 | 39% | 15 s | 0.5 |
 | dare | 3 | 1,735 | 1,798 | 1,944 | 33% | 14 s | 0 |
-| contradiction | 3 | 1,576 | 1,576 | 1,619 | 28% | 16 s | 0 |
+| contradiction | 3 | 1,576 | 1,582 | 1,621 | 28% | 16 s | 0 |
 | question-first | 4 | 1,242 | 1,502 | 1,341 | 39% | 15 s | 0 |
-| hidden-detail | 4 | 2,253 | 1,487 | 1,467 | 25% | 11 s | 0.2 |
+| hidden-detail | 4 | 2,253 | 1,487 | 1,478 | 25% | 11 s | 0.2 |
 | curiosity | 27 | 1,146 | 1,293 | 1,583 | 18% | 11 s | 0 |
 | question | 4 | 1,078 | 1,284 | 1,336 | 23% | 9.5 s | 0 |
-| impossible-claim (too few) | 2 | 972 | 1,063 | 1,063 | 23% | 10 s | 0 |
+| impossible-claim (too few) | 2 | 972 | 1,064 | 1,064 | 23% | 10 s | 0 |
 | myth (too few) | 2 | 450 | 708 | 708 | 17% | 7 s | 0 |
 
 ## By picture style
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| motion-graphics | 14 | 1,735 | 1,738 | 1,702 | 32% | 15 s | 0 |
+| motion-graphics | 14 | 1,735 | 1,738 | 1,705 | 32% | 15 s | 0 |
 | 3d-render | 4 | 1,242 | 1,502 | 1,341 | 39% | 15 s | 0 |
 | illustration | 23 | 1,263 | 1,375 | 1,701 | 18% | 11 s | 0 |
 | photo | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
@@ -256,14 +256,14 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| clone | 45 | 1,294 | 1,398 | 1,599 | 23% | 13 s | 0 |
+| clone | 45 | 1,294 | 1,398 | 1,600 | 23% | 13 s | 0 |
 | kokoro | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 
 ## By length band
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| 40-50s | 23 | 1,592 | 1,677 | 1,613 | 31% | 14 s | 0 |
+| 40-50s | 23 | 1,592 | 1,677 | 1,615 | 31% | 14 s | 0 |
 | 50-70s | 19 | 1,263 | 1,375 | 1,761 | 18% | 11 s | 0 |
 | <40s (too few) | 2 | 1,085 | 1,136 | 1,136 | 32% | 12 s | 0 |
 | 70s+ | 8 | 671 | 1,067 | 1,161 | 13% | 11 s | 0 |

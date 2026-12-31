@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-31T06:42+05:30",
+  "updated": "2026-12-31T12:55+05:30",
   "videos": 52,
-  "total_views": 82169.0,
+  "total_views": 82193.0,
   "platform_views": {
-    "youtube": 29860.0,
+    "youtube": 29884.0,
     "instagram": 27372.0,
     "facebook": 24937.0
   },
@@ -12,11 +12,11 @@
   "median_ig_watch_s": 12.2,
   "median_yt_watch_s": 20.5,
   "rules": [
-    "bucket: 'seen-but-missed' beats 'how it works' (1,684 vs 1,166 median views, 1,987 vs 1,389 average, 21 vs 26 videos). Lean towards 'seen-but-missed'.",
+    "bucket: 'seen-but-missed' beats 'how it works' (1,684 vs 1,166 median views, 1,988 vs 1,390 average, 21 vs 26 videos). Lean towards 'seen-but-missed'.",
     "hook_style: 'dare' beats 'question' (1,798 vs 1,284 median views, 1,944 vs 1,336 average, 3 vs 4 videos). Lean towards 'dare'.",
-    "picture_style: 'motion-graphics' beats 'illustration-bold' (1,738 vs 928 median views, 1,705 vs 906 average, 14 vs 4 videos). Lean towards 'motion-graphics'.",
+    "picture_style: 'motion-graphics' beats 'illustration-bold' (1,738 vs 928 median views, 1,707 vs 906 average, 14 vs 4 videos). Lean towards 'motion-graphics'.",
     "voice: 'clone' leads on median views (1,398 vs 974) but not on average (1,600 vs 1,455): it lifts the weak videos, not the hits. No change yet.",
-    "length_band: '40-50s' beats '70s+' (1,677 vs 1,067 median views, 1,615 vs 1,161 average, 23 vs 8 videos). Lean towards '40-50s'.",
+    "length_band: '40-50s' beats '70s+' (1,677 vs 1,067 median views, 1,616 vs 1,161 average, 23 vs 8 videos). Lean towards '40-50s'.",
     "People watch a median 12 s on Instagram and 20 s on YouTube whatever the video's length. The first real answer must land inside those first 12 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.",
     "Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.",
     "Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.",
@@ -55,7 +55,7 @@
         "trusted": true,
         "median_v24": 1576.0,
         "median_views": 1684.0,
-        "mean_views": 1987,
+        "mean_views": 1988,
         "median_ig_watch_s": 14.9,
         "median_watch_pct": 25.5,
         "median_shares_per_1k": 0.0
@@ -75,9 +75,9 @@
         "group": "how it works",
         "n": 26,
         "trusted": true,
-        "median_v24": 1057.0,
+        "median_v24": 977.0,
         "median_views": 1166.0,
-        "mean_views": 1389,
+        "mean_views": 1390,
         "median_ig_watch_s": 11.25,
         "median_watch_pct": 20.55,
         "median_shares_per_1k": 0.0
@@ -166,8 +166,8 @@
         "n": 3,
         "trusted": true,
         "median_v24": 1576.0,
-        "median_views": 1582.0,
-        "mean_views": 1621,
+        "median_views": 1587.0,
+        "mean_views": 1623,
         "median_ig_watch_s": 16.2,
         "median_watch_pct": 28.0,
         "median_shares_per_1k": 0.0
@@ -187,9 +187,9 @@
         "group": "hidden-detail",
         "n": 4,
         "trusted": true,
-        "median_v24": 2253.0,
+        "median_v24": 1384.5,
         "median_views": 1487.0,
-        "mean_views": 1478,
+        "mean_views": 1483,
         "median_ig_watch_s": 11.35,
         "median_watch_pct": 24.549999999999997,
         "median_shares_per_1k": 0.2
@@ -244,9 +244,9 @@
         "group": "motion-graphics",
         "n": 14,
         "trusted": true,
-        "median_v24": 1735.0,
+        "median_v24": 1692.0,
         "median_views": 1737.5,
-        "mean_views": 1705,
+        "mean_views": 1707,
         "median_ig_watch_s": 14.65,
         "median_watch_pct": 32.15,
         "median_shares_per_1k": 0.0
@@ -301,7 +301,7 @@
         "group": "clone",
         "n": 45,
         "trusted": true,
-        "median_v24": 1294.0,
+        "median_v24": 1267.0,
         "median_views": 1398.0,
         "mean_views": 1600,
         "median_ig_watch_s": 13.0,
@@ -325,9 +325,9 @@
         "group": "40-50s",
         "n": 23,
         "trusted": true,
-        "median_v24": 1592.5,
+        "median_v24": 1576.0,
         "median_views": 1677.0,
-        "mean_views": 1615,
+        "mean_views": 1616,
         "median_ig_watch_s": 14.4,
         "median_watch_pct": 31.4,
         "median_shares_per_1k": 0.0
@@ -370,7 +370,7 @@
   "by_platform": {
     "youtube": {
       "videos": 52,
-      "total_views": 29860.0,
+      "total_views": 29884.0,
       "median_views": 507.0,
       "median_watch_s": 20.5,
       "median_watch_pct": 40.3,
@@ -412,7 +412,7 @@
             "trusted": true,
             "median_v24": 441.0,
             "median_views": 716.0,
-            "mean_views": 661,
+            "mean_views": 662,
             "median_ig_watch_s": 20.0,
             "median_watch_pct": 42.85,
             "median_shares_per_1k": 0.0
@@ -432,7 +432,7 @@
             "group": "how it works",
             "n": 26,
             "trusted": true,
-            "median_v24": 333.0,
+            "median_v24": 318.0,
             "median_views": 369.5,
             "mean_views": 517,
             "median_ig_watch_s": 22.0,
@@ -467,7 +467,7 @@
             "group": "40-50s",
             "n": 29,
             "trusted": true,
-            "median_v24": 494.0,
+            "median_v24": 458.0,
             "median_views": 618.0,
             "mean_views": 593,
             "median_ig_watch_s": 19.0,
@@ -513,7 +513,7 @@
             "group": "full video",
             "n": 45,
             "trusted": true,
-            "median_v24": 352.5,
+            "median_v24": 344.0,
             "median_views": 515.0,
             "mean_views": 580,
             "median_ig_watch_s": 22.0,
@@ -568,9 +568,9 @@
           {
             "signal": "likes_per_1k",
             "label": "likes per 1k views",
-            "rho": 0.07,
+            "rho": 0.05,
             "n": 51,
-            "strength": 0.07
+            "strength": 0.05
           },
           {
             "signal": "yt_ret_10",
@@ -608,7 +608,7 @@
             "views": 1312.0,
             "signals": [
               "seconds watched 28 vs 20.5 typical",
-              "likes per 1k views 21.5 vs 12.6 typical",
+              "likes per 1k views 21.5 vs 13.1 typical",
               "% of views from search 8.6 vs 3.05 typical"
             ],
             "features": [
@@ -622,7 +622,7 @@
             "views": 1289.0,
             "signals": [
               "% of the video watched 54.2 vs 40.3 typical",
-              "likes per 1k views 30 vs 12.6 typical",
+              "likes per 1k views 30 vs 13.1 typical",
               "% still watching at the end 12 vs 7.25 typical"
             ],
             "features": [
@@ -637,7 +637,7 @@
             "hook": "PLANE WINDOW HOLE?",
             "views": 1249.0,
             "signals": [
-              "likes per 1k views 21 vs 12.6 typical"
+              "likes per 1k views 21 vs 13.1 typical"
             ],
             "features": [
               "line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...')",
@@ -653,7 +653,7 @@
             "signals": [
               "seconds watched 45 vs 20.5 typical",
               "% of the video watched 105.4 vs 40.3 typical",
-              "likes per 1k views 21.1 vs 12.6 typical",
+              "likes per 1k views 21.1 vs 13.1 typical",
               "% still watching at 10% 157.2 vs 100 typical",
               "% still watching at the end 65 vs 7.25 typical"
             ],
@@ -671,7 +671,7 @@
             "signals": [
               "seconds watched 32 vs 20.5 typical",
               "% of the video watched 50.9 vs 40.3 typical",
-              "likes per 1k views 18 vs 12.6 typical",
+              "likes per 1k views 18 vs 13.1 typical",
               "% still watching at the end 19.2 vs 7.25 typical"
             ],
             "features": [
@@ -684,7 +684,6 @@
             "views": 1192.0,
             "signals": [
               "seconds watched 33 vs 20.5 typical",
-              "likes per 1k views 15.8 vs 12.6 typical",
               "% of views from search 6 vs 3.05 typical"
             ],
             "features": [
@@ -721,10 +720,10 @@
           {
             "id": "curious-2026-12-28-lace-hole-en",
             "hook": "THE HOLE YOU SKIP",
-            "views": 1047.0,
+            "views": 1050.0,
             "signals": [
               "% of the video watched 52.2 vs 40.3 typical",
-              "likes per 1k views 23.9 vs 12.6 typical"
+              "likes per 1k views 23.8 vs 13.1 typical"
             ],
             "features": [
               "line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...')",
@@ -793,7 +792,7 @@
             "group": "how it works",
             "n": 26,
             "trusted": true,
-            "median_v24": 157.0,
+            "median_v24": 153.0,
             "median_views": 164.5,
             "mean_views": 409,
             "median_ig_watch_s": 11.25,
@@ -839,7 +838,7 @@
             "group": "40-50s",
             "n": 28,
             "trusted": true,
-            "median_v24": 886.0,
+            "median_v24": 743.5,
             "median_views": 777.5,
             "mean_views": 737,
             "median_ig_watch_s": 14.0,
@@ -885,7 +884,7 @@
             "group": "full video",
             "n": 43,
             "trusted": true,
-            "median_v24": 185.5,
+            "median_v24": 169.0,
             "median_views": 175.0,
             "mean_views": 542,
             "median_ig_watch_s": 11.7,
@@ -1276,7 +1275,7 @@
             "group": "full video",
             "n": 52,
             "trusted": true,
-            "median_v24": 224.0,
+            "median_v24": 223.5,
             "median_views": 229.0,
             "mean_views": 480,
             "median_ig_watch_s": 5.25,
@@ -2831,7 +2830,7 @@
       "v72": 1829.0,
       "watch_pct": 24.7,
       "skip_pct": 30.9,
-      "follows": 1.0,
+      "follows": null,
       "likes_per_1k": 14.2,
       "shares_per_1k": 0.0,
       "ig_watch_s": 15.8,
@@ -2859,7 +2858,7 @@
       "v72": 496.0,
       "watch_pct": 17.6,
       "skip_pct": 37.8,
-      "follows": 0,
+      "follows": null,
       "likes_per_1k": 12.0,
       "shares_per_1k": 0.0,
       "ig_watch_s": 11.4,
@@ -2887,7 +2886,7 @@
       "v72": 1813.0,
       "watch_pct": 21.3,
       "skip_pct": 31.5,
-      "follows": 0,
+      "follows": null,
       "likes_per_1k": 8.8,
       "shares_per_1k": 0.0,
       "ig_watch_s": 13.8,
@@ -2915,7 +2914,7 @@
       "v72": 750.0,
       "watch_pct": 13.7,
       "skip_pct": 50.0,
-      "follows": 0,
+      "follows": null,
       "likes_per_1k": 6.6,
       "shares_per_1k": 0.0,
       "ig_watch_s": 8.9,
@@ -3376,9 +3375,9 @@
       "hook_style": "hidden-detail",
       "duration": 41.56,
       "late_min": -2,
-      "views": 2521.0,
+      "views": 2524.0,
       "v24": 2445.0,
-      "v72": 2521.0,
+      "v72": 2524.0,
       "watch_pct": 36.3,
       "skip_pct": 35.0,
       "follows": 0,
@@ -3402,13 +3401,13 @@
       "hook_style": "contradiction",
       "duration": 44.63,
       "late_min": -2,
-      "views": 1582.0,
+      "views": 1587.0,
       "v24": 1576.0,
       "v72": null,
       "watch_pct": 24.25,
       "skip_pct": 29.4,
       "follows": 0,
-      "likes_per_1k": 5.1,
+      "likes_per_1k": 5.7,
       "shares_per_1k": 0.0,
       "ig_watch_s": 17.2,
       "yt_watch_s": null,
@@ -3428,8 +3427,8 @@
       "hook_style": "hidden-detail",
       "duration": 44.84,
       "late_min": -2,
-      "views": 419.0,
-      "v24": null,
+      "views": 435.0,
+      "v24": 435.0,
       "v72": null,
       "watch_pct": 10.7,
       "skip_pct": 43.3,

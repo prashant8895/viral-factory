@@ -1,0 +1,327 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Why your glow stick has to crack before it glows. A thin glass vial of hydrogen peroxide floats inside
+// the plastic tube in a second liquid (oxalate ester + fluorescent dye). Bending snaps the glass (the
+// crack); the liquids mix and react, releasing energy with almost no heat; the energy is handed to the
+// dye (like a relay baton), which lets it out as light; the dye picks the colour; cold slows it (dimmer,
+// lasts longer). params.shot:
+//  "hook"    a big glow stick bends, the glass inside cracks with a flash, glow floods out from the crack
+//  "vial"    x-ray: the plastic fades to an outline, the glass vial lights up, liquids slosh; camera pans in
+//  "snap"    close-up: the stick bends, the vial splits, shards fly, shock rings; BEND angle counter
+//  "mix"     blue peroxide streams out of the broken vial and spreads along the tube; MIXED % counter
+//  "energy"  molecules collide, each hit flashes; ENERGY bar fills while the thermometer barely moves
+//  "dye"     a glowing baton of energy is carried from a reacted molecule to a dye molecule, which lights up
+//  "color"   the dye sends out light waves; pull out to three sticks whose dyes swap colour
+//  "cold"    a lit stick sinks into a frosty freezer; frost grows, BRIGHT bar drains, TIME bar grows
+//  "payoff"  the full stick again: crack, then the light floods end to end, rays, camera pulls out
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,counter,drawArrow,shade,clamp,rnd}=K;
+const TAU=Math.PI*2, CX=540, CY=880;
+const ORANGE=[255,155,47], BLUE=[95,211,255];
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+// capsule half from the centre (0) to side*l, radius r
+function halfPath(side,l,r){x.beginPath();if(side>0)x.roundRect(-2,-r,l+2,2*r,[0,r,r,0]);else x.roundRect(-l,-r,l+2,2*r,[r,0,0,r])}
+// the glow stick. o: cx,cy,rot,L,r,bend,lit(0..1),litR(0..1 of half length),xray(0..1),crack(0..1),col,vialGlow,t
+function stick(o){
+  o=Object.assign({cx:CX,cy:CY,rot:0,L:860,r:44,bend:0,lit:0,litR:1,xray:0,crack:0,col:ORANGE,vialGlow:false,t:0,outer:[200,220,150],outerA:1},o);
+  const l=o.L/2, r=o.r;
+  x.save();x.translate(o.cx,o.cy);x.rotate(o.rot);
+  // soft shadow
+  for(const s of [-1,1]){x.save();x.rotate(s*o.bend);shadow(()=>{x.fillStyle='rgba(0,0,0,0.6)';halfPath(s,l,r);x.fill()},50,30);x.restore()}
+  // halo behind the lit part
+  if(o.lit>0){x.save();x.globalCompositeOperation='lighter';x.lineCap='round';
+    for(const s of [-1,1]){x.save();x.rotate(s*o.bend);
+      for(const [w,a] of [[r*9,0.07],[r*5,0.16],[r*3,0.25]]){x.strokeStyle=rgba(o.col,a*o.lit);x.lineWidth=w;x.beginPath();x.moveTo(0,0);x.lineTo(s*l*o.litR*0.96,0);x.stroke()}
+      x.restore()}
+    x.restore()}
+  for(const s of [-1,1]){
+    x.save();x.rotate(s*o.bend);
+    halfPath(s,l,r);x.save();x.clip();
+    // the outer liquid (dim, slightly green-yellow)
+    const lg=x.createLinearGradient(0,-r,0,r);lg.addColorStop(0,rgba(o.outer,0.22*o.outerA));lg.addColorStop(0.5,rgba(o.outer,0.42*o.outerA));lg.addColorStop(1,rgba(o.outer,0.16*o.outerA));
+    x.fillStyle=lg;x.fillRect(-l-2,-r,2*l+4,2*r);
+    // lit section
+    if(o.lit>0){const e=s*l*o.litR;x.save();x.globalCompositeOperation='lighter';
+      const g=x.createLinearGradient(0,-r,0,r);g.addColorStop(0,rgba(o.col,0.55*o.lit));g.addColorStop(0.5,`rgba(255,240,200,${0.9*o.lit})`);g.addColorStop(1,rgba(o.col,0.5*o.lit));
+      x.fillStyle=g;x.fillRect(Math.min(0,e),-r,Math.abs(e),2*r);
+      // soft leading edge
+      const eg=x.createLinearGradient(e-s*40,0,e+s*40,0);eg.addColorStop(0,rgba(o.col,0.6*o.lit));eg.addColorStop(1,rgba(o.col,0));
+      x.fillStyle=eg;x.fillRect(Math.min(e-s*40,e+s*40),-r,80,2*r);x.restore()}
+    // the glass vial (half of it), offset when cracked
+    const va=0.18+0.82*o.xray, vr=r*0.44, vl=l*0.74, off=s*o.crack*16;
+    x.save();x.translate(off,0);x.globalAlpha=va;
+    const vf=()=>{x.beginPath();if(s>0)x.roundRect(o.crack>0?6:-2,-vr,vl,2*vr,[0,vr,vr,0]);else x.roundRect(-vl-(o.crack>0?6:-2),-vr,vl,2*vr,[vr,0,0,vr]);};
+    vf();const vg=x.createLinearGradient(0,-vr,0,vr);vg.addColorStop(0,rgba(BLUE,0.25));vg.addColorStop(0.5,rgba(BLUE,0.55*(1-0.7*o.crack)));vg.addColorStop(1,rgba(BLUE,0.2));
+    x.fillStyle=vg;x.fill();
+    // sloshing peroxide surface
+    if(o.xray>0.3&&o.crack<0.5){x.save();vf();x.clip();x.fillStyle=rgba(BLUE,0.35);x.beginPath();x.moveTo(-vl-10,vr);
+      for(let q=0;q<=40;q++){const px=-vl-10+q*(2*vl+20)/40;x.lineTo(px,-vr*0.1+Math.sin(px*0.02+o.t*3)*vr*0.25)}x.lineTo(vl+10,vr);x.closePath();x.fill();x.restore()}
+    const st=()=>{vf();x.strokeStyle=o.vialGlow?C.key:'rgba(230,245,255,0.85)';x.lineWidth=o.vialGlow?6:4;x.stroke()};
+    o.vialGlow?glow(C.key,34,st):st();
+    x.fillStyle='rgba(255,255,255,0.5)';x.fillRect(s>0?20:-vl+10,-vr*0.6,vl-40,4);
+    // jagged broken end
+    if(o.crack>0){x.strokeStyle=`rgba(230,245,255,${0.9})`;x.lineWidth=3;x.beginPath();const bx=s>0?6:-6;
+      x.moveTo(bx,-vr);x.lineTo(bx+s*12,-vr*0.4);x.lineTo(bx-s*4,0);x.lineTo(bx+s*14,vr*0.5);x.lineTo(bx,vr);x.stroke()}
+    x.restore();
+    x.restore(); // clip
+    // plastic: edge shading + highlight, fades in x-ray
+    const pa=1-0.75*o.xray;
+    const pg=x.createLinearGradient(0,-r,0,r);pg.addColorStop(0,`rgba(255,255,255,${0.32*pa})`);pg.addColorStop(0.18,`rgba(255,255,255,${0.06*pa})`);pg.addColorStop(0.8,'rgba(0,0,0,0)');pg.addColorStop(1,`rgba(0,0,0,${0.45*pa})`);
+    halfPath(s,l,r);x.fillStyle=pg;x.fill();
+    x.strokeStyle=o.xray>0.5?`rgba(150,190,255,${0.5+0.4*o.xray})`:'rgba(230,240,255,0.45)';x.lineWidth=3;halfPath(s,l,r);x.stroke();
+    x.fillStyle=`rgba(255,255,255,${0.45*pa})`;x.fillRect(s>0?20:-l+40,-r*0.62,l-60,6);
+    // end cap (right end has the little loop)
+    const cg=x.createLinearGradient(0,-r,0,r);cg.addColorStop(0,'#c4d0ea');cg.addColorStop(0.5,'#5a6c96');cg.addColorStop(1,'#1c2440');
+    x.fillStyle=cg;x.beginPath();x.roundRect(s>0?l-26:-l-6,-r-4,32,2*r+8,10);x.fill();
+    if(s>0){x.strokeStyle='#8d9bbb';x.lineWidth=8;x.beginPath();x.arc(l+30,0,22,0,TAU);x.stroke()}
+    x.restore();
+  }
+  if(o.bend>0.01){x.fillStyle=rgba(o.outer,0.3);x.beginPath();x.arc(0,0,r*0.9,0,TAU);x.fill()}
+  x.restore();
+}
+// flash + shock rings at a point, k 0..1 since the crack
+function crackFlash(px,py,k,R){
+  if(k<=0||k>=1)return;R=R||260;
+  x.save();x.globalCompositeOperation='lighter';
+  const g=x.createRadialGradient(px,py,0,px,py,R*(0.4+0.6*k));g.addColorStop(0,`rgba(255,255,240,${1-k})`);g.addColorStop(0.4,`rgba(255,170,70,${0.7*(1-k)})`);g.addColorStop(1,'rgba(255,120,40,0)');
+  x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,TAU);x.fill();
+  for(let i=0;i<3;i++){const q=clamp(k*1.5-i*0.2);if(q<=0)continue;x.strokeStyle=`rgba(255,207,90,${1-q})`;x.lineWidth=8;x.beginPath();x.arc(px,py,40+R*1.1*q,0,TAU);x.stroke()}
+  x.restore();
+}
+function shards(px,py,k,n,seed,spread){
+  if(k<=0)return;const r=rnd(seed||5);spread=spread||260;
+  for(let i=0;i<n;i++){const a=r()*TAU,v=spread*(0.3+r()*0.7)*out(k),s=9+r()*16,sp=r()*8;
+    const sx=px+Math.cos(a)*v, sy=py+Math.sin(a)*v+k*k*90;
+    x.save();x.translate(sx,sy);x.rotate(k*sp+i);x.globalAlpha=clamp(1.3-k);
+    x.fillStyle='rgba(220,240,255,0.85)';x.strokeStyle='#fff';x.lineWidth=1.5;
+    x.beginPath();x.moveTo(-s,-s*0.3);x.lineTo(s*0.8,-s*0.6);x.lineTo(s*0.2,s);x.closePath();x.fill();x.stroke();x.restore()}
+}
+// a shaded ball (atom)
+function ball(px,py,r,col,glowIt){
+  const f=()=>{const g=x.createRadialGradient(px-r*0.35,py-r*0.4,r*0.1,px,py,r);g.addColorStop(0,shade(col,0.6));g.addColorStop(0.55,col);g.addColorStop(1,shade(col,-0.55));
+    x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()};
+  glowIt?glow(C.key,30,f):shadow(f,16,8);
+}
+// peroxide molecule (two blue O + two small H)
+function peroxide(px,py,s,rot){x.save();x.translate(px,py);x.rotate(rot);
+  x.strokeStyle='rgba(200,230,255,0.6)';x.lineWidth=6*s;x.beginPath();x.moveTo(-40*s,-26*s);x.lineTo(-18*s,0);x.lineTo(18*s,0);x.lineTo(40*s,26*s);x.stroke();
+  ball(-40*s,-26*s,12*s,'#e8f2ff');ball(40*s,26*s,12*s,'#e8f2ff');ball(-18*s,0,22*s,'#3fa9e8');ball(18*s,0,22*s,'#3fa9e8');x.restore()}
+// oxalate molecule (a yellow-ish pair with rings) - kept simple
+function ester(px,py,s,rot,hot){x.save();x.translate(px,py);x.rotate(rot);
+  x.strokeStyle='rgba(255,230,180,0.5)';x.lineWidth=6*s;x.beginPath();x.moveTo(-50*s,0);x.lineTo(50*s,0);x.stroke();
+  hex(-70*s,0,26*s,'rgba(230,220,160,0.75)',4*s);hex(70*s,0,26*s,'rgba(230,220,160,0.75)',4*s);
+  ball(-18*s,0,20*s,hot?'#ffb347':'#d9c27a',hot);ball(18*s,0,20*s,hot?'#ffb347':'#d9c27a',hot);x.restore()}
+function hex(px,py,R,col,w){x.strokeStyle=col;x.lineWidth=w;x.beginPath();for(let i=0;i<=6;i++){const a=i/6*TAU+Math.PI/6;i?x.lineTo(px+Math.cos(a)*R,py+Math.sin(a)*R):x.moveTo(px+Math.cos(a)*R,py+Math.sin(a)*R)}x.stroke()}
+// a dye molecule: three fused rings + atoms, glows by k (colour c)
+function dye(px,py,s,k,c,t,rot){
+  c=c||ORANGE;x.save();x.translate(px,py);x.rotate(rot||0);x.scale(s,s);
+  if(k>0){x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(0,0,0,0,0,260);g.addColorStop(0,rgba(c,0.55*k));g.addColorStop(1,rgba(c,0));x.fillStyle=g;x.beginPath();x.arc(0,0,260,0,TAU);x.fill();x.restore()}
+  const R=52, cs=[[-R*1.732,0],[0,0],[R*1.732,0]];
+  const st=()=>{for(const [hx,hy] of cs)hex(hx,hy,R,k>0.05?rgba([255,lerp(220,240,k),lerp(170,200,k)],0.6+0.4*k):'rgba(200,210,235,0.75)',9)};
+  k>0.05?glow(rgba(c,1),30*k,st):st();
+  for(const [hx,hy] of cs)for(let i=0;i<6;i++){const a=i/6*TAU+Math.PI/6;ball(hx+Math.cos(a)*R,hy+Math.sin(a)*R,10,k>0.3?shade(`#${c.map(v=>v.toString(16).padStart(2,'0')).join('')}`,0.2):'#9aa8c8')}
+  x.restore();
+}
+function thermo(px,py,h,level,t){
+  shadow(()=>{x.fillStyle='rgba(230,240,255,0.16)';x.beginPath();x.roundRect(px-24,py-h,48,h,24);x.fill();x.beginPath();x.arc(px,py+10,42,0,TAU);x.fill()},20,10);
+  x.strokeStyle='rgba(230,240,255,0.6)';x.lineWidth=4;x.beginPath();x.roundRect(px-24,py-h,48,h,24);x.stroke();x.beginPath();x.arc(px,py+10,42,0,TAU);x.stroke();
+  const col=level>0.5?C.bad:C.cool;
+  x.fillStyle=col;x.beginPath();x.arc(px,py+10,32,0,TAU);x.fill();x.beginPath();x.roundRect(px-12,py-(h-30)*level-6,24,(h-30)*level+16,12);x.fill();
+  for(let i=1;i<6;i++){x.fillStyle='rgba(230,240,255,0.5)';x.fillRect(px+28,py-i*(h-30)/6,20,4)}
+}
+function bar(px,top,hgt,frac,col,name,t,at){
+  x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(px,top,56,hgt,28);x.fill();
+  const hh=Math.max(2,hgt*clamp(frac));glow(col,24,()=>{x.fillStyle=col;x.beginPath();x.roundRect(px,top+hgt-hh,56,hh,28);x.fill()});
+  label(name,px+28,top-56,62,C.ink,t,at||0);
+}
+function scrim(){const g=x.createLinearGradient(0,1260,0,1720);g.addColorStop(0,'rgba(5,8,16,0)');g.addColorStop(0.18,'rgba(5,8,16,0.85)');g.addColorStop(0.82,'rgba(5,8,16,0.85)');g.addColorStop(1,'rgba(5,8,16,0)');x.fillStyle=g;x.fillRect(0,1260,W,460);
+  const g2=x.createLinearGradient(0,0,0,420);g2.addColorStop(0,'rgba(5,8,16,0.8)');g2.addColorStop(1,'rgba(5,8,16,0)');x.fillStyle=g2;x.fillRect(0,0,W,420)}
+const PILL='rgba(8,10,26,0.8)';
+function L(str,px,py,size,col,t,at){label(str,px,py,size,col,t,at,PILL)}
+function F(t,cam,scene,hud,tint){frame(t,cam,scene,()=>{scrim();hud&&hud()},tint||'#1c2340')}
+// rays of light from a lit stick
+function rays(px,py,k,t,col){if(k<=0)return;x.save();x.globalCompositeOperation='lighter';x.translate(px,py);
+  for(let i=0;i<16;i++){const a=i/16*TAU+t*0.15,len=420+80*Math.sin(t*2+i);x.rotate(TAU/16);
+    const g=x.createLinearGradient(0,0,len,0);g.addColorStop(0,rgba(col,0.25*k));g.addColorStop(1,rgba(col,0));x.fillStyle=g;x.beginPath();x.moveTo(60,-8);x.lineTo(len,-34);x.lineTo(len,34);x.lineTo(60,8);x.closePath();x.fill()}
+  x.restore()}
+
+const SHOTS={
+hook(t,d){
+  const bend=0.14+0.22*ease(prog(t,0,0.2*d)), ck=prog(t,0.18*d,0.18*d+0.9), lit=ease(prog(t,0.22*d,0.9*d));
+  const shake=ck>0&&ck<0.3?Math.sin(t*90)*10*(0.3-ck):0;
+  F(t,[{t:0,x:CX,y:CY+50,z:1.25},{t:0.2*d,x:CX+10,y:CY+55,z:1.3},{t:d,x:CX,y:CY+50,z:1.06}],()=>{
+    x.save();x.translate(shake,0);
+    rays(CX,CY,lit*0.8,t,ORANGE);
+    stick({rot:-1.12+0.09*Math.sin(t*1.7),L:800,r:66,bend:bend-0.12*lit,lit:Math.min(1,0.25+lit*1.4),litR:Math.max(0.12,lit),crack:ck>0?1:0,xray:0.7,vialGlow:ck<=0,t});
+    crackFlash(CX,CY,ck,280);shards(CX,CY,ck,14,3,200);
+    if(ck<=0)pulseRing(CX,CY,70,t,C.key);
+    x.restore();
+  },()=>{
+    L('CRACK...',250,600,96,C.cool,t,-1);
+    L('...GLOW?',800,1240,96,C.key,t,0.25*d);
+  });
+},
+vial(t,d){
+  const xr=ease(prog(t,0.05*d,0.4*d)), hl=prog(t,0.4*d,0.55*d);
+  const RV=-1.2,ax=u=>CX+Math.cos(RV)*u,ay=u=>CY+Math.sin(RV)*u;
+  F(t,[{t:0,x:ax(-220),y:ay(-220),z:1.2},{t:0.5*d,x:ax(-60),y:ay(-60),z:1.55},{t:d,x:ax(10),y:ay(10),z:1.55}],()=>{
+    stick({rot:RV+0.06*Math.sin(t*1.6),L:940,r:62,xray:xr,vialGlow:hl>0,t,outer:[lerp(200,240,xr),lerp(220,225,xr),lerp(150,70,xr)],outerA:1+1.1*xr});
+    // bubbles drifting in the outer liquid
+    const r=rnd(12);x.save();x.translate(CX,CY);x.rotate(RV);
+    for(let i=0;i<40;i++){const bx=-420+((r()*840+t*(20+r()*30))%840), by=(r()-0.5)*100;if(Math.abs(by)<30)continue;
+      x.strokeStyle='rgba(255,245,180,0.8)';x.lineWidth=3;x.beginPath();x.arc(bx,by+Math.sin(t*3+i)*6,3+r()*5,0,TAU);x.stroke()}
+    x.restore();
+    if(hl>0)pulseRing(ax(-60),ay(-60),70,t,C.key);
+  },()=>{
+    L('PLASTIC TUBE',300,560,72,C.cool,t,0.1*d);
+    L('2ND LIQUID',290,1180,70,'#f0e070',t,0.7*d);
+    L('GLASS VIAL',780,1180,92,C.key,t,0.45*d);
+  });
+},
+snap(t,d){
+  const b=ease(prog(t,0.05*d,0.45*d)), ck=prog(t,0.42*d,0.42*d+0.9), cr=ck>0?out(prog(t,0.42*d,0.6*d)):0;
+  const deg=Math.round(lerp(0,30,b)), sh=ck>0&&ck<0.25?Math.sin(t*95)*12*(0.25-ck)*4:0;
+  F(t,[{t:0,x:CX+40,y:CY,z:1.25},{t:0.42*d,x:CX+60,y:CY+10,z:1.5},{t:0.42*d+0.15,x:CX+20,y:CY,z:1.95},{t:d,x:CX+40,y:CY+20,z:1.6}],()=>{
+    x.save();x.translate(sh,0);
+    stick({rot:-Math.PI/2,r:58,bend:b*0.52,xray:1,crack:cr,vialGlow:ck<=0,t});
+    crackFlash(CX,CY,ck,340);shards(CX,CY,ck,36,7,300);
+    x.restore();
+    drawArrow(CX+20,CY-330,CX+150,CY-300,t,0.05*d,0.3*d,C.cool,9);drawArrow(CX+20,CY+330,CX+150,CY+300,t,0.05*d,0.3*d,C.cool,9);
+  },()=>{
+    counter('BEND',deg,'°',840,640,t,0.05*d,C.cool);
+    if(ck>0)L('SNAP!',830,1100,120,C.key,t,0.45*d);
+  });
+},
+mix(t,d){
+  const k=ease(prog(t,0.05*d,0.9*d)), pct=Math.round(100*k);
+  F(t,[{t:0,x:CX,y:CY,z:1.9},{t:0.55*d,x:CX,y:CY,z:1.3},{t:d,x:CX,y:CY+10,z:1.05}],()=>{
+    stick({rot:-1.35,r:58,bend:0.08,xray:1,crack:1,t,outer:[lerp(200,150,k),lerp(220,215,k),lerp(150,235,k)]});
+    // peroxide droplets spread out of the gap along the tube
+    const r=rnd(31);x.save();x.translate(CX,CY);x.rotate(-1.35);x.globalCompositeOperation='lighter';
+    for(let i=0;i<120;i++){const s=r()<0.5?-1:1, ph=r(), sp=0.6+r()*0.8, reach=380*k*sp*(0.4+0.6*ph);
+      const px=s*Math.min(400,reach)+Math.sin(t*3+i)*8, py=(r()-0.5)*90+Math.sin(t*2.4+i*1.7)*10;
+      x.fillStyle=rgba(BLUE,0.5+0.4*r());x.beginPath();x.arc(px,py+s*px*0.04,3+r()*4,0,TAU);x.fill()}
+    x.restore();
+    x.save();x.translate(CX,CY);x.rotate(-1.35);for(const s of [-1,1])drawArrow(s*40,-110,s*(120+220*k),-110,t,0.1*d,0.5*d,C.cool,8);x.restore();
+  },()=>{
+    L('PEROXIDE',290,560,84,C.cool,t,0.1*d);
+    counter('MIXED',pct,'%',830,1120,t,0.25*d,C.key);
+  });
+},
+energy(t,d){
+  const e=ease(prog(t,0.1*d,0.9*d));
+  F(t,[{t:0,x:520,y:CY-10,z:1.15},{t:0.5*d,x:530,y:CY,z:1.28},{t:d,x:540,y:CY+10,z:1.38}],()=>{
+    const pairs=[[560,740,0.0],[470,1000,0.45]];
+    for(const [px,py,at] of pairs){const k=prog(t,at*d,at*d+1.1), hit=k>=0.6;
+      const off=lerp(300,95,ease(Math.min(1,k/0.6)));
+      ester(px+(hit?4*Math.sin(t*30):0),py,1.7,0.25,hit);
+      if(!hit)peroxide(px-off,py-off*0.55,1.6,t*1.5);
+      const fk=prog(t,at*d+0.66,at*d+1.6);
+      if(fk>0&&fk<1){x.save();x.globalCompositeOperation='lighter';
+        const g=x.createRadialGradient(px,py,0,px,py,300*out(fk));g.addColorStop(0,`rgba(255,245,210,${1-fk})`);g.addColorStop(0.4,rgba(ORANGE,0.8*(1-fk)));g.addColorStop(1,rgba(ORANGE,0));
+        x.fillStyle=g;x.beginPath();x.arc(px,py,300,0,TAU);x.fill();
+        for(let i=0;i<14;i++){const a=i/14*TAU+at*7,rr=60+260*out(fk);x.strokeStyle=rgba([255,207,90],1-fk);x.lineWidth=7;x.beginPath();x.moveTo(px+Math.cos(a)*rr*0.6,py+Math.sin(a)*rr*0.6);x.lineTo(px+Math.cos(a)*rr,py+Math.sin(a)*rr);x.stroke()}
+        x.restore()}
+    }
+  },()=>{
+    for(const [at,px,py] of [[0.0,330,560],[0.45,700,1130]]){const k=prog(t,at*d+0.7,at*d+1.8);if(k>0)label('+ENERGY',px,py-50*out(k),84,C.key,t,at*d+0.7)}
+    thermo(900,1150,600,0.12+0.02*e+0.01*Math.sin(t*4),t);
+    label('HEAT',900,500,72,C.ink,t,0.05*d);
+    if(e>0.5)L('STILL COLD',780,1290,70,C.cool,t,0.55*d);
+  },'#241c3a');
+},
+dye(t,d){
+  const tr=ease(prog(t,0.3*d,0.75*d)), on=prog(t,0.72*d,0.9*d);
+  const ax=280,ay=1000,bx=800,by=820;
+  const px=lerp(ax,bx,tr)+(1-tr)*18*Math.sin(t*5), py=lerp(ay,by,tr)-Math.sin(tr*Math.PI)*220-(1-tr)*60*Math.abs(Math.sin(t*3));
+  F(t,[{t:0,x:380,y:960,z:1.6},{t:0.3*d,x:420,y:930,z:1.3},{t:0.75*d,x:700,y:860,z:1.35},{t:d,x:720,y:860,z:1.6}],()=>{
+    ester(ax+6*Math.sin(t*9),ay,1.0,-0.2+0.12*Math.sin(t*3),true);
+    dye(bx,by,0.95,on,ORANGE,t,0.25*Math.sin(t*0.9));
+    // dotted path the baton follows
+    x.save();x.setLineDash([10,16]);x.lineDashOffset=-t*40;x.strokeStyle='rgba(255,207,90,0.35)';x.lineWidth=4;x.beginPath();
+    for(let q=0;q<=30;q++){const u=q/30, qx=lerp(ax,bx,u), qy=lerp(ay,by,u)-Math.sin(u*Math.PI)*220;q?x.lineTo(qx,qy):x.moveTo(qx,qy)}x.stroke();x.restore();
+    // the glowing baton of energy
+    if(on<1){const ang=Math.atan2(by-ay-220*Math.PI*Math.cos(tr*Math.PI),bx-ax);
+      x.save();x.globalAlpha=1-on;x.translate(px,py);x.rotate(ang+t*2);
+      glow(C.key,50,()=>{const g=x.createLinearGradient(-50,0,50,0);g.addColorStop(0,'#ff7a1a');g.addColorStop(0.5,'#fff0c0');g.addColorStop(1,'#ff7a1a');x.fillStyle=g;x.beginPath();x.roundRect(-55,-16,110,32,16);x.fill()});
+      x.restore();
+      // trail
+      x.save();x.globalCompositeOperation='lighter';for(let i=1;i<8;i++){const u=clamp(tr-i*0.03);const qx=lerp(ax,bx,u), qy=lerp(ay,by,u)-Math.sin(u*Math.PI)*220;x.fillStyle=rgba(ORANGE,0.3*(1-i/8)*(1-on));x.beginPath();x.arc(qx,qy,22-i*2,0,TAU);x.fill()}x.restore()}
+    if(on>0)pulseRing(bx,by,150,t,C.key);
+    if(tr<=0)pulseRing(ax,ay,90,t,C.cool);
+  },()=>{
+    L('NOT LIGHT YET',540,500,84,C.cool,t,0.12*d);
+    if(on>0)L('HANDED TO THE DYE',540,1220,74,C.key,t,0.72*d);
+  },'#21183a');
+},
+color(t,d){
+  const w=prog(t,0,0.45*d), pull=ease(prog(t,0.35*d,0.65*d));
+  const COLS=[[67,227,154],[255,90,170],[95,180,255],[200,140,255]];
+  const sw=Math.floor(Math.max(0,t-0.55*d)/0.45);
+  F(t,[{t:0,x:CX,y:740,z:1.5},{t:0.35*d,x:CX,y:760,z:1.4},{t:0.7*d,x:CX,y:900,z:0.95},{t:d,x:CX+30,y:880,z:1.12}],()=>{
+    x.save();x.globalAlpha=1-pull;
+    dye(CX,740,0.8,1,ORANGE,t);
+    // light waves leaving the dye
+    x.save();x.globalCompositeOperation='lighter';
+    for(let i=0;i<6;i++){const a=i/6*TAU+0.3, ph=(t*0.9+i*0.17)%1;x.strokeStyle=rgba(ORANGE,0.9*(1-ph));x.lineWidth=6;x.beginPath();
+      for(let q=0;q<=30;q++){const u=q/30, dd=160+ph*380*u+u*60, wv=Math.sin(u*14-t*12)*14;const qx=CX+Math.cos(a)*dd-Math.sin(a)*wv, qy=740+Math.sin(a)*dd+Math.cos(a)*wv;q?x.lineTo(qx,qy):x.moveTo(qx,qy)}x.stroke()}
+    x.restore();x.restore();
+    if(pull>0){x.save();x.globalAlpha=pull;
+      [-1,0,1].forEach((j,i)=>{const c=j===0?ORANGE:COLS[(sw+i)%COLS.length];
+        stick({cx:CX+j*250,cy:900+Math.abs(j)*30,rot:-Math.PI/2+j*0.22+0.06*Math.sin(t*1.3+i),L:780,r:46,lit:1,litR:1,col:c,t});
+        dye(CX+j*250,900+Math.abs(j)*30,0.16,1,c,t,t*0.8)});
+      x.restore()}
+  },()=>{
+    if(pull<0.5)L('LIGHT!',540,1200,110,C.key,t,0.1*d);
+    if(pull>0.5)L('NEW DYE = NEW COLOR',540,1250,72,C.ink,t,0.6*d);
+  });
+},
+cold(t,d){
+  const dn=ease(prog(t,0.05*d,0.45*d)), fr=ease(prog(t,0.35*d,0.95*d));
+  const sy=lerp(560,930,dn);
+  F(t,[{t:0,x:CX,y:760,z:1.05},{t:0.45*d,x:CX,y:880,z:1.12},{t:d,x:CX,y:910,z:1.2}],()=>{
+    // freezer box
+    shadow(()=>{const g=x.createLinearGradient(230,0,850,0);g.addColorStop(0,'#8fb4e0');g.addColorStop(0.5,'#e6f2ff');g.addColorStop(1,'#7a9cc8');x.fillStyle=g;x.beginPath();x.roundRect(230,760,620,420,36);x.fill()},60,34);
+    x.fillStyle='rgba(20,40,70,0.9)';x.beginPath();x.roundRect(256,790,568,360,24);x.fill();
+    const ig=x.createLinearGradient(0,790,0,1150);ig.addColorStop(0,`rgba(200,235,255,${0.1+0.25*fr})`);ig.addColorStop(1,'rgba(200,235,255,0.05)');x.fillStyle=ig;x.fillRect(256,790,568,360);
+    // cold mist
+    x.save();x.globalCompositeOperation='lighter';const r=rnd(9);
+    for(let i=0;i<18;i++){const mx=270+r()*540, my=800+((r()*340+t*30)%340), mr=60+r()*80;const g=x.createRadialGradient(mx,my,0,mx,my,mr);g.addColorStop(0,`rgba(170,220,255,${0.12})`);g.addColorStop(1,'rgba(170,220,255,0)');x.fillStyle=g;x.beginPath();x.arc(mx,my,mr,0,TAU);x.fill()}
+    x.restore();
+    // the stick sinks in, dimming
+    x.save();x.beginPath();x.rect(0,0,W,1150);x.clip();
+    stick({cx:CX,cy:sy,rot:0.02,L:540,r:38,lit:lerp(1,0.12,fr),litR:1,t});
+    // frost creeping over the stick
+    const r3=rnd(44);x.strokeStyle='rgba(235,248,255,0.9)';x.lineWidth=3;for(let i=0;i<26;i++){const fx=CX-260+r3()*520, fy=sy+(r3()-0.5)*70, sz=16*clamp(fr*1.6-r3()*0.6);if(sz<2)continue;for(let a=0;a<3;a++){const ang=a/3*Math.PI+i;x.beginPath();x.moveTo(fx-Math.cos(ang)*sz,fy-Math.sin(ang)*sz);x.lineTo(fx+Math.cos(ang)*sz,fy+Math.sin(ang)*sz);x.stroke()}}
+    x.restore();
+    // falling snow
+    const r4=rnd(77);x.fillStyle='rgba(235,248,255,0.85)';for(let i=0;i<40;i++){const fx=r4()*W, fy=(r4()*700+t*(60+r4()*60))%700+460;x.beginPath();x.arc(fx,fy,2+r4()*4,0,TAU);x.fill()}
+    // frost crystals growing on the frame
+    const r2=rnd(21);x.strokeStyle='rgba(220,240,255,0.8)';x.lineWidth=3;
+    for(let i=0;i<14;i++){const fx=250+r2()*580, fy=r2()<0.5?780+r2()*20:1140+r2()*20, s=24*fr*(0.6+r2()*0.6);if(s<2)continue;
+      for(let a=0;a<6;a++){const ang=a/6*TAU+i;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+Math.cos(ang)*s,fy+Math.sin(ang)*s);x.stroke()}}
+  },()=>{
+    bar(80,600,520,lerp(1,0.12,fr),C.key,'BRIGHT',t,0.05*d);
+    bar(944,600,520,lerp(0.3,0.95,fr),C.cool,'TIME',t,0.05*d);
+    L('FREEZER',540,520,90,C.cool,t,0.05*d);
+    if(fr>0.3)L('DIMMER, BUT LONGER',540,1260,72,C.ink,t,0.5*d);
+  },'#16264a');
+},
+payoff(t,d){
+  const ck=prog(t,0.05*d,0.05*d+0.9), lit=ease(prog(t,0.15*d,0.7*d)), m=prog(t,0.5*d,0.7*d);
+  F(t,[{t:0,x:CX,y:CY,z:1.6},{t:0.5*d,x:CX,y:CY,z:1.1},{t:d,x:CX,y:CY+10,z:0.96}],()=>{
+    rays(CX,CY,lit,t,ORANGE);
+    stick({rot:-1.05,L:940,r:62,bend:0.18*(1-lit),lit,litR:lit,crack:ck>0?1:0,xray:1-0.5*lit,t});
+    if(ck>0&&lit<0.6){x.save();x.translate(CX,CY);x.rotate(-1.05);for(const sd of [-1,1])drawArrow(sd*30,0,sd*(60+300*lit),0,t,0.1*d,0.6*d,C.key2,9);x.restore()}
+    crackFlash(CX,CY,ck,300);shards(CX,CY,ck,16,9,240);
+  },()=>{
+    L('GLASS SNAPS',780,1180,84,C.cool,t,0.1*d);
+    if(m>0)L('LIGHT STARTS',300,600,84,C.key,t,0.5*d);
+  },'#2a1d44');
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+</script></body></html>

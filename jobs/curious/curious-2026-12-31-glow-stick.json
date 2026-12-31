@@ -1,0 +1,178 @@
+{
+ "id": "curious-2026-12-31-glow-stick",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2026-12-31",
+ "slot": "23:30",
+ "bucket": "seen-but-missed",
+ "hook_style": "dare",
+ "picture_style": "motion-graphics",
+ "seed": 12312,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "WHY MUST IT *CRACK*?",
+ "keywords": [
+  "how do glow sticks work",
+  "why do glow sticks crack",
+  "glow stick in the freezer"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Glow_stick",
+  "https://home.howstuffworks.com/light-stick.htm",
+  "https://websites.umich.edu/~elements/web_mod/new/glowsticks/glowsticks.htm",
+  "https://chemed.chem.purdue.edu/genchem/demosheets/5.8.html"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "Bet you can't say why your glow stick has to *crack* before it glows.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "hook"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "Inside the plastic, there's a thin *glass* tube, floating in another liquid.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "vial"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot vial)",
+   "motion": "push",
+   "sfx": "tick",
+   "headline": "WHAT'S *INSIDE*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "Bend the stick, and the glass *snaps*. That's the crack.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "snap"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot snap)",
+   "motion": "push",
+   "sfx": "thump",
+   "headline": "THE *SNAP*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "The glass held hydrogen peroxide. Now it *mixes* with the liquid around it.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "mix"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot mix)",
+   "motion": "push",
+   "sfx": "bubble",
+   "headline": "THEY *MIX*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "lean-in",
+   "narration": "They react and make a burst of *energy*, with almost no heat.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "energy"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot energy)",
+   "motion": "push",
+   "sfx": "shimmer",
+   "headline": "COLD *ENERGY*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "serious",
+   "narration": "But there's a catch. That energy isn't light yet. It's handed to a *dye*, like a relay baton.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "dye"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot dye)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "The dye lets it out as *light*. Change the dye, you change the color.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "color"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot color)",
+   "motion": "push",
+   "sfx": "pop",
+   "headline": "DYE = *COLOR*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "Cold slows it all down. Freeze it, and it glows *dimmer*, but lasts longer.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "cold"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot cold)",
+   "motion": "push",
+   "sfx": "boing",
+   "headline": "FREEZER *TRICK*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So that crack is you snapping the glass to *start* the light.",
+   "anim": "anims/glow-stick-v2.html",
+   "anim_params": {"shot": "payoff"},
+   "overlays": [],
+   "visual": "motion graphics (anims/glow-stick-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Cracking one at midnight? Hit like, send this to the friend who brings glow sticks everywhere, and subscribe for more *whys*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why your new tyre has tiny rubber hairs"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "tick",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "How do glow sticks work? Why they crack #shorts",
+  "description": "How do glow sticks work? A thin glass vial of hydrogen peroxide floats inside the plastic tube, in a second liquid: an oxalate ester and a fluorescent dye. Bending the stick snaps the glass (that's the crack you hear), so the two liquids mix and react. The reaction releases energy with almost no heat, and hands it to the dye, which gives it off as light. The dye sets the colour. Cold slows the reaction, so a glow stick in the freezer glows dimmer but lasts longer; heat makes it brighter but shorter.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why your new tyre has tiny rubber hairs\n\nSources: Wikipedia, HowStuffWorks, University of Michigan, Purdue University Chemistry\nAnimation made in code\n#shorts #glowstick #howitworks",
+  "tags": [
+   "how do glow sticks work",
+   "why do glow sticks crack",
+   "glow stick in the freezer",
+   "glow stick",
+   "chemiluminescence",
+   "new year",
+   "how it works",
+   "everyday science"
+  ]
+ },
+ "instagram": {
+  "caption": "How do glow sticks work? Bet you can't say why your glow stick has to crack before it glows. ✨\nWhy do glow sticks crack? Bending snaps a thin glass vial inside, the liquids mix and react, and a dye turns that energy into light. Glow stick in the freezer? It glows dimmer but lasts longer.\nSend this to the friend who brings glow sticks everywhere. Like and follow for a new \"why\" every day.\n\nSources: Wikipedia, HowStuffWorks, University of Michigan, Purdue University Chemistry\nAnimation made in code\n#ohthatswhy #glowstick #newyearseve #howitworks #sciencefacts\n\nNext video: Why your new tyre has tiny rubber hairs"
+ },
+ "facebook": {
+  "description": "How do glow sticks work? A thin glass vial of hydrogen peroxide floats inside the plastic tube, in a second liquid: an oxalate ester and a fluorescent dye. Bending the stick snaps the glass (that's the crack you hear), so the liquids mix and react. The reaction releases energy with almost no heat and hands it to the dye, which gives it off as light. The dye sets the colour. Cold slows it down: in the freezer it glows dimmer but lasts longer. Send this to the friend who brings glow sticks everywhere. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why your new tyre has tiny rubber hairs"
+ },
+ "next": {
+  "topic": "why your brand-new tyre has tiny rubber hairs: a tyre is cured in a hot steel mould under pressure; air trapped between rubber and mould would leave holes and bald patches, so the mould is drilled with hundreds of tiny vent holes; air escapes through them and a little rubber squeezes in after it and sets as a hair (vent spews); they do nothing on the road and wear off; some newer moulds use spring-valve vents, so no hairs",
+  "title": "Why your new tyre has tiny rubber hairs",
+  "pitch": "curious-2026-12-31#1"
+ }
+}

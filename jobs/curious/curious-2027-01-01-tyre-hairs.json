@@ -1,0 +1,199 @@
+{
+ "id": "curious-2027-01-01-tyre-hairs",
+ "channel": "curious",
+ "format": "v3",
+ "languages": [
+  "en"
+ ],
+ "publish": true,
+ "date": "2027-01-01",
+ "slot": "23:30",
+ "bucket": "seen-but-missed",
+ "hook_style": "accusation",
+ "picture_style": "motion-graphics",
+ "seed": 27011,
+ "tests": [
+  "2026-11-28-ig-no-quiz",
+  "2026-12-01-you-moment-opener"
+ ],
+ "hook_text": "NEVER MEANT TO *BE THERE*",
+ "keywords": [
+  "why do new tires have hairs",
+  "rubber hairs on new tyres",
+  "what are vent spews"
+ ],
+ "sources": [
+  "https://www.yourmechanic.com/article/why-do-new-tires-have-rubber-hair-on-them",
+  "https://jalopnik.com/1806094/new-tires-little-rubber-hairs-reason/",
+  "https://www.motor1.com/features/805426/why-new-tires-have-rubber-hairs/",
+  "https://www.toyotires.com.au/news/why-do-my-tyres-have-hairs",
+  "https://tireadvise.com/why-do-new-tires-have-rubber-hairs/"
+ ],
+ "scenes": [
+  {
+   "beat": "hook",
+   "delivery": "lean-in",
+   "narration": "The little hairs on your new tyre were *never* meant to be there.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "hook"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot hook)",
+   "motion": "push",
+   "sfx": "hit"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "Your tyre starts soft, then it's pressed into a *hot* steel mould.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "mould"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot mould)",
+   "motion": "push",
+   "sfx": "click",
+   "headline": "INTO THE *MOULD*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "build",
+   "narration": "A bag of steam swells inside and pushes the rubber *hard* against the metal.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "bladder"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot bladder)",
+   "motion": "push",
+   "sfx": "swish",
+   "headline": "THE *SQUEEZE*"
+  },
+  {
+   "beat": "rehook",
+   "delivery": "serious",
+   "narration": "But there's a catch. *Air* gets trapped in between, and that leaves flaws.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "trapped"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot trapped)",
+   "motion": "push",
+   "sfx": "rise",
+   "headline": "THE *CATCH*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "lean-in",
+   "narration": "So the mould has *hundreds* of tiny holes, to let the air out.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "vents"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot vents)",
+   "motion": "push",
+   "sfx": "ding",
+   "headline": "TINY *HOLES*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "curious",
+   "narration": "The air escapes, and some rubber *follows*, like toothpaste from a tube.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "escape"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot escape)",
+   "motion": "push",
+   "sfx": "bubble",
+   "headline": "RUBBER *FOLLOWS*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "It hardens in the hole. Pull the tyre out, and every hole leaves a *hair*.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "hairs"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot hairs)",
+   "motion": "push",
+   "sfx": "chime",
+   "headline": "ONE HOLE, ONE *HAIR*"
+  },
+  {
+   "beat": "explain",
+   "delivery": "light",
+   "narration": "They don't add grip. The tread ones wear off in a few *miles*.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "road"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot road)",
+   "motion": "push",
+   "sfx": "sparkle",
+   "headline": "ZERO *GRIP*"
+  },
+  {
+   "beat": "payoff",
+   "delivery": "reveal",
+   "narration": "So those hairs aren't a feature. They're rubber that chased the air *out*.",
+   "anim": "anims/tyre-hairs-v2.html",
+   "anim_params": {
+    "shot": "payoff"
+   },
+   "overlays": [],
+   "visual": "motion graphics (anims/tyre-hairs-v2.html, shot payoff)",
+   "motion": "push",
+   "sfx": "reveal"
+  },
+  {
+   "beat": "cta",
+   "delivery": "warm",
+   "share": true,
+   "narration": "Tugged at one? Give it a like, send it to the friend who just got new tyres, and subscribe for more *whys*.",
+   "anim": "anims/cta.html",
+   "anim_params": {
+    "next_title": "Why road lines glow in your headlights"
+   },
+   "overlays": [],
+   "visual": "animated like / share / subscribe end card",
+   "sfx": "pop",
+   "motion": "push"
+  }
+ ],
+ "youtube": {
+  "title": "Why do new tires have hairs? Vent spews #shorts",
+  "description": "Why do new tires have hairs? They're called vent spews. A new tyre is pressed into a hot steel mould, and a steam-filled bladder inside pushes the soft rubber hard against the metal. Air trapped between rubber and steel would leave flaws, so the mould is drilled with hundreds of tiny vent holes. The air escapes through them, a little rubber follows it in and hardens, and every hole leaves a hair when the tyre comes out. They don't add grip: the ones on the tread wear off in the first few miles, the sidewall ones stay longer. Some moulds use spring vents that close before rubber gets in, so those tyres come out with few or no hairs.\n\nLike, share and subscribe for a new \"why\" every day.\n\nNext video: Why road lines glow in your headlights\n\nSources: YourMechanic, Jalopnik, Motor1, Toyo Tires, TireAdvise\nAnimation made in code\n#shorts #tyres #howitworks",
+  "tags": [
+   "why do new tires have hairs",
+   "rubber hairs on new tyres",
+   "what are vent spews",
+   "vent spews",
+   "tyre hairs",
+   "tire whiskers",
+   "how tires are made",
+   "new tyres",
+   "how it works",
+   "car facts"
+  ]
+ },
+ "instagram": {
+  "caption": "Why do new tires have hairs? The little hairs on your new tyre were never meant to be there. 🛞\nWhat are vent spews? They are the rubber hairs on new tyres: air escapes the hot mould through tiny vent holes, and a bit of rubber follows it in and hardens. They add zero grip and the tread ones wear off in a few miles.\nSend this to the friend who just got new tyres. Like and follow for a new \"why\" every day.\n\nSources: YourMechanic, Jalopnik, Motor1, Toyo Tires\nAnimation made in code\n#ohthatswhy #tyres #cars #howitworks #didyouknow\n\nNext video: Why road lines glow in your headlights"
+ },
+ "facebook": {
+  "description": "Why do new tires have hairs? They're called vent spews. A new tyre is pressed into a hot steel mould, and a steam-filled bladder inside pushes the soft rubber hard against the metal. Air trapped between rubber and steel would leave flaws, so the mould is drilled with hundreds of tiny vent holes. The air escapes through them, a little rubber follows it in and hardens, and every hole leaves a hair when the tyre comes out. They don't add grip: the ones on the tread wear off in the first few miles, the sidewall ones stay longer. Some moulds use spring vents that close before rubber gets in, so those tyres come out with few or no hairs. Send this to the friend who just got new tyres. Like, share and follow the page for a new \"why\" every day. Animation made in code.\n\nNext video: Why road lines glow in your headlights"
+ },
+ "next": {
+  "topic": "why road lines glow only in your headlights: road paint is sprinkled with millions of tiny glass beads while wet; each bead sends light back towards where it came from (retroreflection), so your own headlights' light comes back to your eyes; in daylight there's no single beam so the lines just look white; twist: on rainy nights a film of water covers the beads and the lines almost disappear",
+  "title": "Why road lines glow in your headlights",
+  "pitch": "curious-2027-01-01#1"
+ }
+}

@@ -1,0 +1,342 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#070b16}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="kit.js"></script>
+<script>
+// Why your new tyre has tiny rubber hairs ("vent spews"). A soft green tyre is pressed into a hot steel
+// mould; a steam bag (bladder) inside swells and pushes the rubber hard against the metal; air trapped
+// between rubber and steel would leave flaws, so the mould is drilled with hundreds of tiny vent holes;
+// the air escapes and a bit of rubber follows (like toothpaste), sets in the hole, and every hole leaves a
+// hair when the tyre comes out. They add no grip; tread hairs wear off in a few miles (sidewall ones stay).
+// params.shot:
+//  "hook"    a big new tyre spins, fuzzy with hairs; camera pushes in on the tread, one hair glows
+//  "mould"   a smooth green tyre; eight hot steel mould segments slide in and clamp round it; HEAT bar
+//  "bladder" the steam bag inside swells, the tyre is pushed out into the teeth, tread forms; PRESSURE bar
+//  "trapped" close-up cross-section: rubber rises into the mould, blue air gets trapped in the grooves, flaws
+//  "vents"   the same close-up: tiny holes drill up through the steel one by one, camera pulls out; HOLES counter
+//  "escape"  one vent: air bubbles race up the hole, glowing rubber follows; toothpaste tube inset; AIR bar drains
+//  "hairs"   back to the whole mould: rubber sets, the segments open, a hair is left at every hole; HAIRS counter
+//  "road"    the tyre rolls on a road; tread hairs rub off (bits fly), sidewall ones stay; MILES counter
+//  "payoff"  the whole tyre, every hair glows, blue air wisps leave each tip; camera pulls out
+const {x,W,H,C,prog,lerp,ease,out,back,frame,glow,shadow,pulseRing,label,counter,drawArrow,shade,clamp,rnd}=K;
+const TAU=Math.PI*2, CX=540, CY=860;
+const ORANGE=[255,155,47], BLUE=[95,211,255];
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const PILL='rgba(8,10,26,0.8)';
+function L(str,px,py,size,col,t,at){label(str,px,py,size,col,t,at,PILL)}
+function scrim(){const g=x.createLinearGradient(0,1260,0,1720);g.addColorStop(0,'rgba(5,8,16,0)');g.addColorStop(0.18,'rgba(5,8,16,0.85)');g.addColorStop(0.82,'rgba(5,8,16,0.85)');g.addColorStop(1,'rgba(5,8,16,0)');x.fillStyle=g;x.fillRect(0,1260,W,460);
+  const g2=x.createLinearGradient(0,0,0,420);g2.addColorStop(0,'rgba(5,8,16,0.8)');g2.addColorStop(1,'rgba(5,8,16,0)');x.fillStyle=g2;x.fillRect(0,0,W,420)}
+function F(t,cam,scene,hud,tint){frame(t,cam,scene,()=>{scrim();hud&&hud()},tint||'#1c2340')}
+function bar(px,top,hgt,frac,col,name,t,at){
+  x.fillStyle='rgba(255,255,255,0.12)';x.beginPath();x.roundRect(px,top,56,hgt,28);x.fill();
+  const hh=Math.max(2,hgt*clamp(frac));glow(col,24,()=>{x.fillStyle=col;x.beginPath();x.roundRect(px,top+hgt-hh,56,hh,28);x.fill()});
+  label(name,px+28,top-56,56,C.ink,t,at||0);
+}
+const NT=72, NS=40; // tread hairs, sidewall hairs
+// one rubber hair from (px,py) pointing along angle a, length len; glowing if hot (0..1)
+function hair(px,py,a,len,w,hot,t,i){
+  if(len<1)return;
+  const wig=Math.sin(t*3+i*1.7)*0.12, ex=px+Math.cos(a+wig)*len, ey=py+Math.sin(a+wig)*len;
+  const mx=px+Math.cos(a+wig*0.4)*len*0.55+Math.cos(a+1.57)*len*0.08, my=py+Math.sin(a+wig*0.4)*len*0.55+Math.sin(a+1.57)*len*0.08;
+  x.lineCap='round';
+  if(hot>0){x.save();x.shadowColor=C.key;x.shadowBlur=18*hot;x.strokeStyle=`rgb(${Math.round(lerp(70,255,hot))},${Math.round(lerp(72,165,hot))},${Math.round(lerp(80,60,hot))})`;x.lineWidth=w;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(mx,my,ex,ey);x.stroke();x.restore()}
+  else{x.strokeStyle='#15171d';x.lineWidth=w+2;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(mx,my,ex,ey);x.stroke();
+    x.strokeStyle='#8e94a6';x.lineWidth=w*0.5;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(mx,my,ex,ey);x.stroke()}
+}
+// the tyre seen from the side. o: cx,cy,R,rot,tread(0..1),hairs(0..1 length),hot(0..1 hair glow),raw(0..1 green look),
+// rim(bool),hole(inner radius fraction, when no rim),worn(fn i->bool for tread hairs),side(0..1 sidewall hairs),t,depth
+function tyre(o){
+  o=Object.assign({cx:CX,cy:CY,R:380,rot:0,tread:1,hairs:0,hot:0,raw:0,rim:true,hole:0.58,worn:null,side:1,t:0,depth:46,hotIdx:-1,back:0,treadHot:null},o);
+  const R=o.R, raw=o.raw;
+  const base=[lerp(32,62,raw),lerp(34,70,raw),lerp(42,58,raw)];
+  const col=a=>`rgba(${base.map(Math.round).join(',')},${a})`;
+  x.save();x.translate(o.cx,o.cy);
+  if(o.back>0){x.save();x.globalCompositeOperation='lighter';const bg=x.createRadialGradient(0,0,R*0.9,0,0,R*1.45);bg.addColorStop(0,`rgba(255,200,140,${0.55*o.back})`);bg.addColorStop(0.35,`rgba(255,150,70,${0.22*o.back})`);bg.addColorStop(1,'rgba(255,120,40,0)');x.fillStyle=bg;x.beginPath();x.arc(0,0,R*1.45,0,TAU);x.fill();x.restore()}
+  // extruded body for thickness (back layers, darker)
+  shadow(()=>{x.fillStyle='#07080c';x.beginPath();x.arc(o.depth,o.depth*0.35,R,0,TAU);x.fill()},60,34);
+  for(let i=10;i>=1;i--){const k=i/10;x.fillStyle=`rgb(${Math.round(base[0]*0.55)},${Math.round(base[1]*0.55)},${Math.round(base[2]*0.55)})`;
+    x.beginPath();x.arc(o.depth*k,o.depth*0.35*k,R,0,TAU);x.fill()}
+  // tread grooves on the extruded band (seen on the right edge)
+  x.save();x.rotate(o.rot);
+  if(o.tread>0){x.strokeStyle=`rgba(0,0,0,${0.55*o.tread})`;x.lineWidth=7;
+    for(let k=0;k<36;k++){const a=k/36*TAU;x.beginPath();x.moveTo(Math.cos(a)*R*0.985,Math.sin(a)*R*0.985);x.lineTo(Math.cos(a)*R*0.985+o.depth*0.9,Math.sin(a)*R*0.985+o.depth*0.32);x.stroke()}}
+  x.restore();
+  // front face
+  const g=x.createRadialGradient(-R*0.3,-R*0.35,R*0.1,0,0,R*1.05);
+  g.addColorStop(0,col(1).replace(/rgba\((\d+),(\d+),(\d+),1\)/,(m,r,gg,b)=>`rgb(${+r+40},${+gg+42},${+b+48})`));g.addColorStop(0.6,col(1));g.addColorStop(1,`rgb(${Math.round(base[0]*0.5)},${Math.round(base[1]*0.5)},${Math.round(base[2]*0.5)})`);
+  x.fillStyle=g;x.beginPath();x.arc(0,0,R,0,TAU);x.fill();
+  x.save();x.rotate(o.rot);
+  // tread blocks on the rim of the face
+  if(o.tread>0){for(let k=0;k<36;k++){const a=(k+0.5)/36*TAU;x.save();x.rotate(a);
+      x.fillStyle=`rgba(0,0,0,${0.6*o.tread})`;x.fillRect(R*0.9,-5,R*0.1,10);
+      x.fillStyle=`rgba(255,255,255,${0.08*o.tread})`;x.fillRect(R*0.905,-11,R*0.09,4);x.restore()}}
+  // sidewall rings
+  x.strokeStyle='rgba(0,0,0,0.45)';x.lineWidth=R*0.02;x.beginPath();x.arc(0,0,R*0.86,0,TAU);x.stroke();
+  x.strokeStyle='rgba(255,255,255,0.08)';x.lineWidth=3;x.beginPath();x.arc(0,0,R*0.84,-2.6,-0.9);x.stroke();
+  // raised sidewall lettering dashes
+  x.fillStyle='rgba(255,255,255,0.07)';for(let k=0;k<14;k++){if(k%7>4)continue;x.save();x.rotate(k/14*TAU-2.2);x.fillRect(R*0.7,-14,R*0.09,28);x.restore()}
+  // the hole / rim
+  if(o.rim){
+    const rg=x.createRadialGradient(-R*0.15,-R*0.2,R*0.05,0,0,R*0.6);rg.addColorStop(0,'#eef3ff');rg.addColorStop(0.55,'#9aa6c2');rg.addColorStop(1,'#3e4868');
+    x.fillStyle='#0b0d14';x.beginPath();x.arc(0,0,R*0.6,0,TAU);x.fill();
+    x.fillStyle=rg;x.beginPath();x.arc(0,0,R*0.57,0,TAU);x.fill();
+    x.fillStyle='#1a2036';for(let k=0;k<5;k++){x.save();x.rotate(k/5*TAU);x.beginPath();x.moveTo(R*0.14,-R*0.05);x.lineTo(R*0.48,-R*0.17);x.arc(0,0,R*0.5,-0.34,0.34);x.lineTo(R*0.14,R*0.05);x.closePath();x.fill();x.restore()}
+    const hg=x.createRadialGradient(-10,-10,2,0,0,R*0.13);hg.addColorStop(0,'#ffffff');hg.addColorStop(1,'#59647f');x.fillStyle=hg;x.beginPath();x.arc(0,0,R*0.13,0,TAU);x.fill();
+    x.fillStyle='#2a3150';for(let k=0;k<5;k++){const a=k/5*TAU+0.6;x.beginPath();x.arc(Math.cos(a)*R*0.085,Math.sin(a)*R*0.085,R*0.016,0,TAU);x.fill()}
+  }else{
+    x.fillStyle='#070910';x.beginPath();x.arc(0,0,R*o.hole,0,TAU);x.fill();
+    x.strokeStyle='rgba(255,255,255,0.12)';x.lineWidth=4;x.beginPath();x.arc(0,0,R*o.hole,0.5,2.2);x.stroke();
+  }
+  // hairs: tread (silhouette) and sidewall
+  if(o.hairs>0){
+    const r=rnd(3);
+    for(let i=0;i<NT;i++){const a=i/NT*TAU+(r()-0.5)*0.05, len=(34+r()*26)*o.hairs*(R/380);
+      if(o.worn&&o.worn(i,a))continue;
+      hair(Math.cos(a)*R*0.99,Math.sin(a)*R*0.99,a+(r()-0.5)*0.4,len,6*(R/380),i===o.hotIdx?1:(o.treadHot!=null?o.treadHot:o.hot),o.t,i)}
+    for(let i=0;i<NS;i++){const a=i/NS*TAU+r()*0.2, rr=R*(0.66+r()*0.14), len=(14+r()*12)*o.hairs*o.side*(R/380);
+      hair(Math.cos(a)*rr,Math.sin(a)*rr,a+1.1+r()*1.6,len,4*(R/380),o.hot,o.t,i+99)}
+  }
+  x.restore();
+  // specular sheen on the face
+  x.save();x.globalCompositeOperation='lighter';const sg=x.createLinearGradient(-R,-R,R*0.2,R*0.2);sg.addColorStop(0,'rgba(170,190,255,0.10)');sg.addColorStop(0.5,'rgba(170,190,255,0)');x.fillStyle=sg;x.beginPath();x.arc(0,0,R,0,TAU);x.fill();x.restore();
+  x.restore();
+}
+// the segmented steel mould around the tyre. open 0 = clamped, 1 = far apart. heat 0..1. vents 0..1 (share of holes drilled)
+function mould(o){
+  o=Object.assign({cx:CX,cy:CY,R:380,open:0,heat:0,vents:0,n:8,t:0,ventFill:0,cover:1},o);
+  const R=o.R, T=R*0.34, gap=10;
+  x.save();x.translate(o.cx,o.cy);
+  for(let s=0;s<o.n;s++){
+    const a0=s/o.n*TAU+gap/R, a1=(s+1)/o.n*TAU-gap/R, am=(a0+a1)/2, off=o.open*R*0.55;
+    x.save();x.translate(Math.cos(am)*off,Math.sin(am)*off);
+    const seg=()=>{x.beginPath();x.arc(0,0,R+T,a0,a1);x.arc(0,0,R-2,a1,a0,true);x.closePath()};
+    shadow(()=>{x.fillStyle='#000';seg();x.fill()},40,20);
+    const g=x.createRadialGradient(-R*0.4,-R*0.5,R*0.2,0,0,R+T);g.addColorStop(0,'#dfe7f7');g.addColorStop(0.5,'#8794b3');g.addColorStop(1,'#2b3350');
+    x.fillStyle=g;seg();x.fill();
+    if(o.heat>0){x.save();seg();x.clip();x.globalCompositeOperation='lighter';
+      const hg=x.createRadialGradient(0,0,R*0.95,0,0,R+T);hg.addColorStop(0,rgba(ORANGE,0.55*o.heat*(0.85+0.15*Math.sin(o.t*4+s))));hg.addColorStop(1,rgba(ORANGE,0.05*o.heat));
+      x.fillStyle=hg;x.fillRect(-R-T,-R-T,2*(R+T),2*(R+T));x.restore()}
+    // inner teeth that carve the tread
+    x.fillStyle='#4a5576';for(let k=0;k<36;k++){const a=(k+0.5)/36*TAU;if(a<a0||a>a1)continue;x.save();x.rotate(a);x.fillRect(R*0.9,-5,R*0.1+2,10);x.restore()}
+    // vent holes: thin channels through the steel
+    const nv=Math.floor(o.vents*NT);
+    for(let k=0;k<NT;k++){const a=k/NT*TAU;if(a<a0||a>a1)continue;const ord=(k*29)%NT;if(ord>=nv)continue;
+      x.save();x.rotate(a);x.fillStyle='#0a0c14';x.fillRect(R,-2.5,T*0.9,5);
+      if(o.ventFill>0){glow(C.key,12,()=>{x.fillStyle=rgba(ORANGE,1);x.fillRect(R,-2.5,T*0.9*o.ventFill,5)})}
+      x.fillStyle='#05060a';x.beginPath();x.arc(R+T*0.92,0,4,0,TAU);x.fill();x.restore()}
+    // edge highlight
+    x.strokeStyle='rgba(255,255,255,0.35)';x.lineWidth=3;x.beginPath();x.arc(0,0,R+T,a0,a1);x.stroke();
+    x.restore();
+  }
+  x.restore();
+}
+function steam(px,py,k,t,seed,R){if(k<=0)return;const r=rnd(seed||4);x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<16;i++){const ph=(t*0.5+r())%1, sx=px+(r()-0.5)*R*1.2+Math.sin(t*2+i)*16, sy=py+(r()-0.5)*R*0.9-ph*R*0.6, sr=20+ph*50;
+    const g=x.createRadialGradient(sx,sy,0,sx,sy,sr);g.addColorStop(0,`rgba(235,240,255,${0.16*k*(1-ph)})`);g.addColorStop(1,'rgba(235,240,255,0)');x.fillStyle=g;x.beginPath();x.arc(sx,sy,sr,0,TAU);x.fill()}
+  x.restore()}
+
+// ---- cross-section close-up (steel on top with teeth hanging down, rubber rising from below)
+const SX0=-900, SX1=1980, STOP=430, SBOT=760, TOOTH=880, PITCH=240;
+const gapAt=px=>{const m=((px-60)%PITCH+PITCH)%PITCH;return m>=120};       // true inside a groove of the mould
+const gapC=i=>60+i*PITCH+180;                                                // groove centre x (groove i)
+function section(o){
+  o=Object.assign({rise:1,pocket:0,vents:0,ventOrder:null,air:0,follow:0,set:0,t:0,flaw:0,hotVent:-99},o);
+  const level=lerp(1240,SBOT,o.rise), pk=o.pocket;
+  // steel block
+  shadow(()=>{x.fillStyle='#000';x.fillRect(SX0,STOP,SX1-SX0,SBOT-STOP)},50,24);
+  const sg=x.createLinearGradient(0,STOP,0,TOOTH);sg.addColorStop(0,'#6f7b98');sg.addColorStop(0.5,'#46506d');sg.addColorStop(1,'#252b42');
+  x.fillStyle=sg;x.fillRect(SX0,STOP,SX1-SX0,SBOT-STOP);
+  for(let px=60-PITCH*5;px<SX1;px+=PITCH){const tg=x.createLinearGradient(px,0,px+120,0);tg.addColorStop(0,'#3a4463');tg.addColorStop(0.5,'#6d7a9a');tg.addColorStop(1,'#262d46');x.fillStyle=tg;x.fillRect(px,SBOT-2,120,TOOTH-SBOT+2)}
+  x.fillStyle='rgba(255,255,255,0.25)';x.fillRect(SX0,STOP,SX1-SX0,5);
+  {const r=rnd(33);x.strokeStyle='rgba(255,255,255,0.06)';x.lineWidth=2;for(let i=0;i<60;i++){const yy=STOP+10+r()*(SBOT-STOP-20),xx=SX0+r()*(SX1-SX0);x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+80+r()*200,yy);x.stroke()}}
+  // heat shimmer on steel
+  x.save();x.globalCompositeOperation='lighter';const hg=x.createLinearGradient(0,STOP,0,TOOTH);hg.addColorStop(0,'rgba(255,155,47,0)');hg.addColorStop(1,'rgba(255,155,47,0.18)');x.fillStyle=hg;x.fillRect(SX0,STOP,SX1-SX0,TOOTH-STOP);x.restore();
+  // vent channels
+  for(let i=-5;i<9;i++){const vx=gapC(i), vo=o.ventOrder?o.ventOrder(i):0;if(vo>o.vents)continue;
+    x.fillStyle='#05060a';x.fillRect(vx-13,STOP,26,SBOT-STOP);
+    x.fillStyle='rgba(255,255,255,0.3)';x.fillRect(vx+13,STOP,3,SBOT-STOP);x.fillStyle='rgba(0,0,0,0.5)';x.fillRect(vx-16,STOP,3,SBOT-STOP);}
+  // rubber
+  const top=px=>{let f=gapAt(px)?SBOT+pk:TOOTH;return Math.max(level,f)};
+  x.save();x.beginPath();x.moveTo(SX0,1400);for(let px=SX0;px<=SX1;px+=6)x.lineTo(px,top(px));x.lineTo(SX1,1400);x.closePath();
+  const rg=x.createLinearGradient(0,SBOT,0,1300);rg.addColorStop(0,'#4a4f5e');rg.addColorStop(0.25,'#2d3039');rg.addColorStop(1,'#16181e');x.fillStyle=rg;x.fill();
+  x.strokeStyle='rgba(255,255,255,0.2)';x.lineWidth=3;x.stroke();x.restore();
+  // trapped air pockets (when rubber has reached the groove tops)
+  if(pk>0&&level<=SBOT+pk+1){for(let i=-5;i<9;i++){const gx=gapC(i), vo=o.ventOrder?o.ventOrder(i):0, vented=vo<=o.vents;
+      const a=vented?clamp(1-o.air):1; if(a<=0.02)continue;
+      x.save();x.globalAlpha=a*(1-0.75*o.flaw);glow(rgba(BLUE,1),20,()=>{const g=x.createLinearGradient(0,SBOT,0,SBOT+pk);g.addColorStop(0,rgba(BLUE,0.75));g.addColorStop(1,rgba(BLUE,0.35));x.fillStyle=g;x.beginPath();x.roundRect(gx-58,SBOT+2,116,pk-4,18);x.fill()});
+      // little bubbles inside the pocket
+      const r=rnd(50+i);x.strokeStyle='rgba(230,250,255,0.8)';x.lineWidth=3;for(let q=0;q<5;q++){x.beginPath();x.arc(gx-40+r()*80,SBOT+14+r()*(pk-28)+Math.sin(o.t*4+q)*4,4+r()*6,0,TAU);x.stroke()}
+      x.restore()}}
+  // air streaming up the vents and rubber following
+  for(let i=-5;i<9;i++){const vx=gapC(i), vo=o.ventOrder?o.ventOrder(i):0;if(vo>o.vents||o.air<=0)continue;
+    const r=rnd(90+i);
+    if(o.air<1.3){x.save();x.beginPath();x.rect(vx-13,STOP-200,26,SBOT-STOP+200+pk);x.clip();for(let q=0;q<10;q++){const ph=(o.t*1.3+r())%1, by=lerp(SBOT+pk*0.6,STOP-150,ph);
+      x.fillStyle=rgba(BLUE,0.9*(1-clamp(o.air-0.3)));x.beginPath();x.arc(vx+Math.sin(o.t*8+q)*3,by,7+r()*4,0,TAU);x.fill()}x.restore()}
+    // puffs leaving the top
+    x.save();x.globalCompositeOperation='lighter';for(let q=0;q<4;q++){const ph=(o.t*0.8+q/4)%1, py=STOP-20-ph*160, a=0.35*(1-ph)*clamp(1.2-o.air*0.5);
+      const g=x.createRadialGradient(vx,py,0,vx,py,30+ph*50);g.addColorStop(0,rgba(BLUE,a));g.addColorStop(1,rgba(BLUE,0));x.fillStyle=g;x.beginPath();x.arc(vx,py,80,0,TAU);x.fill()}x.restore();
+    if(o.follow>0){const hgt=(SBOT-STOP)*0.62*o.follow, hot=1-o.set, isHot=i===o.hotVent;
+      const f=()=>{const gg=x.createLinearGradient(vx-12,0,vx+12,0);gg.addColorStop(0,hot>0.2?`rgb(${Math.round(lerp(40,200,hot))},${Math.round(lerp(42,90,hot))},${Math.round(lerp(50,30,hot))})`:'#2a2d36');gg.addColorStop(0.5,hot>0.2?`rgb(${Math.round(lerp(80,255,hot))},${Math.round(lerp(84,170,hot))},${Math.round(lerp(96,70,hot))})`:'#555a68');gg.addColorStop(1,'#1d1f27');
+        x.fillStyle=gg;x.beginPath();x.roundRect(vx-12,SBOT+pk-hgt-6,24,hgt+8,12);x.fill()};
+      hot>0.2?glow(C.key,isHot?40:22,f):f()}
+  }
+  // flaw marks (red) where air stayed
+  if(o.flaw>0){for(let i=-5;i<9;i++){const gx=gapC(i),py=SBOT+pk;x.save();x.globalAlpha=o.flaw;
+      x.fillStyle='#07080c';x.beginPath();x.ellipse(gx,py+2,46*o.flaw,34*o.flaw,0,0,Math.PI);x.fill();
+      x.fillStyle='#07080c';x.beginPath();x.arc(gx-30,py+50,12*o.flaw,0,TAU);x.arc(gx+28,py+60,9*o.flaw,0,TAU);x.fill();
+      glow(C.bad,24,()=>{x.strokeStyle=C.bad;x.lineWidth=6;x.beginPath();x.ellipse(gx,py+2,46*o.flaw,34*o.flaw,0,0,Math.PI);x.stroke();x.beginPath();x.arc(gx-30,py+50,12*o.flaw,0,TAU);x.stroke();x.beginPath();x.arc(gx+28,py+60,9*o.flaw,0,TAU);x.stroke()});x.restore()}}
+}
+function tube(px,py,s,k,t){ // toothpaste tube being squeezed, ribbon comes out
+  x.save();x.translate(px,py);x.scale(s,s);
+  const sq=0.35*k;
+  shadow(()=>{const g=x.createLinearGradient(0,-60,0,60);g.addColorStop(0,'#f4f7ff');g.addColorStop(0.5,'#c9d3ea');g.addColorStop(1,'#7f8cab');x.fillStyle=g;
+    x.beginPath();x.moveTo(-190,-70);x.lineTo(-10,-60+sq*40);x.lineTo(20,-22);x.lineTo(20,22);x.lineTo(-10,60-sq*40);x.lineTo(-190,70);x.closePath();x.fill()},20,10);
+  x.fillStyle=C.cool;x.fillRect(-150,-14,110,28);
+  x.fillStyle='#e6ecf8';x.fillRect(20,-16,26,32);
+  const len=200*k;glow(C.key,20,()=>{x.strokeStyle='#ffd9a8';x.lineWidth=22;x.lineCap='round';x.beginPath();x.moveTo(46,0);for(let q=0;q<=20;q++){const u=q/20;x.lineTo(46+u*len,Math.sin(u*6+t*2)*10*u)}x.stroke()});
+  // squeezing fingers (arrows)
+  drawArrow(-100,-150,-100,-80+sq*20,t,0,0.01,C.ink,8);drawArrow(-100,150,-100,80-sq*20,t,0,0.01,C.ink,8);
+  x.restore();
+}
+function road(t,speed,y){ // asphalt strip scrolling under the tyre
+  const g=x.createLinearGradient(0,y,0,y+260);g.addColorStop(0,'#3a3f4d');g.addColorStop(1,'#15171e');x.fillStyle=g;x.fillRect(-400,y,1900,260);
+  const r=rnd(61);x.fillStyle='rgba(255,255,255,0.12)';for(let i=0;i<140;i++){const px=((r()*1900-t*speed)%1900+1900)%1900-400;x.fillRect(px,y+8+r()*240,3+r()*4,3)}
+  x.fillStyle='rgba(255,235,160,0.8)';for(let i=0;i<8;i++){const px=((i*260-t*speed)%2080+2080)%2080-500;x.fillRect(px,y+150,140,16)}
+  x.fillStyle='rgba(255,255,255,0.35)';x.fillRect(-400,y,1900,3);
+}
+
+const SHOTS={
+hook(t,d){
+  const rot=t*0.3;
+  const hx=CX+Math.cos(-0.75)*380*1.08, hy=CY+Math.sin(-0.75)*380*1.08;
+  F(t,[{t:0,x:hx-40,y:hy+40,z:2.8},{t:0.4*d,x:hx-80,y:hy+70,z:2.4},{t:d,x:CX+40,y:CY-20,z:1.2}],()=>{
+    // the hot hair is the one that is currently at the upper right
+    const idx=((Math.round((-0.75-rot)/TAU*NT)%NT)+NT)%NT;
+    tyre({rot,hairs:1.15,t,hotIdx:idx,back:1});
+    pulseRing(hx,hy,80,t,C.key);
+  },()=>{
+    L('HAIRS?!',330,1180,110,C.key,t,-1);
+    L('BRAND NEW TYRE',540,520,80,C.cool,t,0.5*d);
+  },'#20263f');
+},
+mould(t,d){
+  const cl=ease(prog(t,0.1*d,0.6*d)), heat=ease(prog(t,0.5*d,0.95*d));
+  F(t,[{t:0,x:CX,y:CY,z:1.35},{t:0.6*d,x:CX,y:CY,z:0.98},{t:d,x:CX+10,y:CY+10,z:1.05}],()=>{
+    tyre({rot:0.05*Math.sin(t),tread:0,hairs:0,raw:1,rim:false,R:330,depth:34,t});
+    mould({R:340,open:1.4*(1-cl),heat,t});
+    if(cl>=1)for(let s=0;s<8;s++){const a=(s+0.5)/8*TAU;pulseRing(CX+Math.cos(a)*420,CY+Math.sin(a)*420,16,t+s*0.1,C.key)}
+  },()=>{
+    L('SOFT RUBBER',540,470,78,C.cool,t,0.05);
+    bar(960,620,480,heat,C.key,'HEAT',t,0.45*d);
+    if(cl>0.9)L('HOT STEEL MOULD',500,1250,72,C.key,t,0.6*d);
+  },'#221c38');
+},
+bladder(t,d){
+  const inf=ease(prog(t,0.08*d,0.75*d)), pct=Math.round(100*inf);
+  F(t,[{t:0,x:CX,y:CY,z:1.0},{t:0.6*d,x:CX+120,y:CY-140,z:1.5},{t:d,x:CX+150,y:CY-170,z:1.62}],()=>{
+    const R=lerp(318,340,inf);
+    tyre({R,rot:0,tread:inf,hairs:0,raw:lerp(1,0.6,inf),rim:false,hole:lerp(0.58,0.62,inf),depth:34,t});
+    // the swelling steam bag inside the hole
+    const br=lerp(80,R*0.6,inf)+Math.sin(t*5)*4*inf;
+    glow(C.key,50*inf,()=>{const g=x.createRadialGradient(CX-br*0.3,CY-br*0.35,br*0.1,CX,CY,br);g.addColorStop(0,'#fff1d6');g.addColorStop(0.5,'#ffb15a');g.addColorStop(1,'#c4541a');x.fillStyle=g;x.beginPath();
+      for(let q=0;q<=48;q++){const a=q/48*TAU, w=1+0.05*Math.sin(a*5+t*3)*(1-inf*0.6);q?x.lineTo(CX+Math.cos(a)*br*w,CY+Math.sin(a)*br*w):x.moveTo(CX+Math.cos(a)*br*w,CY+Math.sin(a)*br*w)}x.fill()});
+    steam(CX,CY,1,t,8,br);
+    mould({R:340,open:0,heat:0.8,t});
+    for(let s=0;s<6;s++){const a=s/6*TAU+0.3;drawArrow(CX+Math.cos(a)*(br*0.55),CY+Math.sin(a)*(br*0.55),CX+Math.cos(a)*(br+60),CY+Math.sin(a)*(br+60),t,0.15*d+s*0.05,0.55*d+s*0.05,C.key2,9)}
+  },()=>{
+    L('STEAM BAG',540,500,80,C.key,t,0.1*d);
+    counter('PRESSURE',pct,'%',860,1110,t,0.15*d,C.key);
+  },'#2a1c3a');
+},
+trapped(t,d){
+  const rise=ease(prog(t,0.02*d,0.5*d)), pk=lerp(0,70,prog(t,0.3*d,0.5*d)), fl=prog(t,0.72*d,0.85*d);
+  const tr=ease(prog(t,0.45*d,0.9*d));
+  F(t,[{t:0,x:CX,y:860,z:1.0},{t:0.5*d,x:CX,y:840,z:1.15},{t:d,x:gapC(1),y:850,z:2.3}],()=>{
+    section({rise,pocket:pk,t,flaw:fl,ventOrder:()=>9,vents:0});
+    drawArrow(CX-150,1210,CX-150,1000,t,0.0,0.35*d,C.ink,10);drawArrow(CX+150,1210,CX+150,1000,t,0.0,0.35*d,C.ink,10);
+    if(tr>0)pulseRing(gapC(1),SBOT+35,70,t,C.cool);
+  },()=>{
+    L('STEEL',180,520,70,C.ink,t,0.05);
+    L('RUBBER',880,1230,70,C.ink,t,0.05);
+    if(tr>0)L('TRAPPED AIR',540,480,88,C.cool,t,0.45*d);
+    if(fl>0)L('HOLES & DENTS',760,1240,80,C.bad,t,0.72*d);
+  },'#1a2444');
+},
+vents(t,d){
+  const dv=prog(t,0.05*d,0.6*d), pull=ease(prog(t,0.35*d,0.95*d));
+  const ord=i=>((i+5)*5%14)/14;
+  const n=Math.round(lerp(0,100,ease(prog(t,0.05*d,0.8*d))));
+  F(t,[{t:0,x:gapC(1),y:720,z:1.7},{t:0.35*d,x:gapC(1)+40,y:720,z:1.5},{t:d,x:CX,y:800,z:0.72}],()=>{
+    section({rise:1,pocket:70,t,vents:dv,ventOrder:ord});
+    // drill sparks at the newest hole
+    for(let i=-5;i<9;i++){const o=ord(i);const k=prog(dv,o-0.001,o+0.12);if(k>0&&k<1){const vx=gapC(i);glow(C.key,30,()=>{x.fillStyle=rgba(ORANGE,1-k);x.fillRect(vx-13,STOP+(SBOT-STOP)*(1-Math.min(1,k*3)),26,(SBOT-STOP)*Math.min(1,k*3))});x.save();x.globalCompositeOperation='lighter';
+      const g=x.createRadialGradient(vx,STOP,0,vx,STOP,90);g.addColorStop(0,`rgba(255,240,200,${1-k})`);g.addColorStop(1,'rgba(255,150,40,0)');x.fillStyle=g;x.beginPath();x.arc(vx,STOP,90,0,TAU);x.fill();
+      const r=rnd(i+20);for(let q=0;q<10;q++){const a=-Math.PI*r(),v=40+120*k*r();x.fillStyle=rgba([255,207,90],1-k);x.beginPath();x.arc(vx+Math.cos(a)*v,STOP+Math.sin(a)*v+k*k*60,4,0,TAU);x.fill()}x.restore()}}
+  },()=>{
+    counter('TINY HOLES',n>=100?'100s':n,'',540,1130,t,0.05*d,C.key);
+    if(pull>0.6)L('AIR GETS A WAY OUT',540,1265,66,C.cool,t,0.7*d);
+  },'#1a2444');
+},
+escape(t,d){
+  const air=prog(t,0.02*d,0.6*d), fol=ease(prog(t,0.35*d,0.9*d)), tk=ease(prog(t,0.2*d,0.8*d));
+  F(t,[{t:0,x:gapC(1),y:720,z:1.5},{t:0.45*d,x:gapC(1)+60,y:640,z:2.1},{t:d,x:gapC(1)+90,y:600,z:2.3}],()=>{
+    section({rise:1,pocket:lerp(70,0,ease(air)),t,vents:1,ventOrder:()=>0,air:air*1.4,follow:fol,set:0,hotVent:1});
+    if(fol>0.2)pulseRing(gapC(1),SBOT-(SBOT-STOP)*0.62*fol,34,t,C.key);
+  },()=>{
+    if(air>0.2)L('AIR OUT',760,470,80,C.cool,t,0.15*d);
+    if(fol>0.15)L('RUBBER FOLLOWS',540,1265,74,C.key,t,0.4*d);
+    if(tk>0){x.save();x.globalAlpha=tk;tube(640,1100,0.95,tk,t);x.restore()}
+  },'#1c2142');
+},
+hairs(t,d){
+  const set=ease(prog(t,0.02*d,0.3*d)), op=ease(prog(t,0.3*d,0.7*d)), gr=ease(prog(t,0.35*d,0.75*d));
+  const n=Math.round(lerp(0,NT+NS,ease(prog(t,0.4*d,0.85*d))));
+  F(t,[{t:0,x:CX,y:CY,z:1.15},{t:0.35*d,x:CX,y:CY,z:1.0},{t:d,x:CX,y:CY,z:0.82}],()=>{
+    tyre({R:340,rot:0.25*op,tread:1,hairs:gr,hot:(1-set)*0.6+0.4*(1-op),rim:false,hole:0.6,depth:34,t,side:1});
+    mould({R:340,open:op*1.2,heat:0.5*(1-op),vents:1,ventFill:1-set*0.6,t});
+    if(op>0.9)pulseRing(CX+Math.cos(-0.8)*370,CY+Math.sin(-0.8)*370,40,t,C.key);
+  },()=>{
+    L('IT SETS',540,490,80,C.cool,t,0.05);
+    if(n>0)counter('HAIRS',n,'',540,1170,t,0.4*d,C.key);
+  },'#221c38');
+},
+road(t,d){
+  const rot=t*1.6, mi=Math.min(5,Math.floor(lerp(0,5.99,prog(t,0.1*d,0.85*d))));
+  const wearStart=0.15*d;
+  F(t,[{t:0,x:CX,y:CY+60,z:1.15},{t:0.45*d,x:CX-60,y:CY+270,z:2.2},{t:d,x:CX-80,y:CY+290,z:2.5}],()=>{
+    road(t,520,CY+330);
+    // contact bottom (angle pi/2). a tread hair is worn once its angle has passed the bottom after wearStart
+    const rot0=wearStart*1.6;
+    const worn=(i,a)=>{if(t<wearStart)return false;const a0=((a+rot0)%TAU+TAU)%TAU, passed=(rot-rot0);let need=((Math.PI/2-a0)%TAU+TAU)%TAU;return passed>=need};
+    tyre({cx:CX,cy:CY+4*Math.abs(Math.sin(t*9)),R:330,rot,tread:1,hairs:1.2,rim:true,depth:34,t,worn,treadHot:0.85});
+    if(t>wearStart){x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(CX,CY+330,0,CX,CY+330,120);g.addColorStop(0,`rgba(255,220,160,${0.5+0.2*Math.sin(t*20)})`);g.addColorStop(1,'rgba(255,150,60,0)');x.fillStyle=g;x.beginPath();x.arc(CX,CY+330,120,0,TAU);x.fill();x.restore()}
+    // rubbed-off bits flying back
+    if(t>wearStart){const r=rnd(70);for(let i=0;i<22;i++){const ph=(t*1.2+r())%1;x.fillStyle=`rgba(60,64,78,${1-ph})`;x.beginPath();x.arc(CX-40-ph*360,CY+325-Math.sin(ph*3)*60*r(),3+r()*4,0,TAU);x.fill()}}
+  },()=>{
+    L('NO EXTRA GRIP',540,500,84,C.cool,t,0.05);
+    if(t>0.3*d)L('SAME',88,1120,52,C.cool,t,0.3*d);
+    counter('MILES',mi,'',860,690,t,0.15*d,C.key);
+    bar(60,640,420,0.55+0.01*Math.sin(t*3),C.cool,'GRIP',t,0.1*d);
+    if(t>0.5*d)L('TREAD HAIRS: GONE',540,1240,70,C.key,t,0.5*d);
+  },'#1c2340');
+},
+payoff(t,d){
+  const gl=ease(prog(t,0.05*d,0.4*d)), wisp=prog(t,0.25*d,d);
+  const rot=t*0.06, ha=63/NT*TAU+rot, tx=CX+Math.cos(ha)*420, ty=CY+Math.sin(ha)*420;
+  F(t,[{t:0,x:tx-20,y:ty+30,z:2.8},{t:0.35*d,x:tx-30,y:ty+40,z:2.4},{t:0.8*d,x:CX,y:CY,z:1.0},{t:d,x:CX,y:CY+10,z:0.94}],()=>{
+    // one big air trail leaving the hero hair
+    {x.save();x.globalCompositeOperation='lighter';for(let q=0;q<7;q++){const ph=(t*0.8+q/7)%1, rr=430+ph*200, aa=ha+Math.sin(ph*5+t)*0.04;
+      const px=CX+Math.cos(aa)*rr, py=CY+Math.sin(aa)*rr, g=x.createRadialGradient(px,py,0,px,py,22+ph*30);g.addColorStop(0,rgba(BLUE,0.7*(1-ph)));g.addColorStop(1,rgba(BLUE,0));x.fillStyle=g;x.beginPath();x.arc(px,py,60,0,TAU);x.fill()}x.restore()}
+    // blue air wisps leaving every tread hair tip
+    if(wisp>0){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<NT;i+=2){const a=i/NT*TAU+rot;for(let q=0;q<2;q++){const ph=(t*0.7+q*0.5+i*0.13)%1, rr=380+40+ph*160;
+      const px=CX+Math.cos(a)*rr, py=CY+Math.sin(a)*rr, g=x.createRadialGradient(px,py,0,px,py,26);g.addColorStop(0,rgba(BLUE,0.55*(1-ph)*wisp));g.addColorStop(1,rgba(BLUE,0));x.fillStyle=g;x.beginPath();x.arc(px,py,26,0,TAU);x.fill()}}x.restore()}
+    tyre({rot,hairs:1.1,hot:gl,t,hotIdx:63,back:0.6});
+  },()=>{
+    L('NOT A FEATURE',540,500,84,C.cool,t,0.05*d);
+    if(t<0.5*d){L('AIR',800,640,70,C.cool,t,0.1*d);L('RUBBER',300,1150,70,C.key,t,0.2*d)}
+    if(t>0.45*d)L('LEFTOVER RUBBER',540,1245,80,C.key,t,0.45*d);
+  },'#2a1d44');
+},
+};
+window.draw=(t,d,p)=>{(SHOTS[(p&&p.shot)||'hook']||SHOTS.hook)(t,d)};
+</script></body></html>

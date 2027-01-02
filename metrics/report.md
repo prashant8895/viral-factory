@@ -1,6 +1,6 @@
 # Oh That's Why: numbers review
 
-Updated 02 Jan 2027, 02:57 IST. English page, 54 videos, 84,259 views in total (YouTube 31,060, Instagram 27,771, Facebook 25,428). Median watch 22% (12 s on Instagram, 20 s on YouTube), median shares 0 per 1k views.
+Updated 02 Jan 2027, 06:42 IST. English page, 54 videos, 84,370 views in total (YouTube 31,161, Instagram 27,778, Facebook 25,431). Median watch 22% (12 s on Instagram, 20 s on YouTube), median shares 0 per 1k views.
 
 Hindi page (paused 12 Nov): 7 videos, 867 views in total.
 
@@ -10,13 +10,13 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Platform | Videos | Total views | Median views (72 h) | Last 5 / 7 before | Sec watched | Watch % |
 |---|---|---|---|---|---|---|
-| YouTube | 54 | 31,060 | 446 | 357 / 617 | 20 s | 40% |
-| Instagram | 54 | 27,771 | 169 | 1,256 / 326 | 12 s | 23% |
-| Facebook | 54 | 25,428 | 227 | 214 / 230 | 5.2 s | 9.2% |
+| YouTube | 54 | 31,161 | 446 | 361 / 617 | 20 s | 40% |
+| Instagram | 54 | 27,778 | 169 | 1,256 / 326 | 12 s | 23% |
+| Facebook | 54 | 25,431 | 227 | 214 / 230 | 5.2 s | 9.2% |
 
 ### YouTube
 
-- YouTube is DOWN: last 5 videos median 357 views vs 617 for the 7 before them.
+- YouTube is DOWN: last 5 videos median 361 views vs 617 for the 7 before them.
 - bucket: 'seen-but-missed' beats 'how it works' (716 vs 370 median views, 23 vs 26 videos).
 - hook_style: 'question' beats 'question-first' (941 vs 189 median views, 4 vs 4 videos).
 - The 7 videos of 2026-11-06 to 2026-11-11 lead (650 vs 189 median views), but they were 'photo', 'kokoro' all at once (picture_style, voice), so we can't tell which one did it.
@@ -26,7 +26,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 #### Why it works on YouTube
 
-- What moves with views here (rank correlation, + = more of it, more views): engaged views % +0.58; % of views from the Shorts feed +0.44; seconds watched +0.29; % of the video watched +0.20; likes per 1k views +0.06
+- What moves with views here (rank correlation, + = more of it, more views): engaged views % +0.58; % of views from the Shorts feed +0.44; seconds watched +0.29; % of the video watched +0.20; likes per 1k views +0.07
 - Hit: HOW DO SHOP TAGS WORK? (1,312). Why: seconds watched 28 vs 20 typical; likes per 1k views 21.5 vs 13.1 typical; % of views from search 8.6 vs 3.1 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?'); about a car part or a household object people own
 - Hit: WHY THIS MESH? (1,289). Why: % of the video watched 54.2 vs 40.05 typical; likes per 1k views 30 vs 13.1 typical; % still watching at the end 12 vs 7.15 typical. Content: line 1 is a direct Why/How/What question; title is a plain searchable question ('Why do airplane windows have holes?'); about a car part or a household object people own; under 50 s
 - Hit: PLANE WINDOW HOLE? (1,249). Why: likes per 1k views 21 vs 13.1 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
@@ -34,8 +34,8 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - Hit: WHY IS THE TAPE TIP LOOSE? (1,222). Why: seconds watched 32 vs 20 typical; % of the video watched 50.9 vs 40.05 typical; likes per 1k views 18 vs 13.1 typical; % still watching at the end 19.2 vs 7.15 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?')
 - Hit: WHY TWO FLUSH BUTTONS? (1,192). Why: seconds watched 33 vs 20 typical; % of views from search 6 vs 3.1 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
 - Hit: IT'S NOT A SHOE CLEANER! (1,059). Why: % of the video watched 54.2 vs 40.05 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); line 1 is a bold claim or myth-bust ('X is NOT...', '...wrong your whole life'); title carries a twist in CAPS ('NOT a shoe cleaner', 'They started WHITE'); busts a common belief (the video says what people wrongly think); under 50 s
-- Hit: THE HOLE YOU SKIP (1,057). Why: % of the video watched 52 vs 40.05 typical; likes per 1k views 23.6 vs 13.1 typical; engaged views % 62.2 vs 49.05 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); line 1 is a bold claim or myth-bust ('X is NOT...', '...wrong your whole life'); busts a common belief (the video says what people wrongly think); under 50 s
-- Hit: WHY WRINKLY FINGERS? (1,054). Why: engaged views % 61.4 vs 49.05 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?'); about a car part or a household object people own
+- Hit: THE HOLE YOU SKIP (1,057). Why: % of the video watched 52 vs 40.05 typical; likes per 1k views 23.6 vs 13.1 typical; engaged views % 62 vs 48.9 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); line 1 is a bold claim or myth-bust ('X is NOT...', '...wrong your whole life'); busts a common belief (the video says what people wrongly think); under 50 s
+- Hit: WHY WRINKLY FINGERS? (1,054). Why: engaged views % 61.4 vs 48.9 typical. Content: title is a plain searchable question ('Why do airplane windows have holes?'); about a car part or a household object people own
 - Hit: WHY DOES MY RECEIPT GO BLACK? (1,004). Why: no signal stands out. Content: title is a plain searchable question ('Why do airplane windows have holes?'); under 50 s
 - Hit: WHAT'S THIS TOOTHPASTE SQUARE? (926). Why: % of views from search 5.5 vs 3.1 typical. Content: line 1 talks to the viewer about something THEY do or have seen ('You've been...', 'You've seen these...'); title is a plain searchable question ('Why do airplane windows have holes?'); busts a common belief (the video says what people wrongly think); about a car part or a household object people own
 - Hit: ONE PIN IS LONGER? (899). Why: likes per 1k views 31 vs 13.1 typical; % still watching at the end 13.4 vs 7.15 typical. Content: line 1 is a direct Why/How/What question; title is a plain searchable question ('Why do airplane windows have holes?'); under 50 s
@@ -101,11 +101,11 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 ## What to do next
 
-- bucket: 'seen-but-missed' beats 'how it works' (1,618 vs 1,166 median views, 1,903 vs 1,391 average, 23 vs 26 videos). Lean towards 'seen-but-missed'.
-- hook_style: 'dare' leads on median views (1,738 vs 1,284) but not on average (1,643 vs 1,336): it lifts the weak videos, not the hits. No change yet.
-- picture_style: 'motion-graphics' beats 'illustration-bold' (1,648 vs 928 median views, 1,622 vs 906 average, 16 vs 4 videos). Lean towards 'motion-graphics'.
-- voice: 'clone' leads on median views (1,375 vs 974) but not on average (1,576 vs 1,455): it lifts the weak videos, not the hits. No change yet.
-- length_band: '40-50s' beats '70s+' (1,618 vs 1,067 median views, 1,569 vs 1,161 average, 25 vs 8 videos). Lean towards '40-50s'.
+- bucket: 'seen-but-missed' beats 'how it works' (1,619 vs 1,166 median views, 1,908 vs 1,391 average, 23 vs 26 videos). Lean towards 'seen-but-missed'.
+- hook_style: 'dare' leads on median views (1,738 vs 1,284) but not on average (1,644 vs 1,336): it lifts the weak videos, not the hits. No change yet.
+- picture_style: 'motion-graphics' beats 'illustration-bold' (1,648 vs 928 median views, 1,629 vs 906 average, 16 vs 4 videos). Lean towards 'motion-graphics'.
+- voice: 'clone' leads on median views (1,375 vs 974) but not on average (1,578 vs 1,455): it lifts the weak videos, not the hits. No change yet.
+- length_band: '40-50s' beats '70s+' (1,619 vs 1,067 median views, 1,574 vs 1,161 average, 25 vs 8 videos). Lean towards '40-50s'.
 - People watch a median 12 s on Instagram and 20 s on YouTube whatever the video's length. The first real answer must land inside those first 12 s; judge hold by seconds watched and skip rate, not watch % (watch % drops on its own when videos get longer). Length itself is set by the playbook, not by this rule.
 - Top videos so far: WHAT'S THIS TOOTHPASTE SQUARE? (seen-but-missed, 7,156 views); WHY ARE FOG LIGHTS SO LOW? (how it works, 5,349 views); IT'S NOT A SHOE CLEANER! (seen-but-missed, 3,188 views). Pitch more topics like these.
 - Weakest: WINTER HAZE? NOT JUST FOG (india everyday, 438); WHY THREE QR SQUARES? (how it works, 430); WHY IT'S HOTTER THAN BOILING (how it works, 286). Avoid these angles unless a new twist.
@@ -117,7 +117,7 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 - Recommendation for Instagram: Instagram hits share this: under 50 s (77% of hits vs 40% of the rest). Do more of it on Instagram.
 - Recommendation for Facebook: Facebook hits share this: about a car part or a household object people own (80% of hits vs 48% of the rest). Do more of it on Facebook.
 - length_band: the platforms disagree (YouTube best: '40-50s', Instagram best: '40-50s', Facebook best: '50-70s'). Don't follow the all-platform rule blindly: YouTube has its own cut, so tune that cut for YouTube and the full video for Instagram and Facebook.
-- YouTube only: YouTube is DOWN: last 5 videos median 357 views vs 617 for the 7 before them.
+- YouTube only: YouTube is DOWN: last 5 videos median 361 views vs 617 for the 7 before them.
 - YouTube only: bucket: 'seen-but-missed' beats 'how it works' (716 vs 370 median views, 23 vs 26 videos).
 - YouTube only: hook_style: 'question' beats 'question-first' (941 vs 189 median views, 4 vs 4 videos).
 - YouTube only: The 7 videos of 2026-11-06 to 2026-11-11 lead (650 vs 189 median views), but they were 'photo', 'kokoro' all at once (picture_style, voice), so we can't tell which one did it.
@@ -140,14 +140,14 @@ Judge every change per platform: a format can win on Facebook and lose on YouTub
 
 | Date | Hook | Bucket | Hook style | Len | Late | 24 h | 72 h | Now | Watch YT / IG / FB | Sec watched IG / YT | IG skip | Shares/1k | Follows | Views YT | IG | FB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2027-01-01 | NEVER MEANT TO BE THERE | seen-but-missed | accusation | 42s | -2m | – | – | 1,236 | – / 30% / 6.2% | 13 s / – | 33% | 0 | 0 | 752 | 237 | 247 |
-| 2026-12-31 | WHY MUST IT CRACK? | seen-but-missed | dare | 45s | -2m | 739 | – | 739 | – / 18% / 9.3% | 8.1 s / – | 46% | 0 | 0 | 357 | 150 | 232 |
-| 2026-12-30 | THE STRING IS A MATCH | how it works | hidden-detail | 45s | -2m | 459 | 476 | 476 | 20% / 17% / 4.5% | 7.6 s / 9 s | 43% | 0 | 0 | 127 | 131 | 218 |
-| 2026-12-29 | WHY THE CAGE? | seen-but-missed | contradiction | 45s | -2m | 1,576 | 1,618 | 1,618 | 36% / 38% / 10% | 17 s / 16 s | 29% | 0 | 0 | 148 | 1,256 | 214 |
+| 2027-01-01 | NEVER MEANT TO BE THERE | seen-but-missed | accusation | 42s | -2m | – | – | 1,339 | – / 31% / 6.2% | 13 s / – | 34% | 0 | 0 | 845 | 244 | 250 |
+| 2026-12-31 | WHY MUST IT CRACK? | seen-but-missed | dare | 45s | -2m | 739 | – | 743 | – / 18% / 9.3% | 8.1 s / – | 46% | 0 | 0 | 361 | 150 | 232 |
+| 2026-12-30 | THE STRING IS A MATCH | how it works | hidden-detail | 45s | -2m | 459 | 477 | 477 | 20% / 17% / 4.5% | 7.6 s / 9 s | 43% | 0 | 0 | 128 | 131 | 218 |
+| 2026-12-29 | WHY THE CAGE? | seen-but-missed | contradiction | 45s | -2m | 1,576 | 1,618 | 1,619 | 36% / 38% / 10% | 17 s / 16 s | 29% | 0 | 0 | 149 | 1,256 | 214 |
 | 2026-12-28 | THE HOLE YOU SKIP | seen-but-missed | hidden-detail | 42s | -2m | 2,445 | 2,532 | 2,536 | 52% / 36% / 13% | 15 s / 21 s | 35% | 0.8 | 0 | 1,060 | 1,271 | 205 |
-| 2026-12-27 | GLASS THAT NEVER MOVES | seen-but-missed | dare | 42s | -2m | 2,274 | 2,358 | 2,358 | 47% / 47% / 57% | 20 s / 20 s | 27% | 6.4 | 0 | 612 | 1,540 | 206 |
+| 2026-12-27 | GLASS THAT NEVER MOVES | seen-but-missed | dare | 42s | -2m | 2,274 | 2,358 | 2,359 | 47% / 47% / 57% | 20 s / 20 s | 27% | 6.4 | 0 | 613 | 1,540 | 206 |
 | 2026-12-26 | YOUR LID'S SECRET HOLE | seen-but-missed | stakes | 46s | -2m | 2,997 | 3,021 | 3,023 | 48% / 38% / 28% | 18 s / 22 s | 28% | 0 | 0 | 806 | 1,140 | 1,077 |
-| 2026-12-25 | YOUR MAGNET HAS A WRONG SIDE | seen-but-missed | impossible-claim | 43s | -2m | 887 | 1,042 | 1,046 | 41% / 23% / 16% | 10 s / 17 s | 30% | 0 | 0 | 793 | 21 | 232 |
+| 2026-12-25 | YOUR MAGNET HAS A WRONG SIDE | seen-but-missed | impossible-claim | 43s | -2m | 887 | 1,042 | 1,047 | 41% / 23% / 16% | 10 s / 17 s | 30% | 0 | 0 | 794 | 21 | 232 |
 | 2026-12-24 | YOUR FUSE BOX IS A TRAP | how it works | hidden-detail | 46s | -2m | 516 | 575 | 577 | 35% / 13% / 5.8% | 5.9 s / 16 s | 50% | 0 | 0 | 245 | 120 | 212 |
 | 2026-12-23 | LEVER WON'T STAY? | how it works | contradiction | 49s | -2m | 897 | 965 | 966 | 35% / 28% / 6.7% | 14 s / 17 s | 30% | 0 | 0 | 400 | 327 | 239 |
 | 2026-12-22 | NO BATTERY? | how it works | dare | 46s | -2m | 1,735 | 1,797 | 1,798 | 42% / 31% / 11% | 14 s / 19 s | 35% | 0 | 0 | 363 | 1,205 | 230 |
@@ -224,7 +224,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| seen-but-missed | 23 | 1,540 | 1,618 | 1,903 | 26% | 14 s | 0 |
+| seen-but-missed | 23 | 1,540 | 1,619 | 1,908 | 26% | 14 s | 0 |
 | myth busted (too few) | 1 | 1,322 | 1,375 | 1,375 | 12% | 8.3 s | 0 |
 | how it works | 26 | 977 | 1,166 | 1,391 | 21% | 11 s | 0 |
 | why does it happen (too few) | 2 | 753 | 930 | 930 | 13% | 4.1 s | 0 |
@@ -238,13 +238,13 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 | none (too few) | 1 | 2,206 | 3,427 | 3,427 | 42% | 18 s | 2.6 |
 | stakes (too few) | 1 | 2,997 | 3,023 | 3,023 | 38% | 18 s | 0 |
 | statement-gap (too few) | 1 | 2,010 | 2,115 | 2,115 | 39% | 15 s | 0.5 |
-| dare | 4 | 1,692 | 1,738 | 1,643 | 32% | 14 s | 0 |
-| contradiction | 3 | 1,576 | 1,618 | 1,633 | 33% | 16 s | 0 |
+| dare | 4 | 1,692 | 1,738 | 1,644 | 32% | 14 s | 0 |
+| contradiction | 3 | 1,576 | 1,619 | 1,633 | 33% | 16 s | 0 |
 | question-first | 4 | 1,242 | 1,503 | 1,342 | 39% | 15 s | 0 |
-| hidden-detail | 4 | 1,384 | 1,487 | 1,496 | 27% | 11 s | 0.2 |
+| hidden-detail | 4 | 1,384 | 1,487 | 1,497 | 27% | 11 s | 0.2 |
+| accusation (too few) | 1 | – | 1,339 | 1,339 | 18% | 13 s | 0 |
 | curiosity | 27 | 1,146 | 1,293 | 1,583 | 18% | 11 s | 0 |
 | question | 4 | 1,078 | 1,284 | 1,336 | 23% | 9.5 s | 0 |
-| accusation (too few) | 1 | – | 1,236 | 1,236 | 18% | 13 s | 0 |
 | impossible-claim (too few) | 2 | 972 | 1,064 | 1,064 | 23% | 10 s | 0 |
 | myth (too few) | 2 | 450 | 708 | 708 | 17% | 7 s | 0 |
 
@@ -252,7 +252,7 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| motion-graphics | 16 | 1,649 | 1,648 | 1,622 | 32% | 14 s | 0 |
+| motion-graphics | 16 | 1,649 | 1,648 | 1,629 | 32% | 14 s | 0 |
 | 3d-render | 4 | 1,242 | 1,503 | 1,342 | 39% | 15 s | 0 |
 | illustration | 23 | 1,263 | 1,375 | 1,701 | 18% | 11 s | 0 |
 | photo | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
@@ -262,14 +262,14 @@ Per platform (72 h views, seconds watched, IG skip or watch %; test / before):
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| clone | 47 | 1,265 | 1,375 | 1,576 | 21% | 13 s | 0 |
+| clone | 47 | 1,265 | 1,375 | 1,578 | 21% | 13 s | 0 |
 | kokoro | 7 | 808 | 974 | 1,455 | 23% | 9.7 s | 0 |
 
 ## By length band
 
 | Group | Videos | Median 24 h | Median views | Average views | Watch | IG sec | Shares/1k |
 |---|---|---|---|---|---|---|---|
-| 40-50s | 25 | 1,462 | 1,618 | 1,569 | 31% | 14 s | 0 |
+| 40-50s | 25 | 1,462 | 1,619 | 1,574 | 31% | 14 s | 0 |
 | 50-70s | 19 | 1,263 | 1,375 | 1,761 | 18% | 11 s | 0 |
 | <40s (too few) | 2 | 1,085 | 1,137 | 1,137 | 32% | 12 s | 0 |
 | 70s+ | 8 | 671 | 1,067 | 1,161 | 13% | 11 s | 0 |
